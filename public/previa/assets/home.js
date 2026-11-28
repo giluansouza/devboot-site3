@@ -139,7 +139,7 @@
   });
 
   function current(set) {
-    if (set === 'v') return root.getAttribute('data-v') || 'a';
+    if (set === 'cor') return root.getAttribute('data-cor') === 'vermelho' ? 'vermelho' : 'limao';
     if (set === 'tema') { var t = root.getAttribute('data-theme'); return t === 'dark' ? 'escuro' : t === 'light' ? 'claro' : 'auto'; }
     return calm() ? 'menos' : 'normal';
   }
@@ -153,8 +153,8 @@
     g.addEventListener('click', function (e) {
       var b = e.target.closest('button'); if (!b) return;
       var set = g.getAttribute('data-set'), val = b.getAttribute('data-val');
-      if (set === 'v') {
-        root.setAttribute('data-v', val); store('devboot-previa-variante', val);
+      if (set === 'cor') {
+        root.setAttribute('data-cor', val); store('devboot-cor', val);
       } else if (set === 'tema') {
         if (val === 'auto') { root.removeAttribute('data-theme'); store('devboot-tema', null); }
         else { root.setAttribute('data-theme', val === 'escuro' ? 'dark' : 'light'); store('devboot-tema', val); }

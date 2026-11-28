@@ -10,24 +10,24 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon/favicon-32x32.png">
 <link rel="apple-touch-icon" href="/img/favicon/apple-touch-icon.png">
 <script>
-/* Before first paint: variant, theme (site-wide key devboot-tema), motion, and the active variant's display font preloaded. */
+/* Before first paint: signature colour (devboot-cor), theme (site-wide key devboot-tema), motion, and the display font preloaded. */
 (function () {
-  var r = document.documentElement, v = 'a';
+  var r = document.documentElement, c = 'limao';
   try {
     var t = localStorage.getItem('devboot-tema');
     if (t === 'escuro') r.setAttribute('data-theme', 'dark');
     else if (t === 'claro') r.setAttribute('data-theme', 'light');
-    if (localStorage.getItem('devboot-previa-variante') === 'b') v = 'b';
+    if (localStorage.getItem('devboot-cor') === 'vermelho') c = 'vermelho';
     var m = localStorage.getItem('devboot-previa-movimento');
     if (m === 'menos') r.setAttribute('data-motion', 'menos');
     else if (m !== 'normal' && matchMedia('(prefers-reduced-motion: reduce)').matches) r.setAttribute('data-motion', 'menos');
   } catch (e) {
     if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) r.setAttribute('data-motion', 'menos');
   }
-  r.setAttribute('data-v', v);
+  r.setAttribute('data-cor', c);
   var l = document.createElement('link');
   l.rel = 'preload'; l.as = 'font'; l.type = 'font/woff2'; l.crossOrigin = 'anonymous';
-  l.href = v === 'b' ? '/previa/assets/fonts/instrument-serif-latin.woff2' : '/previa/assets/fonts/big-shoulders-display-latin.woff2';
+  l.href = '/previa/assets/fonts/big-shoulders-display-latin.woff2';
   document.head.appendChild(l);
   r.classList.add('js');
 })();
@@ -303,14 +303,14 @@
   <p class="foot-note">Prévia — para revisão · não indexada</p>
 </footer>
 
-<!-- Ajustes: variante, tema, movimento. -->
+<!-- Ajustes: cor, tema, movimento. -->
 <div class="dial">
   <button class="dial-btn" type="button" aria-expanded="false" aria-controls="dial-panel"><span aria-hidden="true">Aa</span><span class="sr">Ajustes da prévia</span></button>
   <div class="dial-panel" id="dial-panel" role="group" aria-label="Ajustes da prévia" hidden>
-    <p class="dial-h">Variante</p>
-    <div class="seg" data-set="v">
-      <button type="button" data-val="a" aria-pressed="true"><b>A · Cartaz</b><small>Big Shoulders, verde-limão</small></button>
-      <button type="button" data-val="b" aria-pressed="false"><b>B · Editorial</b><small>Instrument Serif, violeta</small></button>
+    <p class="dial-h">Cor</p>
+    <div class="seg seg--1" data-set="cor">
+      <button type="button" data-val="limao" aria-pressed="true"><span class="sw sw--limao" aria-hidden="true"></span><b>Verde-limão</b></button>
+      <button type="button" data-val="vermelho" aria-pressed="false"><span class="sw sw--vermelho" aria-hidden="true"></span><b>Vermelho Devboot</b></button>
     </div>
     <p class="dial-h">Tema</p>
     <div class="seg seg--3" data-set="tema">
