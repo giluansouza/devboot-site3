@@ -46,7 +46,7 @@
     }
   }
 
-  /* ---------- Headings: split into word masks (the same technique as /previa/) ---------- */
+  /* ---------- Headings: split into word masks (the same technique as the home page) ---------- */
   function split(el) {
     var i = 0;
     (function walk(node) {

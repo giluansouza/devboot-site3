@@ -1,11 +1,11 @@
-<!-- Source of public/previa/assets/img/one-painel-{1440,800}.webp (Devboot One card on the home preview).
+<!-- Source of public/assets/home/img/one-painel-{1440,800}.webp (Devboot One card on the home preview).
      Re-render: serve public/ on localhost (python3 -m http.server -d public 8733), open /design/mockups/one-painel.html copied
      under that root, in HEADLESS Chromium at 720x450, deviceScaleFactor 2, after document.fonts.ready (font URL below is
      root-relative); save the PNG (1440x900), then cwebp -q 84 for 1440w and a 800x500 resize for 800w. Values mirror one.js (DAYS "Dia 5"). -->
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <style>
-@font-face { font-family: "Schibsted Grotesk"; src: url("/previa/devboot-one/assets/schibsted-grotesk-latin.woff2") format("woff2"); font-weight: 400 800; }
+@font-face { font-family: "Schibsted Grotesk"; src: url("/devbootone/assets/schibsted-grotesk-latin.woff2") format("woff2"); font-weight: 400 800; }
 :root { --bg:#050607; --s1:#121416; --s2:#1f2125; --line:rgba(255,255,255,.12); --t:#f5f5f7; --t2:#a1a1a6; --t3:#6e6e73; --acc:#8af7c8; --on:#050607; --warn:#ffb347; }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { width: 720px; height: 450px; overflow: hidden; }

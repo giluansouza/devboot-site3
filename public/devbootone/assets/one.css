@@ -371,7 +371,7 @@ a { color: inherit; }
 }
 
 /* ======================================================================
-   Motion. Same family as /previa/: word masks, scroll-driven drift, one-shot reveals.
+   Motion. Same family as the home page: word masks, scroll-driven drift, one-shot reveals.
    Everything animated is transform or opacity. Scroll-linked motion is a CSS scroll/view timeline
    (compositor); one-shot reveals are time-based and toggled once by an IntersectionObserver;
    loops are plain CSS keyframes. No scroll handler anywhere. With reduced motion none of this applies.
