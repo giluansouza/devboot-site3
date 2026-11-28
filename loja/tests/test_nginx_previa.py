@@ -1,61 +1,35 @@
-"""The old /previa/ addresses keep working: every row of docs/previa-redirects.md, probed.
+"""The old /previa/ addresses: every row of docs/previa-redirects.md, probed in real nginx.
 
 Runs the real nginx image against the real nginx/default.conf and the real public/ directory, like
-test_nginx_loja.py (whose helpers it reuses). Locations are compared as sent: relative ones stay
-relative (`absolute_redirect off`, so the public scheme survives Traefik); only GreenVision is
-absolute. Needs Docker; without it the tests are skipped, loudly.
+test_nginx_loja.py (whose helpers it reuses through nginx_probe). Two old links still carry real
+traffic (the Instagram links page) and keep redirecting: Devboot One, and GreenVision. Everything
+else under /previa/ used to redirect to the home and now answers 404 with the site's own page, so a
+stale link says it is stale instead of pretending to work. Locations are compared as sent: relative
+ones stay relative (`absolute_redirect off`, so the public scheme survives Traefik); only GreenVision
+is absolute. Needs Docker; without it the tests are skipped, loudly.
 """
-import time
 import unittest
-import uuid
 
-from tests.test_nginx_loja import CONF, DOCKER, IMAGE, PUBLIC, criar_rede, docker, get
+from tests.nginx_probe import NginxProbe
+from tests.test_nginx_loja import DOCKER, get
 
 GREENVISION = "https://greenvision.agr.br/"
 
 # (status, Location) per request path: the table in docs/previa-redirects.md
-HOME = (301, "/")
-HOME_EN = (301, "/en/")
 ONE = (301, "/devbootone/")
 GV = (302, GREENVISION)
+# The marker the 404 pages carry (the copy is not the marker: the copy owner may reword it)
+MARCA_404 = 'data-pagina="404"'
 
 
 # @covers-existing: the redirects shipped with /previa/ retiring; until now only a manual curl proved them.
 @unittest.skipUnless(DOCKER, "docker is required to probe nginx")
-class PreviaRedirects(unittest.TestCase):
-    @classmethod
-    def setUpClass(cls):
-        cls.tag = "nginxprevia-" + uuid.uuid4().hex[:8]
-        name = f"{cls.tag}-web"
-        criar_rede(cls.tag)
-        # registered at once: class cleanups run even when setUpClass fails below (LIFO, so the
-        # container goes before its network)
-        cls.addClassCleanup(docker, "network", "rm", cls.tag, check=False)
-        cls.addClassCleanup(docker, "rm", "-f", name, check=False)
-        docker("run", "-d", "--rm", "--label", f"probe={cls.tag}", "--name", name, "--network", cls.tag,
-               "-p", "127.0.0.1::80",
-               "-v", f"{PUBLIC}:/usr/share/nginx/html:ro", "-v", f"{CONF}:/etc/nginx/conf.d/default.conf:ro", IMAGE)
-        time.sleep(1.5)
-        running = docker("inspect", "-f", "{{.State.Running}}", name, check=False).stdout.strip()
-        if running != "true":
-            raise AssertionError("web did not stay up:\n" + docker("logs", name, check=False).stderr)
-        cls.port = int(docker("port", name, "80/tcp").stdout.split(":")[-1].strip())
-
+class PreviaRedirects(NginxProbe, unittest.TestCase):
     def assertRedirects(self, rows):
         for path, (status, location) in rows.items():
             with self.subTest(path=path):
                 got, _, headers = get(self.port, path)
                 self.assertEqual((got, headers["Location"]), (status, location))
-
-    def test_previa_root_and_anything_unlisted_go_to_the_home(self):
-        self.assertRedirects({
-            "/previa": HOME, "/previa/": HOME, "/previa/index.html": HOME,
-            "/previa/assets/home.css": HOME,
-            "/previa/devboot-onexyz": HOME,  # a prefix of the Devboot One name is not Devboot One
-        })
-
-    def test_english_previa_goes_to_the_english_home(self):
-        self.assertRedirects({"/en/previa": HOME_EN, "/en/previa/": HOME_EN, "/en/previa/x": HOME_EN})
 
     def test_previa_devboot_one_goes_to_its_new_address(self):
         self.assertRedirects({
@@ -72,6 +46,34 @@ class PreviaRedirects(unittest.TestCase):
         status, body, _ = get(self.port, "/devbootone/")
         self.assertEqual(status, 200)
         self.assertIn("<html", body)
+
+
+@unittest.skipUnless(DOCKER, "docker is required to probe nginx")
+class PreviaRetired(NginxProbe, unittest.TestCase):
+    """The rows that stopped redirecting (28/11/2026, owner): a stale /previa/ link now says so."""
+
+    def assertNotFoundPage(self, paths):
+        for path in paths:
+            with self.subTest(path=path):
+                status, body, headers = get(self.port, path)
+                self.assertEqual(status, 404)
+                self.assertIsNone(headers.get("Location"))
+                self.assertIn(MARCA_404, body)
+
+    def test_previa_root_and_anything_unlisted_is_a_404_with_the_site_page(self):
+        self.assertNotFoundPage([
+            "/previa", "/previa/", "/previa/x", "/previa/index.html", "/previa/assets/home.css",
+            "/previa/devboot-onexyz",  # a prefix of the Devboot One name is not Devboot One
+            "/previa/greenvisionx",  # nor is a prefix of the GreenVision name
+        ])
+
+    def test_english_previa_is_a_404_with_the_english_page(self):
+        for path in ("/en/previa", "/en/previa/", "/en/previa/x"):
+            with self.subTest(path=path):
+                status, body, _ = get(self.port, path)
+                self.assertEqual(status, 404)
+                self.assertIn(MARCA_404, body)
+                self.assertIn('lang="en"', body)
 
 
 if __name__ == "__main__":
