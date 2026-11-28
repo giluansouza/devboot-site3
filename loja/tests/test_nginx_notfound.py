@@ -9,7 +9,8 @@ soft 404 (search engines index it), and one served by redirect loses the address
 | /nao-existe, /a/b/c, /foo.css        | root site, nothing there     | 404, Portuguese page                         |
 | /en/nope, /en/a/b/c                  | under /en/, nothing there    | 404, English page                            |
 | /404.html, /en/404.html              | the error pages themselves   | 404 (internal, never a 200 page of its own)  |
-| /img/ (a folder without an index)    | nginx would say 403          | 404, Portuguese page                         |
+| /loja/404.html                       | the shop's page itself       | 404 with the shop's page, not the site's     |
+| /img/ (a folder without an index)    | nginx says 403 (a broken deploy too) | 403, left honest                     |
 | /loja/nao-existe                     | the shop has its own page    | 404, the shop's page, untouched              |
 | /, /en/, /loja/, /links/, /devbootone/ | pages that exist           | 200, not the 404 page                        |
 | /blog                                | the blog owns its behaviour  | 308 /blog/ (and 502 + its fallback, no blog) |
@@ -57,10 +58,20 @@ class SiteNotFound(NginxProbe, unittest.TestCase):
         self.assertPage("/404.html", "pt-BR")
         self.assertPage("/en/404.html", "en")
 
-    def test_a_folder_without_an_index_is_a_404_not_nginxs_403(self):
+    def test_a_folder_without_an_index_stays_403(self):
+        # A 403 is honest: it also comes from a permission error on a deploy (the umask-077 incident of
+        # 23/11/2026). Showing "page not found" there would hide a broken deploy from the owner.
         for path in ("/img/", "/assets/home/fonts/"):
             with self.subTest(path=path):
-                self.assertPage(path, "pt-BR")
+                status, body, _ = get(self.port, path)
+                self.assertEqual(status, 403)
+                self.assertNotIn(MARCA_404, body)
+
+    def test_the_shops_404_page_asked_for_directly_is_still_the_shops(self):
+        status, body, _ = get(self.port, "/loja/404.html")
+        self.assertEqual(status, 404)
+        self.assertIn(PAGINA_404, body)
+        self.assertNotIn(MARCA_404, body)
 
     # @covers-existing: the shop's 404 existed before the site-wide one.
     def test_the_shop_keeps_its_own_404_page(self):
@@ -69,6 +80,7 @@ class SiteNotFound(NginxProbe, unittest.TestCase):
         self.assertIn(PAGINA_404, body)
         self.assertNotIn(MARCA_404, body)
 
+    # @covers-existing: regression guard over pages that already existed; the marker never appears on them.
     def test_pages_that_exist_are_200_and_are_not_the_404_page(self):
         for path in ("/", "/en/", "/loja/", "/links/", "/en/links/", "/devbootone/", "/robots.txt"):
             with self.subTest(path=path):
