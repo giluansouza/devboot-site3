@@ -70,6 +70,8 @@
 /* ---------- Base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
+/* English visitors: nothing paints until home.js has swapped the text in (home.js clears the class; the head script also times it out) */
+html.i18n-wait body { visibility: hidden; }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; }
 body {
   margin: 0;

@@ -4,20 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<title>Devboot · prévia da nova página inicial</title>
-<meta name="description" content="Prévia, para revisão, da nova página inicial da Devboot. Não indexada.">
+<title data-i18n="meta.title">Devboot · prévia da nova página inicial</title>
+<meta name="description" content="Prévia, para revisão, da nova página inicial da Devboot. Não indexada." data-i18n-attr="content:meta.desc">
 <link rel="icon" type="image/svg+xml" href="/img/favicon/favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon/favicon-32x32.png">
 <link rel="apple-touch-icon" href="/img/favicon/apple-touch-icon.png">
 <script>
-/* Before first paint: signature colour (devboot-cor), theme (site-wide key devboot-tema), motion, and the display font preloaded. */
+/* Before first paint: language (devboot-lingua), signature colour (devboot-cor), theme (site-wide key devboot-tema), motion, and the display font preloaded. */
 (function () {
   var r = document.documentElement, c = 'limao';
+  var en = false;
   try {
     var t = localStorage.getItem('devboot-tema');
     if (t === 'escuro') r.setAttribute('data-theme', 'dark');
     else if (t === 'claro') r.setAttribute('data-theme', 'light');
     if (localStorage.getItem('devboot-cor') === 'vermelho') c = 'vermelho';
+    if (localStorage.getItem('devboot-lingua') === 'en') en = true;
     var m = localStorage.getItem('devboot-previa-movimento');
     if (m === 'menos') r.setAttribute('data-motion', 'menos');
     else if (m !== 'normal' && matchMedia('(prefers-reduced-motion: reduce)').matches) r.setAttribute('data-motion', 'menos');
@@ -25,6 +27,12 @@
     if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) r.setAttribute('data-motion', 'menos');
   }
   r.setAttribute('data-cor', c);
+  /* English: the Portuguese markup stays hidden until home.js has swapped the text in (never a flash of the wrong language). */
+  if (en) {
+    r.lang = 'en';
+    r.classList.add('i18n-wait');
+    setTimeout(function () { r.classList.remove('i18n-wait'); }, 3000);
+  }
   var l = document.createElement('link');
   l.rel = 'preload'; l.as = 'font'; l.type = 'font/woff2'; l.crossOrigin = 'anonymous';
   l.href = '/previa/assets/fonts/big-shoulders-display-latin.woff2';
@@ -34,38 +42,39 @@
 </script>
 <link rel="stylesheet" href="/previa/assets/home.css">
 <link rel="stylesheet" href="/previa/assets/previa.css">
+<script src="/previa/assets/i18n-en.js" defer></script>
 <script src="/previa/assets/home.js" defer></script>
 </head>
 <body>
-<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<a class="skip" href="#conteudo" data-i18n="skip">Pular para o conteúdo</a>
 
-<div class="proto" role="note">Prévia — dados e textos ilustrativos</div>
+<div class="proto" role="note" data-i18n="proto">Prévia — dados e textos ilustrativos</div>
 
 <header class="bar">
-  <a class="brand" href="#topo" aria-label="Devboot, início">
+  <a class="brand" href="#topo" aria-label="Devboot, início" data-i18n-attr="aria-label:brand.aria">
     <img class="wm wm--on-light" src="/img/devboot-wordmark-dark.svg" alt="" width="118" height="14">
     <img class="wm wm--on-dark" src="/img/devboot-wordmark.svg" alt="" width="118" height="14">
   </a>
-  <nav class="bar-links" aria-label="Atalhos">
-    <a class="ul" href="#produtos">Produtos</a>
-    <a class="ul" href="/seguranca/">Segurança</a>
-    <a class="ul" href="/loja/">Loja</a>
+  <nav class="bar-links" aria-label="Atalhos" data-i18n-attr="aria-label:nav.aria">
+    <a class="ul" href="#produtos" data-i18n="nav.products">Produtos</a>
+    <a class="ul" href="/seguranca/" data-i18n="nav.security">Segurança</a>
+    <a class="ul" href="/loja/" data-i18n="nav.store">Loja</a>
     <a class="ul" href="/blog/">Blog</a>
-    <a class="ul" href="#contato">Contato</a>
+    <a class="ul" href="#contato" data-i18n="nav.contact">Contato</a>
   </nav>
-  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><span class="menu-btn-t">Menu</span><span class="menu-btn-i" aria-hidden="true"></span></button>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><span class="menu-btn-t" data-i18n="menu.open">Menu</span><span class="menu-btn-i" aria-hidden="true"></span></button>
 </header>
 
 <div class="menu" id="menu" hidden>
-  <nav class="menu-nav" aria-label="Principal">
-    <a href="#produtos"><span class="mn">01</span><span class="ml">Produtos</span></a>
-    <a href="/seguranca/"><span class="mn">↗</span><span class="ml">Segurança</span></a>
-    <a href="/loja/"><span class="mn">↗</span><span class="ml">Loja</span></a>
+  <nav class="menu-nav" aria-label="Principal" data-i18n-attr="aria-label:menu.aria">
+    <a href="#produtos"><span class="mn">01</span><span class="ml" data-i18n="nav.products">Produtos</span></a>
+    <a href="/seguranca/"><span class="mn">↗</span><span class="ml" data-i18n="nav.security">Segurança</span></a>
+    <a href="/loja/"><span class="mn">↗</span><span class="ml" data-i18n="nav.store">Loja</span></a>
     <a href="/blog/"><span class="mn">↗</span><span class="ml">Blog</span></a>
-    <a href="#contato"><span class="mn">02</span><span class="ml">Contato</span></a>
+    <a href="#contato"><span class="mn">02</span><span class="ml" data-i18n="nav.contact">Contato</span></a>
   </nav>
   <div class="menu-foot">
-    <button class="btn" type="button" data-wa="devboot">Falar com a Devboot</button>
+    <button class="btn" type="button" data-wa="devboot" data-i18n="wa.talk">Falar com a Devboot</button>
   </div>
 </div>
 
@@ -74,34 +83,34 @@
   <!-- Abertura · plano §3. H1, texto e botões verbatim. -->
   <section class="hero" id="topo" aria-labelledby="h-topo">
     <div class="hero-meta">
-      <p>Uma empresa de tecnologia</p>
-      <p>Software · Automação · Segurança eletrônica</p>
+      <p data-i18n="hero.meta1">Uma empresa de tecnologia</p>
+      <p data-i18n="hero.meta2">Software · Automação · Segurança eletrônica</p>
     </div>
     <h1 class="hero-t" id="h-topo">
-      <span class="ln" style="--d:0;--dir:-1"><span class="li">Primeiro</span></span>
-      <span class="ln" style="--d:1;--dir:1"><span class="li">entender.</span></span><br class="br-d">
-      <span class="ln" style="--d:2;--dir:-1"><span class="li">Depois, a</span></span>
-      <span class="ln" style="--d:3;--dir:1"><span class="li"><span class="hl">tecnologia.</span></span></span>
+      <span class="ln" style="--d:0;--dir:-1"><span class="li" data-i18n="hero.l1">Primeiro</span></span>
+      <span class="ln" style="--d:1;--dir:1"><span class="li" data-i18n="hero.l2">entender.</span></span><br class="br-d">
+      <span class="ln" style="--d:2;--dir:-1"><span class="li" data-i18n="hero.l3">Depois, a</span></span>
+      <span class="ln" style="--d:3;--dir:1"><span class="li" data-i18n="hero.l4"><span class="hl">tecnologia.</span></span></span>
     </h1>
     <div class="hero-foot">
-      <p class="lede lede--wide rise" style="--d:5">A Devboot cria software, automação e soluções de segurança eletrônica. Conheça o Devboot One, para gestão empresarial, e a GreenVision, para acompanhar o rebanho com câmeras.</p>
+      <p class="lede lede--wide rise" style="--d:5" data-i18n="hero.lede">A Devboot cria software, automação e soluções de segurança eletrônica. Conheça o Devboot One, para gestão empresarial, e a GreenVision, para acompanhar o rebanho com câmeras.</p>
       <div class="acts rise" style="--d:6">
-        <a class="btn magnet" href="#produtos">Conhecer os produtos <span class="arw" aria-hidden="true">→</span></a>
-        <button class="ul" type="button" data-wa="devboot">Falar com a Devboot</button>
+        <a class="btn magnet" href="#produtos"><span data-i18n="hero.cta">Conhecer os produtos</span> <span class="arw" aria-hidden="true">→</span></a>
+        <button class="ul" type="button" data-wa="devboot" data-i18n="wa.talk">Falar com a Devboot</button>
       </div>
     </div>
     <!-- Índice: três linhas, como no index3 (Software, Automação, Segurança). Devboot One e GreenVision ficam nos cartões de Produtos. Cada linha tem a sua imagem: segue o cursor no desktop (data-peek), aparece na rolagem no celular (.ix-fig). -->
-    <ol class="fronts rise" style="--d:7" aria-label="Produtos e serviços da Devboot">
+    <ol class="fronts rise" style="--d:7" aria-label="Produtos e serviços da Devboot" data-i18n-attr="aria-label:fronts.aria">
       <li class="ix" data-peek="/previa/assets/img/scr-cp-desk.webp">
-        <a href="#software"><span class="fn">01</span><span class="ft">Software</span><span class="fd">sistemas web e aplicativos feitos a partir da sua rotina</span><span class="arw" aria-hidden="true">→</span></a>
+        <a href="#software"><span class="fn">01</span><span class="ft">Software</span><span class="fd" data-i18n="ix.1.d">sistemas web e aplicativos feitos a partir da sua rotina</span><span class="arw" aria-hidden="true">→</span></a>
         <div class="ix-fig" aria-hidden="true"><img src="/previa/assets/img/scr-cp-desk.webp" alt="" width="1000" height="625" loading="lazy"></div>
       </li>
       <li class="ix" data-peek="/previa/assets/img/idx-automacao.webp">
-        <a href="#automacao"><span class="fn">02</span><span class="ft">Automação</span><span class="fd">integrações, relatórios e fluxos de aprovação</span><span class="arw" aria-hidden="true">→</span></a>
+        <a href="#automacao"><span class="fn">02</span><span class="ft" data-i18n="auto.name">Automação</span><span class="fd" data-i18n="ix.2.d">integrações, relatórios e fluxos de aprovação</span><span class="arw" aria-hidden="true">→</span></a>
         <div class="ix-fig" aria-hidden="true"><img src="/previa/assets/img/idx-automacao.webp" alt="" width="1000" height="624" loading="lazy"></div>
       </li>
       <li class="ix" data-peek="/loja/img/_linhas/cameras-e-gravadores/700.webp">
-        <a href="/seguranca/"><span class="fn">03</span><span class="ft">Segurança</span><span class="fd">eletrônica e controle de acesso</span><span class="arw" aria-hidden="true">→</span></a>
+        <a href="/seguranca/"><span class="fn">03</span><span class="ft" data-i18n="nav.security">Segurança</span><span class="fd" data-i18n="ix.3.d">eletrônica e controle de acesso</span><span class="arw" aria-hidden="true">→</span></a>
         <div class="ix-fig" aria-hidden="true"><img src="/loja/img/_linhas/cameras-e-gravadores/700.webp" alt="" width="700" height="478" loading="lazy"></div>
       </li>
     </ol>
@@ -110,15 +119,15 @@
   <!-- Faixa: produtos e serviços da home, um laço, peso igual. -->
   <div class="marquee" aria-hidden="true">
     <div class="mq-track">
-      <span>Devboot One</span><i><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 1v22M1 12h22M4.2 4.2l15.6 15.6M19.8 4.2L4.2 19.8" stroke="currentColor" stroke-width="3.4" fill="none"/></svg></i><span>GreenVision</span><i><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 1v22M1 12h22M4.2 4.2l15.6 15.6M19.8 4.2L4.2 19.8" stroke="currentColor" stroke-width="3.4" fill="none"/></svg></i><span>Software</span><i><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 1v22M1 12h22M4.2 4.2l15.6 15.6M19.8 4.2L4.2 19.8" stroke="currentColor" stroke-width="3.4" fill="none"/></svg></i><span>Automação</span><i><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 1v22M1 12h22M4.2 4.2l15.6 15.6M19.8 4.2L4.2 19.8" stroke="currentColor" stroke-width="3.4" fill="none"/></svg></i>
-      <span>Devboot One</span><i><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 1v22M1 12h22M4.2 4.2l15.6 15.6M19.8 4.2L4.2 19.8" stroke="currentColor" stroke-width="3.4" fill="none"/></svg></i><span>GreenVision</span><i><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 1v22M1 12h22M4.2 4.2l15.6 15.6M19.8 4.2L4.2 19.8" stroke="currentColor" stroke-width="3.4" fill="none"/></svg></i><span>Software</span><i><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 1v22M1 12h22M4.2 4.2l15.6 15.6M19.8 4.2L4.2 19.8" stroke="currentColor" stroke-width="3.4" fill="none"/></svg></i><span>Automação</span><i><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 1v22M1 12h22M4.2 4.2l15.6 15.6M19.8 4.2L4.2 19.8" stroke="currentColor" stroke-width="3.4" fill="none"/></svg></i>
+      <span>Devboot One</span><i><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 1v22M1 12h22M4.2 4.2l15.6 15.6M19.8 4.2L4.2 19.8" stroke="currentColor" stroke-width="3.4" fill="none"/></svg></i><span>GreenVision</span><i><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 1v22M1 12h22M4.2 4.2l15.6 15.6M19.8 4.2L4.2 19.8" stroke="currentColor" stroke-width="3.4" fill="none"/></svg></i><span>Software</span><i><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 1v22M1 12h22M4.2 4.2l15.6 15.6M19.8 4.2L4.2 19.8" stroke="currentColor" stroke-width="3.4" fill="none"/></svg></i><span data-i18n="auto.name">Automação</span><i><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 1v22M1 12h22M4.2 4.2l15.6 15.6M19.8 4.2L4.2 19.8" stroke="currentColor" stroke-width="3.4" fill="none"/></svg></i>
+      <span>Devboot One</span><i><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 1v22M1 12h22M4.2 4.2l15.6 15.6M19.8 4.2L4.2 19.8" stroke="currentColor" stroke-width="3.4" fill="none"/></svg></i><span>GreenVision</span><i><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 1v22M1 12h22M4.2 4.2l15.6 15.6M19.8 4.2L4.2 19.8" stroke="currentColor" stroke-width="3.4" fill="none"/></svg></i><span>Software</span><i><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 1v22M1 12h22M4.2 4.2l15.6 15.6M19.8 4.2L4.2 19.8" stroke="currentColor" stroke-width="3.4" fill="none"/></svg></i><span data-i18n="auto.name">Automação</span><i><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 1v22M1 12h22M4.2 4.2l15.6 15.6M19.8 4.2L4.2 19.8" stroke="currentColor" stroke-width="3.4" fill="none"/></svg></i>
     </div>
   </div>
 
   <!-- Produtos · plano §3. Dois cartões de peso igual, logo após o herói. Selos de estágio: plano §1, §4 e §5. -->
   <section class="prods" id="produtos" aria-labelledby="h-produtos">
-    <p class="kicker">Produtos</p>
-    <h2 class="say say--m" id="h-produtos" data-split>O que estamos construindo</h2>
+    <p class="kicker" data-i18n="nav.products">Produtos</p>
+    <h2 class="say say--m" id="h-produtos" data-split data-i18n="prods.h2">O que estamos construindo</h2>
 
     <div class="prods-grid">
       <article class="prod rise">
@@ -126,15 +135,15 @@
           <div class="prod-img prod-img--one">
             <picture>
               <source media="(max-width: 699px)" srcset="/previa/assets/img/one-painel-800.webp" width="800" height="500">
-              <img src="/previa/assets/img/one-painel-1440.webp" alt="Painel do Devboot One em um notebook e em um celular, com saldo disponível, contas a vencer e fluxo de caixa. Exemplo ilustrativo, com valores de exemplo." width="1440" height="900" loading="lazy">
+              <img src="/previa/assets/img/one-painel-1440.webp" data-i18n-attr="alt:one.alt" alt="Painel do Devboot One em um notebook e em um celular, com saldo disponível, contas a vencer e fluxo de caixa. Exemplo ilustrativo, com valores de exemplo." width="1440" height="900" loading="lazy">
             </picture>
           </div>
         </figure>
         <div class="prod-body">
           <h3 class="prod-name">Devboot One</h3>
-          <p class="prod-tag">O sistema que se adapta à sua empresa.</p>
-          <p class="prod-txt">Estamos construindo um sistema de gestão em que você pode pedir uma visão da operação em linguagem natural. O primeiro piloto começa no financeiro da própria Devboot.</p>
-          <a class="btn btn--line prod-link" href="/previa/devboot-one/">Conhecer o Devboot One <span class="arw" aria-hidden="true">→</span></a>
+          <p class="prod-tag" data-i18n="one.tag">O sistema que se adapta à sua empresa.</p>
+          <p class="prod-txt" data-i18n="one.txt">Estamos construindo um sistema de gestão em que você pode pedir uma visão da operação em linguagem natural. O primeiro piloto começa no financeiro da própria Devboot.</p>
+          <a class="btn btn--line prod-link" href="/previa/devboot-one/"><span data-i18n="one.link">Conhecer o Devboot One</span> <span class="arw" aria-hidden="true">→</span></a>
         </div>
       </article>
 
@@ -143,16 +152,16 @@
           <div class="prod-img">
             <picture>
               <source media="(max-width: 699px)" srcset="/previa/assets/img/gv-rebanho-600.webp" width="600" height="375">
-              <img src="/previa/assets/img/gv-rebanho-900.webp" alt="Rebanho de ovinos caminhando em fila por um carreiro de terra, entre cercas, em um dia de céu aberto" width="900" height="563" loading="lazy">
+              <img src="/previa/assets/img/gv-rebanho-900.webp" data-i18n-attr="alt:gv.alt" alt="Rebanho de ovinos caminhando em fila por um carreiro de terra, entre cercas, em um dia de céu aberto" width="900" height="563" loading="lazy">
             </picture>
-            <p class="gv-res"><span class="gv-k">Contagem ao vivo</span><b class="gv-n">2,6% abaixo</b><span class="gv-s">da conferência manual · 617 passagens registradas à mão</span></p>
+            <p class="gv-res"><span class="gv-k" data-i18n="gv.k">Contagem ao vivo</span><b class="gv-n" data-i18n="gv.n">2,6% abaixo</b><span class="gv-s" data-i18n="gv.s">da conferência manual · 617 passagens registradas à mão</span></p>
           </div>
         </figure>
         <div class="prod-body">
           <h3 class="prod-name">GreenVision</h3>
-          <p class="prod-tag">A inteligência que enxerga o seu rebanho.</p>
-          <p class="prod-txt">Câmeras comuns para acompanhar ovinos e caprinos. A contagem já foi medida em campo e o acompanhamento do cocho está em teste.</p>
-          <a class="btn btn--line prod-link" href="/previa/greenvision/">Conhecer a GreenVision <span class="arw" aria-hidden="true">→</span></a>
+          <p class="prod-tag" data-i18n="gv.tag">A inteligência que enxerga o seu rebanho.</p>
+          <p class="prod-txt" data-i18n="gv.txt">Câmeras comuns para acompanhar ovinos e caprinos. A contagem já foi medida em campo e o acompanhamento do cocho está em teste.</p>
+          <a class="btn btn--line prod-link" href="/previa/greenvision/"><span data-i18n="gv.link">Conhecer a GreenVision</span> <span class="arw" aria-hidden="true">→</span></a>
         </div>
       </article>
     </div>
@@ -160,12 +169,12 @@
 
   <!-- Método e serviços · plano §3. -->
   <section class="method" id="servicos" aria-labelledby="h-metodo">
-    <p class="kicker">Método e serviços</p>
-    <h2 class="say" id="h-metodo" data-split>Ouvir quem usa. Medir antes de instalar.</h2>
-    <p class="lede lede--wide">Começamos pela rotina de quem opera. É ela que orienta o sistema, a automação e o projeto de instalação.</p>
-    <ul class="jump" aria-label="Serviços">
+    <p class="kicker" data-i18n="method.kicker">Método e serviços</p>
+    <h2 class="say" id="h-metodo" data-split data-i18n="method.h2">Ouvir quem usa. Medir antes de instalar.</h2>
+    <p class="lede lede--wide" data-i18n="method.lede">Começamos pela rotina de quem opera. É ela que orienta o sistema, a automação e o projeto de instalação.</p>
+    <ul class="jump" aria-label="Serviços" data-i18n-attr="aria-label:method.jump">
       <li><a class="btn btn--line" href="#software">Software</a></li>
-      <li><a class="btn btn--line" href="#automacao">Automação e IA aplicada</a></li>
+      <li><a class="btn btn--line" href="#automacao" data-i18n="svc.auto">Automação e IA aplicada</a></li>
     </ul>
   </section>
 
@@ -177,14 +186,14 @@
 
     <div class="beat">
       <div class="beat-copy">
-        <p class="blk">Sistemas web e aplicativos feitos a partir da sua rotina. Conheça também produtos da Devboot, como FrotasPro, ConferePlaca e CamSeek.</p>
+        <p class="blk" data-i18n="sw.blk">Sistemas web e aplicativos feitos a partir da sua rotina. Conheça também produtos da Devboot, como FrotasPro, ConferePlaca e CamSeek.</p>
       </div>
       <figure class="media mask">
         <picture>
           <source media="(max-width: 699px)" srcset="/previa/assets/img/scr-cpl-m.webp" width="600" height="1299">
-          <img src="/previa/assets/img/scr-cp-desk.webp" alt="Tela do ConferePlaca, sistema web da Devboot para consulta de veículos pela placa" width="1000" height="625" loading="lazy">
+          <img src="/previa/assets/img/scr-cp-desk.webp" data-i18n-attr="alt:sw.alt" alt="Tela do ConferePlaca, sistema web da Devboot para consulta de veículos pela placa" width="1000" height="625" loading="lazy">
         </picture>
-        <figcaption>ConferePlaca · sistema web da Devboot</figcaption>
+        <figcaption data-i18n="sw.cap">ConferePlaca · sistema web da Devboot</figcaption>
       </figure>
     </div>
 
@@ -193,7 +202,7 @@
         <li class="work rise" data-peek="/previa/assets/img/scr-cp-desk.webp">
           <a href="https://confereplaca.com.br" rel="noopener">
             <span class="wk-name">ConferePlaca</span>
-            <span class="wk-desc">Débitos, multas e leilão pela placa</span>
+            <span class="wk-desc" data-i18n="work.cp">Débitos, multas e leilão pela placa</span>
             <img class="wk-thumb" src="/previa/assets/img/scr-cpl-m.webp" alt="" width="600" height="1299" loading="lazy">
             <span class="arw" aria-hidden="true">↗</span>
           </a>
@@ -201,7 +210,7 @@
         <li class="work rise" data-peek="/previa/assets/img/scr-cam-m.webp">
           <a href="https://camseek.devboot.com.br" rel="noopener">
             <span class="wk-name">CamSeek</span>
-            <span class="wk-desc">Projeto da cobertura de câmeras, no navegador</span>
+            <span class="wk-desc" data-i18n="work.cs">Projeto da cobertura de câmeras, no navegador</span>
             <img class="wk-thumb" src="/previa/assets/img/scr-cam-m.webp" alt="" width="780" height="1688" loading="lazy">
             <span class="arw" aria-hidden="true">↗</span>
           </a>
@@ -209,74 +218,74 @@
         <li class="work rise">
           <div class="wk-row">
             <span class="wk-name">FrotasPro</span>
-            <span class="wk-desc">Gestão de frota: imagem ao vivo, motorista e custo por quilômetro</span>
+            <span class="wk-desc" data-i18n="work.fp">Gestão de frota: imagem ao vivo, motorista e custo por quilômetro</span>
           </div>
         </li>
       </ul>
     </div>
 
     <div class="ch-acts">
-      <button class="btn magnet" type="button" data-wa="software">Falar sobre um sistema <span class="arw" aria-hidden="true">→</span></button>
+      <button class="btn magnet" type="button" data-wa="software"><span data-i18n="sw.cta">Falar sobre um sistema</span> <span class="arw" aria-hidden="true">→</span></button>
     </div>
   </section>
 
   <section class="chapter" id="automacao" aria-labelledby="h-automacao">
     <header class="ch-head">
       <span class="ch-n">02 / 02</span>
-      <h2 class="ch-name" id="h-automacao"><span>Automação</span></h2>
-      <p class="ch-sub">Automação e IA aplicada</p>
+      <h2 class="ch-name" id="h-automacao"><span data-i18n="auto.name">Automação</span></h2>
+      <p class="ch-sub" data-i18n="svc.auto">Automação e IA aplicada</p>
     </header>
 
     <div class="beat">
       <div class="beat-copy">
-        <p class="blk">Mapeamos onde a equipe repete trabalho e avaliamos o que pode virar uma integração, um relatório ou um fluxo de aprovação.</p>
+        <p class="blk" data-i18n="au.blk">Mapeamos onde a equipe repete trabalho e avaliamos o que pode virar uma integração, um relatório ou um fluxo de aprovação.</p>
       </div>
       <figure class="media">
-        <div class="demo auto-demo" role="group" aria-label="Exemplo: pedido de compra que segue por um fluxo de aprovação">
-          <p class="ad-h"><span>Pedido de compra · nº 1042</span><b>R$ 2.350,00</b></p>
+        <div class="demo auto-demo" role="group" aria-label="Exemplo: pedido de compra que segue por um fluxo de aprovação" data-i18n-attr="aria-label:demo.aria">
+          <p class="ad-h"><span data-i18n="demo.h">Pedido de compra · nº 1042</span><b data-i18n="demo.price">R$ 2.350,00</b></p>
           <ol class="ad-steps">
-            <li class="done"><span class="ad-dot" aria-hidden="true">✓</span><span>Pedido recebido<small>hoje, 08:52</small></span></li>
-            <li class="done"><span class="ad-dot" aria-hidden="true">✓</span><span>Aprovado pelo gerente<small>hoje, 09:14</small></span></li>
-            <li class="now"><span class="ad-dot" aria-hidden="true">3</span><span>Lançamento no financeiro<small>em andamento</small></span></li>
+            <li class="done"><span class="ad-dot" aria-hidden="true">✓</span><span><span data-i18n="demo.s1">Pedido recebido</span><small data-i18n="demo.s1t">hoje, 08:52</small></span></li>
+            <li class="done"><span class="ad-dot" aria-hidden="true">✓</span><span><span data-i18n="demo.s2">Aprovado pelo gerente</span><small data-i18n="demo.s2t">hoje, 09:14</small></span></li>
+            <li class="now"><span class="ad-dot" aria-hidden="true">3</span><span><span data-i18n="demo.s3">Lançamento no financeiro</span><small data-i18n="demo.s3t">em andamento</small></span></li>
           </ol>
         </div>
-        <figcaption>Exemplo de fluxo de aprovação</figcaption>
+        <figcaption data-i18n="demo.cap">Exemplo de fluxo de aprovação</figcaption>
       </figure>
     </div>
 
     <!-- Plano §6: texto técnico opcional, na seção de automação. Sem página nem marca própria. -->
     <div class="beat">
       <div class="beat-copy">
-        <h3 class="say-s" data-split>IA aplicada aos processos da sua empresa</h3>
-        <p class="blk">A Devboot está desenvolvendo um motor de agentes para interpretar pedidos e acionar funções autorizadas nos sistemas. O primeiro uso em teste é o financeiro da própria Devboot.</p>
+        <h3 class="say-s" data-split data-i18n="ai.h">IA aplicada aos processos da sua empresa</h3>
+        <p class="blk" data-i18n="ai.blk">A Devboot está desenvolvendo um motor de agentes para interpretar pedidos e acionar funções autorizadas nos sistemas. O primeiro uso em teste é o financeiro da própria Devboot.</p>
       </div>
     </div>
 
     <div class="ch-acts">
-      <button class="btn magnet" type="button" data-wa="automacao">Falar sobre automação <span class="arw" aria-hidden="true">→</span></button>
+      <button class="btn magnet" type="button" data-wa="automacao"><span data-i18n="au.cta">Falar sobre automação</span> <span class="arw" aria-hidden="true">→</span></button>
     </div>
   </section>
 
   <!-- Faixa "Também fazemos" · decisão do Dev (28/11): Segurança tem página própria. Texto ilustrativo. -->
   <section class="also" aria-labelledby="h-tambem">
     <div class="also-c">
-      <h2 class="also-t" id="h-tambem">Também fazemos</h2>
-      <p class="also-p">Software e automação sob medida, a partir da sua rotina. E projetos de segurança eletrônica e controle de acesso.</p>
+      <h2 class="also-t" id="h-tambem" data-i18n="also.h">Também fazemos</h2>
+      <p class="also-p" data-i18n="also.p">Software e automação sob medida, a partir da sua rotina. E projetos de segurança eletrônica e controle de acesso.</p>
     </div>
     <ul class="also-l">
-      <li><a class="btn btn--line" href="#software">Software e automação <span class="arw" aria-hidden="true">→</span></a></li>
-      <li><a class="btn btn--line" href="/seguranca/">Segurança eletrônica <span class="arw" aria-hidden="true">→</span></a></li>
+      <li><a class="btn btn--line" href="#software"><span data-i18n="also.b1">Software e automação</span> <span class="arw" aria-hidden="true">→</span></a></li>
+      <li><a class="btn btn--line" href="/seguranca/"><span data-i18n="also.b2">Segurança eletrônica</span> <span class="arw" aria-hidden="true">→</span></a></li>
     </ul>
   </section>
 
   <!-- Contato · plano §3. Cada opção compõe a mensagem do assunto (mostrada, nunca aberta). -->
   <section class="close" id="contato" aria-labelledby="h-contato">
-    <h2 class="say" id="h-contato" data-split>O que você precisa resolver?</h2>
-    <p class="lede lede--wide">Conte como sua equipe trabalha hoje e onde quer melhorar. Você também pode falar com a gente sobre um produto ou pedir um orçamento.</p>
+    <h2 class="say" id="h-contato" data-split data-i18n="close.h">O que você precisa resolver?</h2>
+    <p class="lede lede--wide" data-i18n="close.lede">Conte como sua equipe trabalha hoje e onde quer melhorar. Você também pode falar com a gente sobre um produto ou pedir um orçamento.</p>
     <ul class="doors">
-      <li><button type="button" data-wa="one" aria-label="Falar sobre o Devboot One"><span class="dn">01</span><span class="dt">Devboot One</span><span class="arw" aria-hidden="true">→</span></button></li>
-      <li><button type="button" data-wa="greenvision" aria-label="Falar sobre a GreenVision"><span class="dn">02</span><span class="dt">GreenVision</span><span class="arw" aria-hidden="true">→</span></button></li>
-      <li><button type="button" data-wa="software" aria-label="Falar sobre software e automação"><span class="dn">03</span><span class="dt">Software e automação</span><span class="arw" aria-hidden="true">→</span></button></li>
+      <li><button type="button" data-wa="one" aria-label="Falar sobre o Devboot One" data-i18n-attr="aria-label:door.one"><span class="dn">01</span><span class="dt">Devboot One</span><span class="arw" aria-hidden="true">→</span></button></li>
+      <li><button type="button" data-wa="greenvision" aria-label="Falar sobre a GreenVision" data-i18n-attr="aria-label:door.gv"><span class="dn">02</span><span class="dt">GreenVision</span><span class="arw" aria-hidden="true">→</span></button></li>
+      <li><button type="button" data-wa="software" aria-label="Falar sobre software e automação" data-i18n-attr="aria-label:door.sw"><span class="dn">03</span><span class="dt" data-i18n="door.sw.t">Software e automação</span><span class="arw" aria-hidden="true">→</span></button></li>
     </ul>
   </section>
 </main>
@@ -284,44 +293,49 @@
 <footer class="foot">
   <div class="foot-cols">
     <div>
-      <p class="fh">Contato</p>
-      <p class="flinks"><button class="ul" type="button" data-wa="devboot">Falar com a Devboot</button></p>
+      <p class="fh" data-i18n="nav.contact">Contato</p>
+      <p class="flinks"><button class="ul" type="button" data-wa="devboot" data-i18n="wa.talk">Falar com a Devboot</button></p>
     </div>
     <div>
-      <p class="fh">Produtos</p>
+      <p class="fh" data-i18n="nav.products">Produtos</p>
       <p class="flinks"><a class="ul" href="/previa/devboot-one/">Devboot One</a><a class="ul" href="/previa/greenvision/">GreenVision</a></p>
     </div>
     <div>
-      <p class="fh">Site</p>
-      <p class="flinks"><a class="ul" href="/seguranca/">Segurança</a><a class="ul" href="/loja/">Loja</a><a class="ul" href="/blog/">Blog</a></p>
+      <p class="fh" data-i18n="foot.site">Site</p>
+      <p class="flinks"><a class="ul" href="/seguranca/" data-i18n="nav.security">Segurança</a><a class="ul" href="/loja/" data-i18n="nav.store">Loja</a><a class="ul" href="/blog/">Blog</a></p>
     </div>
   </div>
   <div class="foot-mark">
     <img class="wm wm--on-light" src="/img/devboot-wordmark-dark.svg" alt="Devboot" width="1007" height="115" loading="lazy">
     <img class="wm wm--on-dark" src="/img/devboot-wordmark.svg" alt="" width="1007" height="115" loading="lazy">
   </div>
-  <p class="foot-note">Prévia — para revisão · não indexada</p>
+  <p class="foot-note" data-i18n="foot.note">Prévia — para revisão · não indexada</p>
 </footer>
 
-<!-- Ajustes: cor, tema, movimento. -->
+<!-- Ajustes: idioma, cor, tema, movimento. -->
 <div class="dial">
-  <button class="dial-btn" type="button" aria-expanded="false" aria-controls="dial-panel"><span aria-hidden="true">Aa</span><span class="sr">Ajustes da prévia</span></button>
-  <div class="dial-panel" id="dial-panel" role="group" aria-label="Ajustes da prévia" hidden>
-    <p class="dial-h">Cor</p>
+  <button class="dial-btn" type="button" aria-expanded="false" aria-controls="dial-panel"><span aria-hidden="true">Aa</span><span class="sr" data-i18n="dial.sr">Ajustes da prévia</span></button>
+  <div class="dial-panel" id="dial-panel" role="group" aria-label="Ajustes da prévia" data-i18n-attr="aria-label:dial.sr" hidden>
+    <p class="dial-h" data-i18n="dial.lang">Idioma</p>
+    <div class="seg" data-set="lingua">
+      <button type="button" data-val="pt" aria-pressed="true" lang="pt-BR"><b>Português</b></button>
+      <button type="button" data-val="en" aria-pressed="false" lang="en"><b>English</b></button>
+    </div>
+    <p class="dial-h" data-i18n="dial.color">Cor</p>
     <div class="seg seg--1" data-set="cor">
-      <button type="button" data-val="limao" aria-pressed="true"><span class="sw sw--limao" aria-hidden="true"></span><b>Verde-limão</b></button>
-      <button type="button" data-val="vermelho" aria-pressed="false"><span class="sw sw--vermelho" aria-hidden="true"></span><b>Vermelho Devboot</b></button>
+      <button type="button" data-val="limao" aria-pressed="true"><span class="sw sw--limao" aria-hidden="true"></span><b data-i18n="color.lime">Verde-limão</b></button>
+      <button type="button" data-val="vermelho" aria-pressed="false"><span class="sw sw--vermelho" aria-hidden="true"></span><b data-i18n="color.red">Vermelho Devboot</b></button>
     </div>
-    <p class="dial-h">Tema</p>
+    <p class="dial-h" data-i18n="dial.theme">Tema</p>
     <div class="seg seg--3" data-set="tema">
-      <button type="button" data-val="auto" aria-pressed="true">Auto</button>
-      <button type="button" data-val="claro" aria-pressed="false">Claro</button>
-      <button type="button" data-val="escuro" aria-pressed="false">Escuro</button>
+      <button type="button" data-val="auto" aria-pressed="true" data-i18n="theme.auto">Auto</button>
+      <button type="button" data-val="claro" aria-pressed="false" data-i18n="theme.light">Claro</button>
+      <button type="button" data-val="escuro" aria-pressed="false" data-i18n="theme.dark">Escuro</button>
     </div>
-    <p class="dial-h">Movimento</p>
+    <p class="dial-h" data-i18n="dial.motion">Movimento</p>
     <div class="seg" data-set="mov">
-      <button type="button" data-val="normal" aria-pressed="true">Normal</button>
-      <button type="button" data-val="menos" aria-pressed="false">Menos</button>
+      <button type="button" data-val="normal" aria-pressed="true" data-i18n="motion.normal">Normal</button>
+      <button type="button" data-val="menos" aria-pressed="false" data-i18n="motion.less">Menos</button>
     </div>
   </div>
 </div>
@@ -329,10 +343,10 @@
 <div class="peek" aria-hidden="true"></div>
 
 <div class="toast" role="status" aria-live="polite" hidden>
-  <p class="toast-h">Na versão publicada, isto abre uma conversa com:</p>
+  <p class="toast-h" data-i18n="toast.h">Na versão publicada, isto abre uma conversa com:</p>
   <code class="toast-link"></code>
-  <p class="toast-note"><span class="toast-prov">número provisório (W1)</span></p>
-  <button class="toast-x" type="button">Fechar</button>
+  <p class="toast-note"><span class="toast-prov" data-i18n="toast.prov">número provisório (W1)</span></p>
+  <button class="toast-x" type="button" data-i18n="toast.x">Fechar</button>
 </div>
 </body>
 </html>

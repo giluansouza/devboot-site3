@@ -13,6 +13,30 @@
     greenvision: 'Olá! Gostaria de saber como funciona a GreenVision.'
   };
 
+  /* ---------- Language: Portuguese is the markup, English is a dictionary (i18n-en.js) swapped in by data-i18n ---------- */
+  var EN = window.DEVBOOT_EN || {};
+  var lang = root.lang === 'en' ? 'en' : 'pt';
+  function tr(key, pt) { return lang === 'en' && EN[key] != null ? EN[key] : pt; }
+  function applyLang(l) {
+    lang = l === 'en' ? 'en' : 'pt';
+    root.lang = lang === 'en' ? 'en' : 'pt-BR';
+    Array.prototype.forEach.call(document.querySelectorAll('[data-i18n]'), function (el) {
+      if (el._pt === undefined) el._pt = el.innerHTML;
+      var v = tr(el.getAttribute('data-i18n'), el._pt);
+      if (el.innerHTML !== v) el.innerHTML = v;
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-i18n-attr]'), function (el) {
+      el._ptA = el._ptA || {};
+      el.getAttribute('data-i18n-attr').split(';').forEach(function (pair) {
+        var i = pair.indexOf(':'), name = pair.slice(0, i), key = pair.slice(i + 1);
+        if (el._ptA[name] === undefined) el._ptA[name] = el.getAttribute(name);
+        el.setAttribute(name, tr(key, el._ptA[name]));
+      });
+    });
+  }
+  applyLang(lang);   // before the headings are split into words below
+  root.classList.toggle('i18n-wait', false);
+
   function store(k, v) { try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} }
   function calm() { return root.getAttribute('data-motion') === 'menos'; }
   var $ = function (s, c) { return (c || document).querySelector(s); };
@@ -80,14 +104,14 @@
   var menu = $('#menu'), mbtn = $('.menu-btn'), mlabel = $('.menu-btn-t');
   function openMenu() {
     menu.hidden = false;
-    mbtn.setAttribute('aria-expanded', 'true'); mlabel.textContent = 'Fechar';
+    mbtn.setAttribute('aria-expanded', 'true'); mlabel.textContent = tr('menu.close', 'Fechar');
     document.body.classList.add('menu-open');
     requestAnimationFrame(function () { requestAnimationFrame(function () { menu.classList.add('open'); }); });
     var first = $('a', menu); if (first) first.focus({ preventScroll: true });
   }
   function closeMenu(back) {
     menu.classList.remove('open');
-    mbtn.setAttribute('aria-expanded', 'false'); mlabel.textContent = 'Menu';
+    mbtn.setAttribute('aria-expanded', 'false'); mlabel.textContent = tr('menu.open', 'Menu');
     document.body.classList.remove('menu-open');
     setTimeout(function () { if (!menu.classList.contains('open')) menu.hidden = true; }, calm() ? 0 : 700);
     if (back) mbtn.focus();
@@ -118,7 +142,7 @@
     if (b.closest('.menu')) closeMenu(false);
     lastBtn = b;
     var key = b.getAttribute('data-wa');
-    var msg = MSG[key] || MSG.devboot;
+    var msg = tr('wa.' + (MSG[key] ? key : 'devboot'), MSG[key] || MSG.devboot);
     tlink.textContent = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(msg);
     toast.hidden = false;
     clearTimeout(ttimer);
@@ -139,6 +163,7 @@
   });
 
   function current(set) {
+    if (set === 'lingua') return lang;
     if (set === 'cor') return root.getAttribute('data-cor') === 'vermelho' ? 'vermelho' : 'limao';
     if (set === 'tema') { var t = root.getAttribute('data-theme'); return t === 'dark' ? 'escuro' : t === 'light' ? 'claro' : 'auto'; }
     return calm() ? 'menos' : 'normal';
@@ -153,7 +178,14 @@
     g.addEventListener('click', function (e) {
       var b = e.target.closest('button'); if (!b) return;
       var set = g.getAttribute('data-set'), val = b.getAttribute('data-val');
-      if (set === 'cor') {
+      if (set === 'lingua') {
+        store('devboot-lingua', val === 'en' ? 'en' : 'pt');
+        applyLang(val);
+        // headings are word masks: rebuild them from the new text (they keep their .in state)
+        $$('[data-split]').forEach(split);
+        var isOpen = mbtn.getAttribute('aria-expanded') === 'true';
+        mlabel.textContent = isOpen ? tr('menu.close', 'Fechar') : tr('menu.open', 'Menu');
+      } else if (set === 'cor') {
         root.setAttribute('data-cor', val); store('devboot-cor', val);
       } else if (set === 'tema') {
         if (val === 'auto') { root.removeAttribute('data-theme'); store('devboot-tema', null); }
