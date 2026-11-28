@@ -280,23 +280,6 @@ body.menu-open .brand { visibility: hidden; }
 .acts { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; }
 .acts .ul { min-height: 44px; display: inline-flex; align-items: center; }
 
-.fronts { margin-top: 9vh; border-top: 1.5px solid var(--ink); }
-.fronts a {
-  display: grid; grid-template-columns: 2.2em 1fr; align-items: baseline; column-gap: 8px;
-  padding: 16px 0; text-decoration: none; border-bottom: 1px solid var(--line);
-  position: relative;
-}
-.fn { font-size: 0.8125rem; font-weight: 600; color: var(--ink-2); }
-.ft {
-  font-family: var(--f-display); font-weight: var(--d-weight); text-transform: var(--d-case);
-  font-size: 2.6rem; line-height: 0.95; letter-spacing: var(--d-track);
-  transition: transform 0.5s var(--ease-out);
-}
-.fd { grid-column: 2; font-size: 0.9375rem; color: var(--ink-2); margin-top: 4px; }
-@media (hover: hover) {
-  .fronts a:hover .ft { transform: translateX(14px); }
-}
-
 /* ---------- Marquee band ---------- */
 .marquee {
   margin-top: 12vh;
@@ -502,23 +485,6 @@ body.menu-open .brand { visibility: hidden; }
 .toast-x { margin-top: 6px; min-height: 44px; padding: 0; border: 0; background: none; font-weight: 700; text-decoration: underline; cursor: pointer; color: inherit; }
 .toast-x:focus-visible { outline-color: var(--toast-ink); }
 
-/* Cursor preview (fine pointers only, set up by the script) */
-.peek {
-  position: fixed; left: 0; top: 0; z-index: 35; pointer-events: none;
-  width: 300px; opacity: 0; transform: translate3d(-999px, -999px, 0);
-  transition: opacity 0.25s;
-}
-.peek img { width: 100%; height: auto; border-radius: var(--r); box-shadow: 0 18px 50px rgba(0, 0, 0, 0.28); clip-path: inset(0 0 100% 0); transition: clip-path 0.5s var(--ease); }
-.peek span {
-  display: none; padding: 22px; border-radius: var(--r);
-  background: var(--sig); color: var(--on-sig);
-  font: var(--d-weight) 1.9rem/0.95 var(--f-display); letter-spacing: var(--d-track);
-}
-.peek.on { opacity: 1; }
-.peek.on img { clip-path: inset(0); }
-.peek.text img { display: none; }
-.peek.text span { display: block; }
-
 /* ======================================================================
    Motion. Nothing here runs on the main thread during scroll:
    - reveals are short time-based transitions, toggled once by IntersectionObserver;
@@ -617,10 +583,6 @@ html[data-motion="menos"] .menu, html[data-motion="menos"] .ml { transition: non
   .ln { display: inline-block; vertical-align: top; }
   .br-d { display: inline; }
   .hero-foot { grid-template-columns: 1fr auto; align-items: end; margin-top: 6vh; }
-  .fronts { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 2vw; margin-top: 10vh; }
-  .fronts a { grid-template-columns: 1fr; padding: 18px 0 22px; border-bottom: 0; }
-  .fd { grid-column: 1; }
-  .ft { font-size: clamp(2.8rem, 4.6vw, 5rem); }
   .say { font-size: min(9.5vw, 10rem); }
   .statement { font-size: min(calc(92vw / var(--k-st)), 24vh); }
   .ch-name { font-size: min(calc(92vw / var(--k-ch)), 38vh); }

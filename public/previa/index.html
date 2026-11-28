@@ -90,12 +90,38 @@
         <button class="ul" type="button" data-wa="devboot">Falar com a Devboot</button>
       </div>
     </div>
-    <ol class="fronts rise" style="--d:7" aria-label="Nesta página">
-      <li><a href="#produtos"><span class="fn">01</span><span class="ft">Devboot One</span><span class="fd">gestão empresarial</span></a></li>
-      <li><a href="#produtos"><span class="fn">02</span><span class="ft">GreenVision</span><span class="fd">acompanhar o rebanho com câmeras</span></a></li>
-      <li><a href="#servicos"><span class="fn">03</span><span class="ft">Software e automação</span></a></li>
+    <!-- Índice: cinco linhas, produtos primeiro. Cada linha tem a sua imagem: segue o cursor no desktop (data-peek), aparece na rolagem no celular (.ix-fig). -->
+    <ol class="fronts rise" style="--d:7" aria-label="Produtos e serviços da Devboot">
+      <li class="ix" data-peek="/previa/assets/img/idx-one.webp">
+        <a href="/previa/devboot-one/"><span class="fn">01</span><span class="ft">Devboot One</span><span class="fd">gestão empresarial</span><span class="arw" aria-hidden="true">→</span></a>
+        <div class="ix-fig" aria-hidden="true"><img src="/previa/assets/img/idx-one.webp" alt="" width="1000" height="624" loading="lazy"></div>
+      </li>
+      <li class="ix" data-peek="/previa/assets/img/gv-rebanho-900.webp">
+        <a href="/previa/greenvision/"><span class="fn">02</span><span class="ft">GreenVision</span><span class="fd">acompanhar o rebanho com câmeras</span><span class="arw" aria-hidden="true">→</span></a>
+        <div class="ix-fig" aria-hidden="true"><picture><source media="(max-width: 699px)" srcset="/previa/assets/img/gv-rebanho-600.webp" width="600" height="375"><img src="/previa/assets/img/gv-rebanho-900.webp" alt="" width="900" height="563" loading="lazy"></picture></div>
+      </li>
+      <li class="ix" data-peek="/previa/assets/img/scr-cp-desk.webp">
+        <a href="#software"><span class="fn">03</span><span class="ft">Software</span><span class="fd">sistemas web e aplicativos feitos a partir da sua rotina</span><span class="arw" aria-hidden="true">→</span></a>
+        <div class="ix-fig" aria-hidden="true"><img src="/previa/assets/img/scr-cp-desk.webp" alt="" width="1000" height="625" loading="lazy"></div>
+      </li>
+      <li class="ix" data-peek="/previa/assets/img/idx-automacao.webp">
+        <a href="#automacao"><span class="fn">04</span><span class="ft">Automação</span><span class="fd">integrações, relatórios e fluxos de aprovação</span><span class="arw" aria-hidden="true">→</span></a>
+        <div class="ix-fig" aria-hidden="true"><img src="/previa/assets/img/idx-automacao.webp" alt="" width="1000" height="624" loading="lazy"></div>
+      </li>
+      <li class="ix" data-peek="/loja/img/_linhas/cameras-e-gravadores/700.webp">
+        <a href="/seguranca/"><span class="fn">05</span><span class="ft">Segurança</span><span class="fd">eletrônica e controle de acesso</span><span class="arw" aria-hidden="true">→</span></a>
+        <div class="ix-fig" aria-hidden="true"><img src="/loja/img/_linhas/cameras-e-gravadores/700.webp" alt="" width="700" height="478" loading="lazy"></div>
+      </li>
     </ol>
   </section>
+
+  <!-- Faixa: produtos e serviços da home, um laço, peso igual. -->
+  <div class="marquee" aria-hidden="true">
+    <div class="mq-track">
+      <span>Devboot One</span><i>✳</i><span>GreenVision</span><i>✳</i><span>Software</span><i>✳</i><span>Automação</span><i>✳</i>
+      <span>Devboot One</span><i>✳</i><span>GreenVision</span><i>✳</i><span>Software</span><i>✳</i><span>Automação</span><i>✳</i>
+    </div>
+  </div>
 
   <!-- Produtos · plano §3. Dois cartões de peso igual, logo após o herói. Selos de estágio: plano §1, §4 e §5. -->
   <section class="prods" id="produtos" aria-labelledby="h-produtos">
@@ -158,14 +184,6 @@
       </article>
     </div>
   </section>
-
-  <!-- Faixa: produtos e serviços da home, um laço, peso igual. -->
-  <div class="marquee" aria-hidden="true">
-    <div class="mq-track">
-      <span>Devboot One</span><i>✳</i><span>GreenVision</span><i>✳</i><span>Software</span><i>✳</i><span>Automação</span><i>✳</i>
-      <span>Devboot One</span><i>✳</i><span>GreenVision</span><i>✳</i><span>Software</span><i>✳</i><span>Automação</span><i>✳</i>
-    </div>
-  </div>
 
   <!-- Método e serviços · plano §3. -->
   <section class="method" id="servicos" aria-labelledby="h-metodo">
@@ -335,7 +353,7 @@
   </div>
 </div>
 
-<div class="peek" aria-hidden="true"><img alt="" width="1000" height="625"><span></span></div>
+<div class="peek" aria-hidden="true"></div>
 
 <div class="toast" role="status" aria-live="polite" hidden>
   <p class="toast-h">Na versão publicada, isto abre uma conversa com:</p>
