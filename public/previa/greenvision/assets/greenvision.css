@@ -199,7 +199,7 @@ a { color: inherit; }
 
 /* ---------- contact ---------- */
 .sec-contact { position: relative; isolation: isolate; overflow: hidden; padding: 4.5rem 0; background: var(--base); color: #f2f6ea; }
-.contact-media { position: absolute; inset: 0; z-index: -2; }
+.contact-media { position: absolute; inset: -12% 0; z-index: -2; }
 .contact-media img { width: 100%; height: 100%; object-fit: cover; }
 .contact-scrim { position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(10, 15, 11, .88), rgba(10, 15, 11, .72) 55%, rgba(10, 15, 11, .9)); }
 .sec-contact h2 { color: #f2f6ea; max-width: 26ch; font-size: clamp(1.5rem, 5.6vw, 2.5rem); }
@@ -227,23 +227,14 @@ a { color: inherit; }
 
 /* ---------- scroll reveals: short, one-shot, transform + opacity only ---------- */
 @keyframes rv { from { opacity: 0; transform: translate3d(0, 18px, 0); } to { opacity: 1; transform: none; } }
-@keyframes fillY { from { transform: scaleY(0); } to { transform: scaleY(1); } }
-@keyframes fillX { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-
-@keyframes growX { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 
 /* A: browsers with scroll-driven animations — the compositor runs it, no JS involved */
 .sd .rv { animation: rv linear both; animation-timeline: view(); animation-range: entry 0% entry 35%; }
-.sd .panel .meter-fill { animation: growX linear both; animation-timeline: view(); animation-range: entry 20% entry 80%; }
-.sd .stages::after { animation: fillY linear both; animation-timeline: view(); animation-range: entry 20% cover 45%; }
 
-/* B: the rest — IntersectionObserver adds .in once; the transition is the only motion */
-.js:not(.sd) .rv { opacity: 0; transform: translate3d(0, 18px, 0); transition: opacity .45s ease-out, transform .45s ease-out; }
-.js:not(.sd) .rv.in { opacity: 1; transform: none; }
-.js:not(.sd) .panel .meter-fill { transform: scaleX(0); transition: transform .6s ease-out .15s; }
-.js:not(.sd) .panel.in .meter-fill { transform: scaleX(1); }
-.js:not(.sd) .stages::after { transform: scaleY(0); transition: transform .7s ease-out; }
-.js:not(.sd) .stages.in::after { transform: scaleY(1); }
+/* B: the rest — IntersectionObserver adds .in once; the transition is the only motion.
+   Keyed on .mo (set by the script itself), so a script that never ran leaves everything visible. */
+.mo:not(.sd) .rv { opacity: 0; transform: translate3d(0, 18px, 0); transition: opacity .45s ease-out, transform .45s ease-out; }
+.mo:not(.sd) .rv.in { opacity: 1; transform: none; }
 
 /* ---------- wider screens ---------- */
 @media (min-width: 560px) { .bar .long { position: static; width: auto; height: auto; overflow: visible; clip-path: none; white-space: normal; } }
@@ -264,18 +255,169 @@ a { color: inherit; }
   .stages::before, .stages::after { left: 8px; right: 8px; top: 8px; bottom: auto; width: auto; height: var(--rail); }
   .stages::after { transform-origin: left; }
   .node { left: 0; top: -2.25rem; }
-  .sd .stages::after { animation-name: fillX; }
-  .js:not(.sd) .stages::after { transform: scaleX(0); transition-property: transform; }
-  .js:not(.sd) .stages.in::after { transform: scaleX(1); }
   .foot-in { flex-direction: row; align-items: center; justify-content: space-between; }
   .proof { grid-template-columns: 1.35fr 1fr; align-items: center; gap: 1.5rem; }
 }
 
-/* ---------- reduced motion: everything visible, nothing moves, no video ---------- */
+/* ---------- reduced motion: everything visible, nothing moves, no video.
+   The motion pass below lives entirely inside (prefers-reduced-motion: no-preference). ---------- */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .rv, .sd .rv, .js:not(.sd) .rv { animation: none !important; opacity: 1 !important; transform: none !important; transition: none !important; }
-  .meter-fill, .sd .panel .meter-fill, .js:not(.sd) .panel .meter-fill { animation: none !important; transform: none !important; transition: none !important; }
-  .stages::after, .sd .stages::after, .js:not(.sd) .stages::after { animation: none !important; transform: none !important; transition: none !important; }
+  .rv, .sd .rv, .mo:not(.sd) .rv { animation: none !important; opacity: 1 !important; transform: none !important; transition: none !important; }
   .hero-video { display: none; }
+}
+
+/* ======================================================================
+   Motion pass. Same family as /previa/ (word masks, marquee, wipes, scroll-linked drift).
+   - scroll-linked effects are CSS scroll-driven animations (class .sd): transform / opacity / clip-path,
+     so Chromium runs them on the compositor;
+   - where those are missing, a one-shot IntersectionObserver adds .in and a time-based transition plays;
+   - loops (marquee, scan line, CTA ring) are plain CSS animations, paused off screen by a class;
+   - the one number count-up is a short rAF that ends (greenvision.js).
+   Everything is inside no-preference, so reduced motion simply gets the finished page.
+   ====================================================================== */
+:root { --ease: cubic-bezier(0.7, 0, 0.2, 1); --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --ease-q: cubic-bezier(0.25, 1, 0.5, 1); }
+
+/* Marquee of the three stages, each with its seal word. Decorative copy of the rail below, so aria-hidden. */
+.marq {
+  background: var(--lime); color: var(--base); overflow: hidden; white-space: nowrap;
+  font-weight: 800; letter-spacing: -.02em; line-height: 1; font-size: clamp(1.5rem, 6.4vw, 3.25rem); padding: .5em 0;
+}
+.marq-track { display: inline-flex; }
+.marq-half { display: inline-flex; flex: none; }
+.marq-r { display: contents; }
+.marq-g { display: inline-flex; align-items: baseline; gap: .55em; padding-right: 1.5em; position: relative; }
+.marq-g::after { content: ""; position: absolute; right: .5em; top: 50%; width: .26em; height: .26em; margin-top: -.13em; border-radius: 50%; background: var(--base); }
+.marq-s { font-size: .4em; letter-spacing: .08em; text-transform: uppercase; font-weight: 700; }
+@media (prefers-reduced-motion: reduce) {
+  .marq { white-space: normal; text-align: center; padding: .6em var(--gut); }
+  .marq-track, .marq-half { display: flex; flex-wrap: wrap; justify-content: center; }
+  .marq-dup, .marq-r { display: none; }
+  .marq-g { padding-right: 1.2em; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* ---- word masks (hero headline and section headings) ---- */
+  .w { display: inline-block; overflow: hidden; vertical-align: top; padding: 0 .05em .14em; margin: 0 -.05em -.14em; }
+  .w > span { display: inline-block; }
+  .mo [data-split] .w > span { transform: translate3d(0, 108%, 0); }
+  .mo [data-split].in .w > span { transform: none; transition: transform .75s var(--ease-out); transition-delay: calc(var(--i, 0) * 45ms); }
+  .mo .hero [data-split].in .w > span { transition-duration: .95s; transition-delay: calc(var(--i, 0) * 80ms + 160ms); }
+
+  /* ---- hero: the opening ---- */
+  .js .rise { opacity: 0; transform: translate3d(0, 20px, 0); animation: rise-safe .6s ease-out 3s both; }
+  .js .rise.in { opacity: 1; transform: none; animation: none; transition: opacity .6s ease-out, transform .8s var(--ease-out); transition-delay: calc(var(--d, 0) * 1ms); }
+  @keyframes rise-safe { to { opacity: 1; transform: none; } }
+
+  .mo .hero-media { scale: 1.1; will-change: transform; }
+  .mo.ready .hero-media { scale: 1; transition: scale 2.2s var(--ease-out); }
+  .mo.ready .hero-video.on { transition: opacity .8s ease; }
+
+  /* the counting line: one pass over the herd every few seconds */
+  .hero-scan {
+    position: absolute; z-index: -1; top: 0; bottom: 0; left: 0; width: 26vw; pointer-events: none; opacity: 0;
+    transform: translate3d(-26vw, 0, 0); border-right: 2px solid var(--lime);
+    background: linear-gradient(90deg, rgba(157, 189, 63, 0), rgba(157, 189, 63, .18));
+    box-shadow: 2px 0 16px rgba(157, 189, 63, .6);
+  }
+  .mo.ready .hero-scan { animation: scan 9s linear 1.4s infinite; }
+  .hero.off .hero-scan { animation-play-state: paused; }
+  @keyframes scan {
+    0% { opacity: 0; transform: translate3d(-26vw, 0, 0); }
+    4% { opacity: 1; }
+    33% { opacity: 1; }
+    36%, 100% { opacity: 0; transform: translate3d(100vw, 0, 0); }
+  }
+
+  /* ---- scroll-linked (compositor) ---- */
+  @keyframes hero-drift { to { transform: translate3d(0, 9%, 0) scale(1.16); } }
+  @keyframes hero-lift { to { transform: translate3d(0, -7vh, 0); } }
+  @keyframes word-part { to { transform: translate3d(calc(var(--dir, 1) * 6vw), 0, 0); } }
+  @keyframes shutter { to { transform: scaleY(0); } }
+  @keyframes frame-in { from { transform: scale(1.2); } to { transform: none; } }
+  @keyframes fillY { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+  @keyframes fillX { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  @keyframes node-on { from { transform: scale(.5); opacity: .35; } to { transform: none; opacity: 1; } }
+  @keyframes seal-on { from { transform: translate3d(-8px, 0, 0) scale(.94); opacity: .28; } to { transform: none; opacity: 1; } }
+  @keyframes ping { 0% { transform: scale(.7); opacity: 0; } 30% { opacity: .7; } 100% { transform: scale(2.6); opacity: 0; } }
+  @keyframes photo { from { transform: translate3d(0, -7%, 0); } to { transform: translate3d(0, 7%, 0); } }
+
+  /* hero: the picture settles back and zooms, the headline parts, the copy lifts */
+  .sd.mo .hero-media { animation: hero-drift linear both; animation-timeline: scroll(root); animation-range: 0 100vh; }
+  .sd.mo .hero-body { animation: hero-lift linear both; animation-timeline: scroll(root); animation-range: 0 80vh; }
+  .sd.mo .hero h1 .w { animation: word-part linear both; animation-timeline: scroll(root); animation-range: 0 70vh; }
+
+  /* field videos: a camera frame opening. Two dark shutter halves slide away from the centre (scaleY, so it
+     stays on the compositor; a clip-path wipe was repainting the figure on the main thread every frame),
+     and the picture settles from a slight zoom. */
+  .media { view-timeline: --m block; }
+  :is(.sd, .mo) .media::before, :is(.sd, .mo) .media::after {
+    content: ""; position: absolute; left: 0; right: 0; z-index: 4; height: calc(50% + 1px);
+    background: var(--base); pointer-events: none;
+  }
+  :is(.sd, .mo) .media::before { top: 0; transform-origin: 50% 0; border-bottom: 2px solid var(--lime); }
+  :is(.sd, .mo) .media::after { bottom: 0; transform-origin: 50% 100%; border-top: 2px solid var(--lime); }
+  .sd .media::before, .sd .media::after { animation: shutter linear both; animation-timeline: --m; animation-range: entry 30% cover 28%; }
+  .sd .media img { animation: frame-in linear both; animation-timeline: --m; animation-range: entry 20% cover 40%; }
+  .mo:not(.sd) .media img { transform: scale(1.2); }
+  .mo:not(.sd) .media.in::before, .mo:not(.sd) .media.in::after { transform: scaleY(0); transition: transform 1s var(--ease); }
+  .mo:not(.sd) .media.in img { transform: none; transition: transform 1.3s var(--ease-out); }
+
+  /* proof panel: bars grow while the figures count, the -2,6% lands last (the count is in greenvision.js) */
+  .mo .meter-fill { transform: scaleX(0); }
+  .mo .panel.in .meter-fill { transform: scaleX(1); transition: transform 1.2s var(--ease-q) .15s; }
+  .mo .panel.in .row:nth-child(2) .meter-fill { transition-delay: .3s; }
+  .mo .big-n { opacity: 0; transform: translate3d(0, 14px, 0) scale(.94); transform-origin: 0 100%; }
+  .mo .panel.in .big-n { opacity: 1; transform: none; transition: opacity .45s ease-out 1.15s, transform .8s var(--ease-out) 1.15s; }
+
+  /* stages: one rail filling with scroll; node and seal light as the front reaches them.
+     Everything keys off a reading line at 68% of the viewport height, so it holds for any list height:
+     the fill front is on that line while the list crosses it, and each stage lights when its own node
+     (15px under its top edge) crosses it. Ranges are viewport-relative lengths, no measuring. */
+  .stages { view-timeline: --rail block; }
+  .stage { view-timeline: --stg block; }
+  .node::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; border: 2px solid var(--lime); opacity: 0; }
+  .sd .stages::after { animation: fillY linear both; animation-timeline: --rail; animation-range: cover 32vh cover calc(100% - 68vh); }
+  .sd .stage .node, .sd .stage .seal { animation-timeline: --stg; animation-range: cover calc(32vh - 7px) cover calc(32vh + 37px); animation-fill-mode: both; animation-timing-function: linear; }
+  .sd .stage .node { animation-name: node-on; }
+  .sd .stage .seal { animation-name: seal-on; animation-range: cover calc(32vh - 7px) cover calc(32vh + 37px); }
+  .sd .stage .node::after { animation: ping linear both; animation-timeline: --stg; animation-range: cover calc(32vh - 7px) cover calc(32vh + 80px); }
+  .mo:not(.sd) .stages::after { transform: scaleY(0); transition: transform 1.5s linear; }
+  .mo:not(.sd) .stages.in::after { transform: scaleY(1); }
+  .mo:not(.sd) .stage .node { transform: scale(.5); opacity: .35; }
+  .mo:not(.sd) .stage .seal { transform: translate3d(-8px, 0, 0) scale(.94); opacity: .28; }
+  .mo:not(.sd) .stages.in .node, .mo:not(.sd) .stages.in .seal { transform: none; opacity: 1; transition: transform .6s var(--ease-out), opacity .6s ease-out; }
+  .mo:not(.sd) .stages.in .stage:nth-child(2) :is(.node, .seal) { transition-delay: .5s; }
+  .mo:not(.sd) .stages.in .stage:nth-child(3) :is(.node, .seal) { transition-delay: 1s; }
+  .mo:not(.sd) .stages.in .node::after { animation: ping 1s ease-out .1s both; }
+  .mo:not(.sd) .stages.in .stage:nth-child(2) .node::after { animation-delay: .6s; }
+  .mo:not(.sd) .stages.in .stage:nth-child(3) .node::after { animation-delay: 1.1s; }
+
+  /* contact: the photo drifts behind the copy, the CTA breathes while it is on screen */
+  .sec-contact { view-timeline: --ct block; }
+  .sd .contact-media { animation: photo linear both; animation-timeline: --ct; animation-range: cover 0% cover 100%; }
+  .sec-contact .btn-main { position: relative; }
+  .sec-contact .btn-main::after { content: ""; position: absolute; inset: -2px; border-radius: 999px; border: 2px solid var(--lime); opacity: 0; pointer-events: none; }
+  .mo .sec-contact .btn-main::after { animation: ring 3s var(--ease-out) 1s infinite; }
+  .sec-contact.off .btn-main::after { animation-play-state: paused; }
+  @keyframes ring { 0% { opacity: .75; transform: scale(1); } 60%, 100% { opacity: 0; transform: scale(1.18); } }
+
+  /* the marquee drifts, one loop */
+  .marq-track { animation: marq 46s linear infinite; will-change: transform; }
+  .marq.off .marq-track { animation-play-state: paused; }
+  @keyframes marq { to { transform: translate3d(-50%, 0, 0); } }
+}
+
+/* wide: the rail is horizontal and the three stages share one row, so they light one after the other along
+   the same reading line: the fill sweeps 16vh of scroll, the nodes sit at 0, 1/3 and 2/3 of it. */
+@media (min-width: 960px) and (prefers-reduced-motion: no-preference) {
+  .sd .stages::after { animation-name: fillX; animation-range: cover 32vh cover calc(32vh + 16vh); }
+  .sd .stage .node, .sd .stage .seal { animation-timeline: --rail; animation-range: cover calc(32vh - 20px) cover calc(32vh + 20px); }
+  .sd .stage:nth-child(2) :is(.node, .seal) { animation-range: cover calc(37.4vh - 20px) cover calc(37.4vh + 20px); }
+  .sd .stage:nth-child(3) :is(.node, .seal) { animation-range: cover calc(42.8vh - 20px) cover calc(42.8vh + 20px); }
+  .sd .stage:nth-child(2) .node::after { animation-timeline: --rail; animation-range: cover calc(37.4vh - 20px) cover calc(37.4vh + 60px); }
+  .sd .stage:nth-child(3) .node::after { animation-timeline: --rail; animation-range: cover calc(42.8vh - 20px) cover calc(42.8vh + 60px); }
+  .sd .stage:nth-child(1) .node::after { animation-timeline: --rail; animation-range: cover calc(32vh - 20px) cover calc(32vh + 60px); }
+  .mo:not(.sd) .stages::after { transform: scaleX(0); }
+  .mo:not(.sd) .stages.in::after { transform: scaleX(1); }
 }
