@@ -1,6 +1,6 @@
 # Home preview — English copy, for review
 
-Generated from `index.html` (Portuguese, the plan's copy) and `i18n-en.js` (the English, one object keyed by `data-i18n` / `data-i18n-attr`). **The English is ours and illustrative until reviewed.** Product names are not translated. Edit `i18n-en.js`, not this table.
+Side-by-side of the Portuguese page (`/previa/`, the plan's copy) and the English page (`/en/previa/`, `public/en/previa/index.html`). The English is real HTML now: since 2026-11-28 the page no longer swaps text in the browser from a dictionary (`i18n-en.js` and the `devboot-lingua` storage key are gone). **The English is ours and illustrative until reviewed.** Product names are not translated. The keys below are only row labels, kept from the old dictionary: **edit the English in `public/en/previa/index.html`, not this table**, and keep the table in step when the copy changes.
 
 | Key | Português (markup) | English |
 |---|---|---|
