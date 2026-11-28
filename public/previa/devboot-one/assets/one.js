@@ -34,7 +34,7 @@
 
   /* ---------- Reveal fallback: IntersectionObserver class toggle, only where scroll timelines are missing ---------- */
   var nativeTimeline = window.CSS && CSS.supports && CSS.supports('animation-timeline: view()');
-  var reveal = $$('.rv, .scene');
+  var reveal = $$('.rv, .scene, .win');
   if (!nativeTimeline) {
     if ('IntersectionObserver' in window) {
       var io = new IntersectionObserver(function (es) {
@@ -66,6 +66,27 @@
     })(el);
   }
   $$('[data-split]').forEach(split);
+
+  /* ---------- The lit sentence: each word gets an overlay copy that CSS fades in on the paragraph's timeline ---------- */
+  $$('[data-lit]').forEach(function (p) {
+    var i = 0;
+    (function walk(node) {
+      Array.prototype.slice.call(node.childNodes).forEach(function (k) {
+        if (k.nodeType === 3) {
+          var frag = document.createDocumentFragment();
+          k.textContent.split(/(\s+)/).forEach(function (part) {
+            if (!part) return;
+            if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(' ')); return; }
+            var w = document.createElement('span'); w.className = 'lw'; w.style.setProperty('--i', i++);
+            var t = document.createElement('span'); t.className = 'lt'; t.textContent = part;
+            var f = document.createElement('span'); f.className = 'lf'; f.textContent = part; f.setAttribute('aria-hidden', 'true');
+            w.appendChild(t); w.appendChild(f); frag.appendChild(w);
+          });
+          node.replaceChild(frag, k);
+        } else if (k.nodeType === 1) { walk(k); }
+      });
+    })(p);
+  });
 
   /* ---------- Count-up: one short rAF loop that ends; the figures also carry their final text for assistive tech ---------- */
   /* pt-BR thousands separator without Intl: the first Intl call costs tens of ms on a slow phone, mid-scroll */

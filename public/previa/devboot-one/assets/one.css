@@ -158,9 +158,12 @@ a { color: inherit; }
 .act-t p:last-child { margin-top: 12px; max-width: 30rem; font-size: 1.125rem; color: var(--t2); }
 
 .scene {
-  display: flex; flex-direction: column; gap: 14px; padding: 16px; min-height: 220px;
+  display: flex; flex-direction: column; gap: 14px; padding: 16px; width: 100%; min-width: 0; aspect-ratio: 5 / 4;
   background: var(--s1); border: 1px solid var(--line); border-radius: 20px;
 }
+/* the frames are windows, like the dashboard under the hero: wider than tall, with the three lights */
+.scene::before, .lights i { content: ""; flex: none; width: 10px; height: 10px; border-radius: 50%; background: #ff5f57; }
+.scene::before { margin-bottom: 2px; box-shadow: 16px 0 0 #febc2e, 32px 0 0 #28c840; }
 .bub { max-width: 88%; padding: 12px 16px; font-size: 1rem; line-height: 1.4; }
 .bub-u { align-self: flex-end; background: var(--bub-u); color: var(--bub-u-t); border-radius: 18px 18px 6px 18px; font-weight: 500; }
 .dots { display: flex; gap: 6px; align-self: flex-start; padding: 14px 16px; background: var(--s2); border-radius: 18px 18px 18px 6px; }
@@ -507,9 +510,11 @@ a { color: inherit; }
 }
 
 /* ======================================================================
-   Pinned stage: "Da pergunta à decisão". The track is tall, the stage sticks, and the page's own
-   scroll drives three acts that replace each other in place. Only where scroll timelines exist
-   (html.pin, set before first paint), motion is welcome and the screen is tall enough to hold it.
+   Pinned stage: "Da pergunta à decisão", structured like the design canvas's own: a tall track, a sticky
+   stage under the 56px bar, a short centred progress line on top, and three centred layers that replace each
+   other in place (word, line of text, then the landscape window with the scene). The page's own scroll drives
+   it. Only where scroll timelines exist (html.pin, set before first paint), motion is welcome and the
+   screen is tall enough to hold it.
    ====================================================================== */
 @media (prefers-reduced-motion: no-preference) and (min-height: 640px) {
   @keyframes a-in { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
@@ -527,24 +532,28 @@ a { color: inherit; }
     position: relative; margin-top: 12px; height: calc(var(--stage-h) + 190vh);
     view-timeline: --stage block; view-timeline-inset: 56px calc(var(--dock) + var(--safe-b) + 12px);
   }
-  html.pin .stage { position: sticky; top: 56px; height: var(--stage-h); padding-top: 20px; box-sizing: border-box; }
-  html.pin .stage::before, html.pin .stage::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; border-radius: 3px; }
+  html.pin .stage { position: sticky; top: 56px; height: var(--stage-h); padding-top: 32px; box-sizing: border-box; }
+  html.pin .stage::before, html.pin .stage::after { content: ""; position: absolute; left: 0; right: 0; top: 8px; width: min(420px, 80%); margin: 0 auto; height: 3px; border-radius: 3px; }
   html.pin .stage::before { background: var(--line); }
   html.pin .stage::after { background: var(--acc); transform-origin: left; transform: scaleX(0); animation: fill linear both; animation-timeline: --stage; animation-range: contain 0% contain 100%; }
   html.pin .sent { display: block; position: absolute; left: 0; top: calc(190vh * 0.56); width: 1px; height: 1px; pointer-events: none; }
 
   /* The three acts share one pair of rows (text, scene) through subgrid, so the tallest paragraph sets the
      text row for all of them and every scene frame sits at exactly the same place. */
-  html.pin .acts { margin: 0; height: 100%; display: grid; grid-template-rows: auto minmax(0, 1fr); row-gap: 12px; }
-  html.pin .act { grid-area: 1 / 1 / 3 / 2; display: grid; grid-template-rows: subgrid; row-gap: 12px; min-height: 0; pointer-events: none; }
-  html.pin .act h3 { font-size: clamp(2.5rem, 11vw, 4.5rem); }
-  html.pin .act-t p:last-child { margin-top: 6px; font-size: 0.9375rem; line-height: 1.38; }
-  html.pin .scene { align-self: start; height: min(100%, 31rem); min-height: 0; overflow: hidden; padding: 12px; gap: 8px; animation: none; }
-  html.pin .scene .bub { max-width: 96%; padding: 9px 14px; font-size: 0.9375rem; }
+  html.pin .acts { margin: 0; height: 100%; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto; align-content: start; row-gap: 14px; }
+  html.pin .act { grid-area: 1 / 1 / 3 / 2; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: subgrid; gap: 14px 0; align-items: start; min-height: 0; pointer-events: none; text-align: center; }
+  html.pin .act h3 { font-size: clamp(2.75rem, min(13vw, 13svh), 7rem); margin-left: -0.08em; }
+  html.pin .act-t p:last-child { margin: 6px auto 0; max-width: 36rem; font-size: 0.9375rem; line-height: 1.38; }
+  /* the three frames share one row, so all three are as tall as the tallest scene (never clipped); the ratio is the floor */
+  html.pin .scene { align-self: stretch; justify-self: center; width: min(100%, 52rem); padding: 12px; gap: 8px; animation: none; text-align: left; }
+  html.pin .scene .bub { max-width: 96%; padding: 8px 14px; font-size: 0.875rem; }
   html.pin .bub-keep { display: block; }
   html.pin .tbl { font-size: 0.8125rem; }
-  html.pin .tbl th, html.pin .tbl td, html.pin .tbl tfoot th, html.pin .tbl tfoot td { padding-top: 6px; padding-bottom: 6px; }
-  html.pin .confirm { padding: 14px; gap: 8px; }
+  html.pin .tbl th, html.pin .tbl td, html.pin .tbl tfoot th, html.pin .tbl tfoot td { padding-top: 4px; padding-bottom: 4px; }
+  html.pin .confirm { padding: 12px; gap: 6px; }
+  html.pin .confirm .act-do { font-size: 1rem; }
+  html.pin .kv { grid-template-columns: none; grid-template-rows: auto auto; grid-auto-flow: column; justify-content: space-between; gap: 0 12px; font-size: 0.8125rem; }
+  html.pin .row { margin-top: 2px; }
   html.pin .t3 .act:nth-child(3) .scene { pointer-events: auto; }
 
   /* where each act is in the pin: out / in windows, as a share of the pinned distance */
@@ -575,16 +584,105 @@ a { color: inherit; }
   html.pin .act .tbl tbody tr, html.pin .act .tbl tfoot, html.pin .act .scene .bub-b, html.pin .act .confirm { opacity: 1; }
 }
 
-@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) and (min-height: 640px) {
-  html.pin .acts { grid-template-rows: minmax(0, 1fr); grid-template-columns: minmax(0, 1fr); }
-  html.pin .act { grid-area: 1 / 1; grid-template-columns: 1fr 1fr; grid-template-rows: minmax(0, 1fr); column-gap: 56px; align-items: center; }
-  html.pin .act:nth-child(even) .act-t { order: 0; }
-  html.pin .act-t { align-self: start; padding-top: 4vh; }
-  html.pin .act-t p:last-child { font-size: 1.125rem; }
-  html.pin .scene { align-self: center; height: min(100%, 34rem); padding: 22px; gap: 14px; }
-  html.pin .scene .bub { font-size: 1rem; }
-  html.pin .tbl { font-size: 0.9375rem; }
+@media (min-width: 720px) and (prefers-reduced-motion: no-preference) and (min-height: 640px) {
+  html.pin .scene { aspect-ratio: 2 / 1; padding: 16px; gap: 10px; }
+  html.pin .scene .bub { font-size: 0.9375rem; }
+  html.pin .tbl { font-size: 0.875rem; }
+  html.pin .tbl th, html.pin .tbl td, html.pin .tbl tfoot th, html.pin .tbl tfoot td { padding-top: 6px; padding-bottom: 6px; }
+  html.pin .act-t p:last-child { font-size: 1.0625rem; }
+  html.pin .kv { font-size: 0.9375rem; }
 }
+/* less height to share: no ratio at all (the frame is as tall as its content, never clipped) */
+@media (max-height: 799px) and (prefers-reduced-motion: no-preference) and (min-height: 640px) { html.pin .scene { aspect-ratio: auto; } }
+@media (max-height: 759px), (max-width: 359px) {
+  @media (prefers-reduced-motion: no-preference) and (min-height: 640px) {
+    html.pin .scene { padding: 10px; gap: 6px; }
+    html.pin .scene::before { display: none; }
+    html.pin .scene .bub { padding: 6px 12px; }
+    html.pin .tbl { font-size: 0.78125rem; }
+    html.pin .tbl th, html.pin .tbl td, html.pin .tbl tfoot th, html.pin .tbl tfoot td { padding-top: 3px; padding-bottom: 3px; }
+  }
+}
+
+/* ======================================================================
+   Pieces of the design canvas that the first pass left out: the dashboard window that straightens with the
+   scroll, the running band, and the sentence that lights up word by word. Transform and opacity only.
+   ====================================================================== */
+.winwrap { padding: 8px var(--gr) 56px var(--g); }
+.win {
+  max-width: 1100px; margin: 0 auto; padding: 12px; border-radius: 22px;
+  background: linear-gradient(180deg, var(--s1), var(--bg)); border: 1px solid var(--line); box-shadow: 0 40px 120px var(--glow);
+}
+.win-h { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; margin-bottom: 12px; }
+.lights { display: flex; gap: 6px; }
+.lights i:nth-child(2) { background: #febc2e; } .lights i:nth-child(3) { background: #28c840; }
+.win-cap { font-size: 0.75rem; line-height: 1.3; color: var(--t2); }
+/* three tiles stay in one row on every width: the window is wider than it is tall */
+.win-t { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.tile { min-width: 0; padding: 9px 8px; border-radius: 14px; background: var(--s2); }
+.tile small { display: block; font-size: 0.6875rem; line-height: 1.25; color: var(--t2); }
+.tile b { display: block; margin-top: 3px; font-size: clamp(0.8125rem, 4.4vw, 2.25rem); line-height: 1.15; font-weight: 800; letter-spacing: -0.04em; white-space: nowrap; }
+.tile-g { background: color-mix(in srgb, var(--acc) 14%, var(--bg)); border: 1px solid color-mix(in srgb, var(--acc) 32%, transparent); }
+.tile-g small, .tile-g b { color: var(--acc-t); }
+.win-b { display: grid; gap: 6px; margin-top: 6px; }
+.win-c, .win-a { min-width: 0; padding: 12px; border-radius: 14px; background: var(--s2); }
+.cap { margin-bottom: 10px; font-size: 0.75rem; color: var(--t2); }
+.bars { display: flex; align-items: flex-end; gap: 8px; height: 96px; }
+.bars i { flex: 1; height: var(--h); border-radius: 6px; background: color-mix(in srgb, var(--t) 18%, var(--s2)); }
+.bars i.hi { background: var(--acc); }
+.win-a { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+.who { display: flex; align-items: center; gap: 10px; font-size: 0.875rem; font-weight: 700; }
+.spark { flex: none; width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; background: var(--acc); color: var(--on-acc); }
+.say { font-size: 0.9375rem; line-height: 1.45; }
+.pill-w { min-height: 40px; margin-top: 0; padding: 0 16px; font-size: 0.875rem; }
+@media (min-width: 720px) {
+  .winwrap { padding-bottom: 96px; }
+  .win { padding: 28px; border-radius: 30px; }
+  .win-h { margin-bottom: 22px; } .win-cap { font-size: 0.8125rem; }
+  .win-t { gap: 16px; } .tile { padding: 22px; border-radius: 20px; }
+  .tile small { font-size: 0.8125rem; } .tile b { margin-top: 6px; }
+  .win-b { grid-template-columns: 2fr 1fr; gap: 16px; margin-top: 16px; }
+  .win-c, .win-a { padding: 22px; border-radius: 20px; } .win-a { gap: 14px; justify-content: center; }
+  .cap { margin-bottom: 14px; font-size: 0.8125rem; } .bars { height: 130px; gap: 12px; }
+  .bars i { border-radius: 8px; }
+}
+
+/* the running band: two copies of the line, the track slides by half its own width, then starts over */
+.faixa { overflow: hidden; white-space: nowrap; padding: 18px 0; border-block: 1px solid var(--line); }
+.mq { display: inline-flex; gap: 36px; padding-right: 36px; font-size: clamp(1.375rem, 5.2vw, 1.75rem); font-weight: 800; letter-spacing: -0.03em; color: var(--t3); }
+.mq i { font-style: normal; color: var(--acc-t); }
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+/* the sentence: the words are always there; where scroll timelines exist, an overlay copy of each word fades in on
+   the paragraph's own timeline, one word after the next (opacity only, never an animated colour) */
+.manifesto { padding: 88px var(--gr) 88px var(--g); }
+.lit { max-width: 1000px; margin: 0 auto; font-size: clamp(2rem, 5.2vw, 4rem); line-height: 1.12; letter-spacing: -0.045em; font-weight: 700; text-wrap: balance; }
+.lit em { font-style: normal; color: var(--acc-t); }
+.lw { position: relative; display: inline-block; }
+.lf { display: none; }
+@media (min-width: 720px) { .manifesto { padding-block: 150px; } }
+@keyframes lw-on { to { opacity: 1; } }
+@keyframes win-tilt {
+  from { opacity: 0.5; transform: perspective(1400px) rotateX(28deg) scale(0.88); }
+  to { opacity: 1; transform: perspective(1400px) rotateX(0deg) scale(1); }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .win { animation: win-tilt linear both; animation-timeline: view(); animation-range: entry 10% cover 40%; }
+    .lit { view-timeline: --lit block; }
+    .lit .lt { color: color-mix(in srgb, var(--t) 17%, var(--bg)); }
+    .lit .lf {
+      display: block; position: absolute; left: 0; top: 0; opacity: 0; pointer-events: none;
+      animation: lw-on linear both; animation-timeline: --lit;
+      animation-range: cover calc(14% + var(--i) * 3%) cover calc(22% + var(--i) * 3%);
+    }
+  }
+}
+@supports not (animation-timeline: view()) {
+  html.js .win { opacity: 0; transform: perspective(1400px) rotateX(18deg) scale(0.92); transition: opacity 0.5s var(--ease), transform 0.8s var(--ease); }
+  html.js .win.in { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: no-preference) { .mq { animation: marquee 32s linear infinite; } }
 
 /* ======================================================================
    Hero leaves with the scroll: the two lines of the lockup drift apart (CSS scroll timeline, compositor)
@@ -602,13 +700,25 @@ a { color: inherit; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
-  html.js .rv, html.js .scene { opacity: 1 !important; transform: none !important; }
+  html.js .rv, html.js .scene, html.js .win { opacity: 1 !important; transform: none !important; }
 }
 
 @media (max-width: 359px) { .scene { padding: 12px; } .tbl { font-size: 0.8125rem; } .tbl th, .tbl td, .tbl tfoot th, .tbl tfoot td { padding-left: 6px; padding-right: 6px; } }
 @media (min-width: 400px) { .tbl th, .tbl td, .tbl tfoot th, .tbl tfoot td { padding-left: 12px; padding-right: 12px; } }
 
 /* ---------- Wider screens ---------- */
+/* phone frames stay wide: the same compact content the pinned stage uses, so the frame is not taller than it is wide */
+@media (max-width: 719px) {
+  .scene { padding: 12px; gap: 8px; }
+  .scene .bub { padding: 8px 14px; font-size: 0.875rem; }
+  .tbl { font-size: 0.8125rem; }
+  .tbl th, .tbl td, .tbl tfoot th, .tbl tfoot td { padding-top: 4px; padding-bottom: 4px; }
+  .confirm { padding: 12px; gap: 6px; }
+  .confirm .act-do { font-size: 1rem; }
+  .kv { grid-template-columns: none; grid-template-rows: auto auto; grid-auto-flow: column; justify-content: space-between; gap: 0 12px; font-size: 0.8125rem; }
+  .row { margin-top: 2px; }
+}
+@media (min-width: 720px) and (max-width: 1023px) { .scene { aspect-ratio: 16 / 9; width: min(100%, 46rem); margin-inline: auto; } }
 @media (min-width: 720px) {
   .hero { text-align: center; padding-top: 72px; padding-bottom: 80px; }
   .lead { margin-left: auto; margin-right: auto; }
@@ -625,9 +735,9 @@ a { color: inherit; }
 }
 @media (min-width: 1024px) {
   .acts { gap: 96px; }
-  .act { grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
-  .act:nth-child(even) .act-t { order: 2; }
-  .scene { padding: 24px; min-height: 280px; }
+  .act { grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 56px; align-items: center; }
+  .scene { padding: 20px; aspect-ratio: 16 / 10; }
+  .tbl th, .tbl td, .tbl tfoot th, .tbl tfoot td { padding-top: 8px; padding-bottom: 8px; }
 }
 @media (max-height: 480px) and (orientation: landscape) {
   .chat { max-height: 56svh; }
