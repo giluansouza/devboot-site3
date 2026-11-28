@@ -20,6 +20,10 @@
     else if (t === 'claro') r.setAttribute('data-theme', 'light');
   } catch (e) {}
   r.classList.add('js');
+  try {
+    if (window.CSS && CSS.supports && CSS.supports('animation-timeline: view()') &&
+        !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) r.classList.add('pin');
+  } catch (e) {}
 })();
 </script>
 <link rel="preload" href="assets/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -54,9 +58,9 @@
 <main id="conteudo">
 
   <section class="hero" id="topo">
-    <p class="eyebrow">AI-Native Business OS</p>
-    <p class="lockup" aria-label="Devboot One"><span class="lk-a" aria-hidden="true">Devboot</span><span class="lk-b" aria-hidden="true">One.</span></p>
-    <h1>O sistema que <em>se adapta</em> à sua empresa.</h1>
+    <p class="eyebrow"><span class="sr">AI-Native Business OS</span><span class="ty" aria-hidden="true"><span class="tw"><span style="--i:0">A</span><span style="--i:1">I</span><span style="--i:2">-</span><span style="--i:3">N</span><span style="--i:4">a</span><span style="--i:5">t</span><span style="--i:6">i</span><span style="--i:7">v</span><span style="--i:8">e</span></span> <span class="tw"><span style="--i:9">B</span><span style="--i:10">u</span><span style="--i:11">s</span><span style="--i:12">i</span><span style="--i:13">n</span><span style="--i:14">e</span><span style="--i:15">s</span><span style="--i:16">s</span></span> <span class="tw"><span style="--i:17">O</span><span style="--i:18">S</span></span></span></p>
+    <p class="lockup" aria-label="Devboot One"><span class="lk-a" aria-hidden="true"><span class="lk-m"><span class="lk-i">Devboot</span></span></span><span class="lk-b" aria-hidden="true"><span class="lk-m"><span class="ch" style="--i:0">O</span><span class="ch" style="--i:1">n</span><span class="ch" style="--i:2">e</span><span class="ch" style="--i:3">.</span></span></span></p>
+    <h1><span class="w"><span style="--i:0">O</span></span> <span class="w"><span style="--i:1">sistema</span></span> <span class="w"><span style="--i:2">que</span></span> <em><span class="w"><span style="--i:3">se</span></span> <span class="w"><span style="--i:4">adapta</span></span></em> <span class="w"><span style="--i:5">à</span></span> <span class="w"><span style="--i:6">sua</span></span> <span class="w"><span style="--i:7">empresa.</span></span></h1>
     <p class="lead">Estamos criando um sistema de gestão em que você pode pedir o que precisa em linguagem natural, ver a resposta com os dados da operação e confirmar ações antes da execução.</p>
     <div class="cta">
       <button class="btn btn-p" type="button" data-chat="piloto">Quero participar como piloto</button>
@@ -66,13 +70,15 @@
   </section>
 
   <section class="demo" id="demonstracao" aria-labelledby="demo-h">
-    <h2 id="demo-h" class="rv">Da pergunta à decisão</h2>
+    <h2 id="demo-h" data-split>Da pergunta à decisão</h2>
 
+    <div class="track" id="demo-track">
+    <div class="stage">
     <ol class="acts">
-      <li class="act rv">
+      <li class="act">
         <div class="act-t">
           <p class="n" aria-hidden="true">01</p>
-          <h3>Entende.</h3>
+          <h3><span>Entende.</span></h3>
           <p>“Quais contas vencem esta semana?” é um exemplo do que você pode perguntar.</p>
         </div>
         <div class="scene" role="group" aria-label="Demonstração, passo 1">
@@ -81,10 +87,10 @@
         </div>
       </li>
 
-      <li class="act rv">
+      <li class="act">
         <div class="act-t">
           <p class="n" aria-hidden="true">02</p>
-          <h3>Adapta.</h3>
+          <h3><span>Adapta.</span></h3>
           <p>A demonstração organiza a resposta por vencimento e valor em uma visão que você pode conferir.</p>
         </div>
         <div class="scene" role="group" aria-label="Demonstração, passo 2">
@@ -103,13 +109,14 @@
         </div>
       </li>
 
-      <li class="act rv">
+      <li class="act">
         <div class="act-t">
           <p class="n" aria-hidden="true">03</p>
-          <h3>Executa.</h3>
+          <h3><span>Executa.</span></h3>
           <p>Quando uma ação exigir confirmação, o sistema mostra o que será feito e pede a sua aprovação.</p>
         </div>
         <div class="scene" role="group" aria-label="Demonstração, passo 3">
+          <p class="bub bub-u bub-keep" aria-hidden="true">Quais contas vencem esta semana?</p>
           <div class="confirm">
             <p class="k">O que será feito</p>
             <p class="act-do">Dar baixa no aluguel de novembro</p>
@@ -123,11 +130,14 @@
         </div>
       </li>
     </ol>
+    </div>
+    <span class="sent" aria-hidden="true"></span>
+    </div>
   </section>
 
   <section class="sec band" id="adaptativo" aria-labelledby="ad-h">
     <div class="wrap">
-      <header class="sec-h rv"><p class="eyebrow-s">Painel adaptativo</p><h2 id="ad-h">O painel muda<br>com o mês.</h2><p>No início, as contas. No meio, o orçamento. No fim, o fechamento. Escolha um dia e veja a tela se reorganizar.</p></header>
+      <header class="sec-h"><p class="eyebrow-s rise">Painel adaptativo</p><h2 id="ad-h" data-split>O painel muda<br>com o mês.</h2><p class="rise" style="--d:2">No início, as contas. No meio, o orçamento. No fim, o fechamento. Escolha um dia e veja a tela se reorganizar.</p></header>
       <div class="segs rv" data-segs="days" role="group" aria-label="Dia do mês"></div>
       <div class="panel rv" data-panel="days" aria-live="polite"></div>
     </div>
@@ -135,7 +145,7 @@
 
   <section class="sec" id="generativo" aria-labelledby="ge-h">
     <div class="wrap">
-      <header class="sec-h rv"><p class="eyebrow-s">Interface generativa</p><h2 id="ge-h">Peça a tela.<br>Ela aparece.</h2><p>Ninguém programou essas telas. A IA escolhe componentes testados, o sistema valida as permissões e você salva o que quiser no painel.</p></header>
+      <header class="sec-h"><p class="eyebrow-s rise">Interface generativa</p><h2 id="ge-h" data-split>Peça a tela.<br>Ela aparece.</h2><p class="rise" style="--d:2">Ninguém programou essas telas. A IA escolhe componentes testados, o sistema valida as permissões e você salva o que quiser no painel.</p></header>
       <div class="segs rv" data-segs="gen" role="group" aria-label="Pedido de exemplo"></div>
       <div class="panel panel-dark rv" data-panel="gen" aria-live="polite"></div>
     </div>
@@ -143,11 +153,11 @@
 
   <section class="sec band" id="agente" aria-labelledby="ag-h">
     <div class="wrap">
-      <header class="sec-h rv"><p class="eyebrow-s">Agente operacional</p><h2 id="ag-h">A IA pede.<br>O sistema executa.</h2><p>Nada sensível acontece sem a sua confirmação. Experimente.</p></header>
+      <header class="sec-h"><p class="eyebrow-s rise">Agente operacional</p><h2 id="ag-h" data-split>A IA pede.<br>O sistema executa.</h2><p class="rise" style="--d:2">Nada sensível acontece sem a sua confirmação. Experimente.</p></header>
       <div class="agent rv">
         <div class="agent-chat">
           <p class="bub bub-u">Dá baixa no aluguel de novembro.</p>
-          <p class="bub bub-b">Encontrei: <b>Aluguel · R$ 2.700,00</b>, vence hoje, conta Inter. Confirma a baixa?</p>
+          <div class="slot"><p class="dots" aria-hidden="true"><i></i><i></i><i></i></p><p class="bub bub-b">Encontrei: <b>Aluguel · R$ 2.700,00</b>, vence hoje, conta Inter. Confirma a baixa?</p></div>
           <div class="agent-act" data-agent="ask"><button class="btn btn-p btn-sm" type="button" data-agent-go="ok">Confirmar</button></div>
           <div class="agent-act" data-agent="done" hidden>
             <p class="bub bub-ok">Baixa registrada. Saldo atualizado e ação gravada no log de auditoria.</p>
@@ -161,7 +171,7 @@
 
   <section class="sec" id="setores" aria-labelledby="se-h">
     <div class="wrap">
-      <header class="sec-h rv"><p class="eyebrow-s">Um motor. Vários negócios.</p><h2 id="se-h">Fala a língua<br>de cada operação.</h2><p>Serviços, produção, comércio. Cada novo negócio deixa o motor mais capaz.</p></header>
+      <header class="sec-h"><p class="eyebrow-s rise">Um motor. Vários negócios.</p><h2 id="se-h" data-split>Fala a língua<br>de cada operação.</h2><p class="rise" style="--d:2">Serviços, produção, comércio. Cada novo negócio deixa o motor mais capaz.</p></header>
       <div class="segs rv" data-segs="seg" role="group" aria-label="Tipo de negócio"></div>
       <div class="panel rv" data-panel="seg" aria-live="polite"></div>
     </div>
@@ -169,7 +179,7 @@
 
   <section class="sec band" id="confianca" aria-labelledby="co-h">
     <div class="wrap">
-      <h2 id="co-h" class="rv">Feito para confiar.</h2>
+      <h2 id="co-h" data-split>Feito para confiar.</h2>
       <div class="trust">
         <article class="rv"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><h3>Permissões no sistema</h3><p>Quem pode o quê é decidido pelas regras do sistema, nunca pelo modelo de IA. Os dados de cada empresa ficam isolados.</p></article>
         <article class="rv"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg><h3>Confirmação e auditoria</h3><p>Ações sensíveis pedem o seu sim. Cada operação fica registrada com quem pediu, o que mudou e quando.</p></article>
@@ -180,23 +190,23 @@
 
   <section class="sec" id="whatsapp" aria-labelledby="wa-h">
     <div class="wrap wa">
-      <header class="sec-h rv"><p class="eyebrow-s">Onde você já está</p><h2 id="wa-h">No navegador.<br>E no WhatsApp.</h2><p>Mande um áudio com a despesa, peça o resumo do caixa ou receba um alerta quando algo sair do previsto. Sem instalar nada.</p></header>
+      <header class="sec-h"><p class="eyebrow-s rise">Onde você já está</p><h2 id="wa-h" data-split>No navegador.<br>E no WhatsApp.</h2><p class="rise" style="--d:2">Mande um áudio com a despesa, peça o resumo do caixa ou receba um alerta quando algo sair do previsto. Sem instalar nada.</p></header>
       <div class="phone rv">
         <p class="wb wb-u">Gastei 280 no supermercado, no cartão Inter.</p>
-        <p class="wb">Registrado: R$ 280,00 · Supermercado · Cartão Inter. Você já usou 74% do orçamento dessa categoria.</p>
-        <p class="wb">Aviso: a fatura do cartão fecha em 3 dias.</p>
+        <div class="slot"><p class="dots" aria-hidden="true"><i></i><i></i><i></i></p><p class="wb">Registrado: R$ 280,00 · Supermercado · Cartão Inter. Você já usou 74% do orçamento dessa categoria.</p></div>
+        <div class="slot"><p class="dots" aria-hidden="true"><i></i><i></i><i></i></p><p class="wb">Aviso: a fatura do cartão fecha em 3 dias.</p></div>
       </div>
     </div>
   </section>
 
   <section class="pilot" id="piloto" aria-labelledby="pilot-h">
-    <h2 id="pilot-h" class="rv">Quer testar o Devboot One na sua empresa?</h2>
-    <p class="rv">Conte qual rotina você quer melhorar. A Devboot avalia com você se ela faz sentido para o piloto.</p>
-    <div class="cta rv">
+    <h2 id="pilot-h" data-split>Quer testar o Devboot One na sua empresa?</h2>
+    <p class="rise" style="--d:2">Conte qual rotina você quer melhorar. A Devboot avalia com você se ela faz sentido para o piloto.</p>
+    <div class="cta rise" style="--d:3">
       <button class="btn btn-p" type="button" data-chat="piloto">Quero participar como piloto</button>
       <button class="btn btn-s" type="button" data-wa="one">Falar com a Devboot</button>
     </div>
-    <p class="alt rv">
+    <p class="alt rise" style="--d:4">
       <a class="ul" href="mailto:contato@devboot.com.br">Falar por e-mail</a>
       <span class="mail">contato@devboot.com.br</span>
       <button class="ul" type="button" data-chat="investidor">Sou investidor</button>
