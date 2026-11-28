@@ -29,3 +29,8 @@ Devboot One, Loja no Mercado Livre e Falar com a Devboot. A loja cita só o nome
 | "Falar com a Devboot" | rótulo do botão de contato da prévia da home |
 | mensagem do WhatsApp | `public/previa/assets/home.js`, mensagem geral `devboot` |
 | "Conversa pelo WhatsApp" | não existia; rótulo do canal, escrito aqui |
+
+## Versão em inglês
+
+`public/en/links/index.html` (URL `/en/links/`) é a mesma página com o texto em inglês; não tem cópia de arquivo: fontes e marcas vêm de `/links/assets/` e `/img/`.
+Os destinos dos botões não mudam (os sites de destino estão em português); só a mensagem pré-preenchida do WhatsApp foi traduzida.
