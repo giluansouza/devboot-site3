@@ -1,23 +1,29 @@
-/* Devboot home. Typography is the image; one signature colour (Devboot red); native scroll.
+/* Devboot home. Typography is the image; lime is the signature colour; Devboot red is a punctual accent; native scroll.
    Type is fixed (Cartaz). Mobile first: the base rules are the phone. */
 
 /* ---------- Fonts: self-hosted latin subsets, all SIL OFL. ---------- */
 @font-face { font-family: "Big Shoulders Display"; src: url("fonts/big-shoulders-display-latin.woff2") format("woff2"); font-weight: 500 900; font-display: swap; }
 @font-face { font-family: "Hanken Grotesk"; src: url("fonts/hanken-grotesk-latin.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
 
-/* ---------- Tokens. Cartaz type, red signature, light theme is the default. ----------
-   --sig       the signature colour as a SURFACE (bands, buttons, hover fills); --on-sig is the text on it.
-   --sig-tx    the signature colour as TEXT or a ring on an --ink surface (dark card in light theme, light card in dark theme). */
+/* ---------- Tokens. Cartaz type, lime signature, red accent, light theme is the default. ----------
+   --sig       lime, the signature colour as a SURFACE (bands, buttons, hover fills); --on-sig is the ink text on it.
+   --sig-tx    lime as TEXT or a ring on an --ink surface (dark card in light theme, light card in dark theme).
+   --red-t     Devboot red as small text or a mark on the PAGE background. Its role is fixed: brand marks only
+               (index numbers, section markers, link-hover underline). Never a fill, never a button, never a band.
+   --red-sig   the same red as a mark on a LIME surface (the marquee asterisks).
+   --sig-edge  a thin ink ring on lime buttons in the light theme: lime on paper is only 1.14:1, so the button's edge needs it. */
 :root {
   --bg: #eeece4;
   --surface: #e2dfd4;
   --ink: #14150f;
   --ink-2: #4c4e44;
   --line: #c9c6b9;
-  --sig: #a80400;
-  --on-sig: #ffffff;
-  --sig-tx: #ff3b30;
+  --sig: #cdeb3a;
+  --on-sig: #14150f;
+  --sig-tx: #cdeb3a;
   --red-t: #a80400;
+  --red-sig: #a80400;
+  --sig-edge: var(--ink);
   --pend: #6b4a00;
   --wm-light: block;
   --wm-dark: none;
@@ -45,20 +51,20 @@
   color-scheme: light;
 }
 
-/* Devboot red, deepened. --sig is the red as a SURFACE (white text on it, 7.8:1). --sig-tx is red text on an --ink surface:
-   on the dark card of the light theme it is a bright red, #ff3b30 (5.18:1 on #14150f); on the light card of the dark theme it is
-   the fill red itself, #a80400 (6.56:1 on #eeece4). --red-t is red text on the page background: #a80400 on paper, #ff3b30 on the dark page (5.3:1). */
+/* Lime #cdeb3a with ink #14150f on it (13.6:1). --sig-tx is lime as text on an --ink surface: on the dark card of the light
+   theme it is the lime itself; on the light card of the dark theme it is a dark lime, #566a00. --red-t is Devboot red on the
+   page background: #a80400 on paper (6.6:1), #ff3b30 on the dark page (5.3:1). Measured pairs are listed in the task report. */
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --bg: #10110d; --surface: #1a1b15; --ink: #eeece4; --ink-2: #a6a898; --line: #2e3027;
-    --sig-tx: #a80400; --red-t: #ff3b30; --pend: #e8c46a;
+    --sig-tx: #566a00; --red-t: #ff3b30; --pend: #e8c46a; --sig-edge: transparent;
     --wm-light: none; --wm-dark: block; color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
   --bg: #10110d; --surface: #1a1b15; --ink: #eeece4; --ink-2: #a6a898; --line: #2e3027;
-  --sig-tx: #a80400; --red-t: #ff3b30; --pend: #e8c46a;
+  --sig-tx: #566a00; --red-t: #ff3b30; --pend: #e8c46a; --sig-edge: transparent;
   --wm-light: none; --wm-dark: block; color-scheme: dark;
 }
 
@@ -109,6 +115,8 @@ button { font: inherit; color: inherit; }
   padding-bottom: 2px;
 }
 @media (hover: hover) {
+  .ul:hover { background-image: linear-gradient(var(--red-t), var(--red-t)); }
+  .menu .ul:hover { background-image: linear-gradient(currentColor, currentColor); }
   .ul:hover { background-size: 0 1.5px; background-position: 100% 100%; animation: ul-redraw 0.9s var(--ease) 0.35s forwards; }
 }
 @keyframes ul-redraw { from { background-size: 0 1.5px; background-position: 0 100%; } to { background-size: 100% 1.5px; background-position: 0 100%; } }
@@ -117,7 +125,7 @@ button { font: inherit; color: inherit; }
   display: inline-flex; align-items: center; gap: 0.6em;
   min-height: 52px; padding: 0 22px;
   border: 0; border-radius: 999px; cursor: pointer;
-  background: var(--sig); color: var(--on-sig);
+  background: var(--sig); color: var(--on-sig); box-shadow: inset 0 0 0 1.5px var(--sig-edge);
   font-weight: 700; font-size: 1rem; text-decoration: none;
   transition: transform 0.35s var(--ease-out);
 }
@@ -222,7 +230,7 @@ body.menu-open .brand { visibility: hidden; }
 .hl { position: relative; font-style: var(--hl-style); display: inline-block; z-index: 0; color: var(--on-sig); }
 .hl::before {
   content: ""; position: absolute; z-index: -1;
-  left: -0.04em; right: -0.04em; top: 0.08em; bottom: 0.02em;
+  left: -0.04em; right: -0.04em; top: -0.04em; bottom: 0.02em;
   background: var(--sig);
   transform-origin: 0 50%;
 }
@@ -242,14 +250,16 @@ body.menu-open .brand { visibility: hidden; }
   padding: 0.12em 0 0.06em;
 }
 .mq-track { display: inline-flex; align-items: center; gap: 0.3em; will-change: transform; }
-.mq-track i { font-style: normal; font-size: 0.5em; }
+.mq-track i { font-style: normal; font-size: 0.5em; color: var(--red-sig); }
 
 /* ---------- 2 · Method ---------- */
 .method { padding: 14vh var(--gr) 10vh var(--g); }
 .kicker {
   font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
   color: var(--ink-2); margin-bottom: 18px;
+  display: flex; align-items: center; gap: 10px;
 }
+.kicker::before { content: ""; flex: none; width: 8px; height: 8px; background: var(--red-t); }
 .say {
   font-size: clamp(3rem, 15.5vw, 9.5rem); line-height: var(--d-lh);
   text-transform: var(--d-case); max-width: 12ch;
@@ -266,7 +276,7 @@ body.menu-open .brand { visibility: hidden; }
 /* ---------- Chapters (three, same scaffold) ---------- */
 .chapter { padding: 8vh 0 12vh; border-top: 1.5px solid var(--ink); }
 .ch-head { padding: 0 var(--gr) 0 var(--g); overflow: hidden; }
-.ch-n { display: block; font-size: 0.8125rem; font-weight: 700; color: var(--ink-2); margin-bottom: 8px; }
+.ch-n { display: block; font-size: 0.8125rem; font-weight: 700; color: var(--red-t); margin-bottom: 8px; }
 .ch-name {
   font-size: calc((100vw - 32px) / var(--k-ch));
   line-height: 0.86; text-transform: var(--d-case);
@@ -365,7 +375,7 @@ body.menu-open .brand { visibility: hidden; }
   background: var(--sig); transform: scaleY(0); transform-origin: 50% 100%;
   transition: transform 0.5s var(--ease);
 }
-.dn { font: 600 0.8125rem/1 var(--f-text); color: var(--ink-2); padding-left: 2px; transition: color 0.3s; }
+.dn { font: 700 0.8125rem/1 var(--f-text); color: var(--red-t); padding-left: 2px; transition: color 0.3s; }
 .dt { font-size: clamp(2.6rem, 13vw, 6.5rem); line-height: 1; text-transform: var(--d-case); transition: transform 0.5s var(--ease-out), color 0.3s; }
 .doors .arw { font-size: 1.6rem; padding-right: 4px; transition: transform 0.5s var(--ease-out); }
 @media (hover: hover) {
@@ -627,7 +637,7 @@ html[data-motion="menos"] .menu, html[data-motion="menos"] .ml { transition: non
   padding: 16px 0; text-decoration: none; border-bottom: 1px solid var(--line);
   position: relative;
 }
-.fn { font-size: 0.8125rem; font-weight: 600; color: var(--ink-2); }
+.fn { font-size: 0.8125rem; font-weight: 700; color: var(--red-t); }
 .ft {
   font-family: var(--f-display); font-weight: var(--d-weight); text-transform: var(--d-case);
   font-size: 2.6rem; line-height: 0.95; letter-spacing: var(--d-track);
@@ -723,6 +733,8 @@ body.menu-open .dial { display: none; }
 .msg--me { align-self: flex-end; background: var(--sig); color: var(--on-sig); }
 .msg--note { align-self: stretch; max-width: none; padding: 0; background: none; color: var(--ink-2); font-size: 0.875rem; }
 .msg--err { box-shadow: inset 4px 0 0 var(--red-t); padding-left: 16px; }
+/* The error is never colour alone: the words carry it, and so does this drawn "!" badge */
+.msg--err::before { content: "!" / ""; display: inline-grid; place-items: center; width: 1.25em; height: 1.25em; margin-right: 0.5em; border: 2px solid currentColor; border-radius: 50%; font-weight: 800; font-size: 0.85em; line-height: 1; vertical-align: 0.05em; color: var(--red-t); }
 .sum { display: grid; gap: 8px; margin: 8px 0 0; white-space: normal; }
 .sum dt { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-2); }
 .sum dd { margin: 0; overflow-wrap: anywhere; white-space: pre-line; }
@@ -731,7 +743,7 @@ body.menu-open .dial { display: none; }
 .chip { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border: 0; border-radius: 999px; cursor: pointer; font-weight: 700; font-size: 0.9375rem; text-decoration: none; background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); transition: transform 0.2s var(--ease-out), background-color 0.2s, color 0.2s; }
 .chip:active { transform: scale(0.97); }
 @media (hover: hover) { .chip:hover { background: var(--ink); color: var(--bg); } }
-.chip--go { background: var(--sig); color: var(--on-sig); box-shadow: none; }
+.chip--go { background: var(--sig); color: var(--on-sig); box-shadow: inset 0 0 0 1.5px var(--sig-edge); }
 @media (hover: hover) { .chip--go:hover { background: var(--ink); color: var(--bg); } }
 .chip[disabled] { opacity: 0.55; cursor: progress; }
 .chat-form { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 10px; padding: 12px; border-top: 1.5px solid var(--ink); }
