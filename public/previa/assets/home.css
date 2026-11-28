@@ -71,8 +71,6 @@
 /* ---------- Base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
-/* English visitors: nothing paints until home.js has swapped the text in (home.js clears the class; the head script also times it out) */
-html.i18n-wait body { visibility: hidden; }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; }
 body {
   margin: 0;
@@ -428,11 +426,13 @@ body.menu-open .brand { visibility: hidden; }
 .seg { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
 .seg--3 { grid-template-columns: 1fr 1fr 1fr; }
 .seg--1 { grid-template-columns: 1fr; }
-.seg button {
+.seg button, .seg a {
   min-height: 44px; padding: 6px 8px; border-radius: 6px; cursor: pointer; text-align: left;
   border: 1.5px solid var(--line); background: transparent; font-weight: 600;
   display: grid; gap: 1px; align-content: center;
 }
+/* The language choice is navigation: two links, the current one carries aria-current */
+.seg a { color: inherit; text-decoration: none; }
 .seg--3 button { text-align: center; }
 .seg--1 button { grid-template-columns: auto 1fr; align-items: center; column-gap: 10px; padding: 6px 10px; }
 .seg .sw { width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid var(--ink); }
@@ -440,7 +440,7 @@ body.menu-open .brand { visibility: hidden; }
 .seg .sw--vermelho { background: #c00500; }
 .seg button[aria-pressed="true"] .sw { border-color: var(--bg); }
 .seg small { font-size: 0.6875rem; font-weight: 500; color: var(--ink-2); }
-.seg button[aria-pressed="true"] { border-color: var(--ink); background: var(--ink); color: var(--bg); }
+.seg button[aria-pressed="true"], .seg a[aria-current="page"] { border-color: var(--ink); background: var(--ink); color: var(--bg); }
 .seg button[aria-pressed="true"] small { color: var(--bg); }
 
 /* ---------- Toast ---------- */
