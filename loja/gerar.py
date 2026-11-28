@@ -250,11 +250,19 @@ from urllib.parse import quote, unquote
 SITE_IMG_PADRAO = "/img/devboot-share-light-1200x630.png"
 FONTES = ("https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900"
           "&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap")
-TEMA_JS = ("try { if (localStorage.getItem('devboot-tema') === 'escuro') "
-           "document.documentElement.setAttribute('data-tema', 'escuro'); } catch (e) {}\n"
-           "document.documentElement.classList.add('js');")
-LANDING = (("Desenvolvimento", "/#desenvolvimento"), ("Produtos", "/#produtos"),
-           ("Câmeras", "/#cftv"), ("Loja", "/loja/"), ("Blog", "/blog/"), ("Contato", "/#contato"))
+TEMA_JS = """/* Before first paint: theme (site-wide key devboot-tema) and motion. Motion follows the system preference unless the visitor chose in the panel. */
+(function () {
+  var r = document.documentElement, calm = false, reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  try {
+    var t = localStorage.getItem('devboot-tema');
+    if (t === 'escuro') r.setAttribute('data-theme', 'dark');
+    else if (t === 'claro') r.setAttribute('data-theme', 'light');
+    var m = localStorage.getItem('devboot-movimento');
+    calm = m === 'menos' || (m !== 'normal' && reduce);
+  } catch (e) { calm = reduce; }
+  if (calm) r.setAttribute('data-motion', 'menos');
+  r.classList.add('js');
+})();"""
 CAMSEEK = "https://camseek.devboot.com.br"
 WA_404 = "Olá, tentei abrir {endereco} no site da Devboot e não encontrei."
 
@@ -277,14 +285,17 @@ def plural(n, um, varios):
 
 
 def bloco_tokens(tokens):
-    """The approved tokens (design/tokens.json) as CSS: light on :root, dark on [data-tema]."""
+    """The approved tokens (design/tokens.json) as CSS, on the home's rules: light on :root, dark when the
+    visitor chose it (data-theme="dark", set by the shared header) or, with no choice, when the phone is dark."""
     def decls(cores):
         return [f"  --{kebab(k)}: {v};" for k, v in cores.items()]
+    escuro = decls(tokens["themes"]["dark"]["color"])
     return "\n".join([
         "/* BEGIN tokens: generated from design/tokens.json by loja/gerar.py. Edit the JSON. */",
         ":root {", "  color-scheme: light;", *decls(tokens["color"]), "}",
-        ':root[data-tema="escuro"] {', "  color-scheme: dark;",
-        *decls(tokens["themes"]["dark"]["color"]), "}",
+        "@media (prefers-color-scheme: dark) {", '  :root:not([data-theme="light"]) {', "    color-scheme: dark;",
+        *["  " + d for d in escuro], "  }", "}",
+        ':root[data-theme="dark"] {', "  color-scheme: dark;", *escuro, "}",
         "/* END tokens */"])
 
 
@@ -296,7 +307,12 @@ class Contexto:
         self.linhas = dados["linhas"]
         self.todos = dados["produtos"]
         self.site = self.loja["site"].rstrip("/")
-        self.marca = (Path(estaticos) / "marca.html").read_text(encoding="utf-8").strip()
+        self.cabecalho = cabecalho_da_casa(estaticos)
+        raiz = Path(estaticos).resolve().parents[1]
+        self.header_css_url = "/assets/header/header.css?v=" + hashlib.sha1(
+            (raiz / "public/assets/header/header.css").read_bytes()).hexdigest()[:8]
+        self.header_js_url = "/assets/header/header.js?v=" + hashlib.sha1(
+            (raiz / "public/assets/header/header.js").read_bytes()).hexdigest()[:8]
         self.css_url = "/loja/loja.css?v=" + hashlib.sha1(css).hexdigest()[:8]
         self.js_url = "/loja/loja.js?v=" + hashlib.sha1(js).hexdigest()[:8]
 
@@ -397,24 +413,15 @@ def lista_de_linhas(c, com_foto=False):
 
 # ------------------------------------------------------------------------------ page shell
 
+def cabecalho_da_casa(estaticos):
+    """The home's header as the shop wears it (loja/static/cabecalho.html), minus the editors' note."""
+    texto = (Path(estaticos) / "cabecalho.html").read_text(encoding="utf-8")
+    return re.sub(r"\A<!--.*?-->\n", "", texto, flags=re.S).strip()
+
+
 def cabecalho(c, atual):
-    links = "".join(
-        f'<a class="nlink" href="{h}"' + (f' aria-current="{"page" if atual == "inicio" else "true"}"'
-                                          if h == "/loja/" and atual else "") + f'>{t}</a>'
-        for t, h in LANDING)
-    wa = c.wa("Olá, vim pelo site da Devboot e quero conversar.")
-    return (
-        '<a class="skip" href="#app">Pular para o conteúdo</a>\n'
-        '<header class="nav" id="nav"><div class="wrap gut">'
-        f'<a class="brand" href="/loja/" aria-label="Loja Devboot, início da loja">{c.marca}</a>'
-        f'<nav class="links" id="links" aria-label="Navegação principal">{links}'
-        f'<a class="btn" href="{e(wa)}" target="_blank" rel="noopener noreferrer">{icone("wa")}Falar no WhatsApp</a></nav>'
-        '<div class="navr"><button class="iconbtn theme-btn" type="button" id="themeBtn" '
-        'aria-label="Mudar para o tema escuro" title="Mudar para o tema escuro">'
-        f'<span class="to-dark">{icone("moon")}<span class="t-txt">Escuro</span></span>'
-        f'<span class="to-light">{icone("sun")}<span class="t-txt">Claro</span></span></button>'
-        '<button class="iconbtn burger" type="button" id="burger" aria-expanded="false" '
-        'aria-controls="links">Menu</button></div></div></header>')
+    """The same header on every page: the template does not vary with the page, Loja is always current."""
+    return ('<a class="skip" href="#app">Pular para o conteúdo</a>\n' + c.cabecalho)
 
 
 def rodape(c):
@@ -481,7 +488,8 @@ def pagina(c, *, titulo, descricao, caminho, corpo, atual, noindex=False, og=Non
 {TEMA_JS}
 </script>
 {chr(10).join(meta)}
-<meta name="theme-color" content="#0a0d12">
+<meta name="theme-color" content="#eeece4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#10110d" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/img/favicon/favicon.ico" sizes="any">
 <link rel="icon" type="image/svg+xml" href="/img/favicon/favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon/favicon-32x32.png">
@@ -492,8 +500,10 @@ def pagina(c, *, titulo, descricao, caminho, corpo, atual, noindex=False, og=Non
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="{FONTES}">
+<link rel="stylesheet" href="{c.header_css_url}">
 <link rel="stylesheet" href="{c.css_url}">
-{ld}<script src="{c.js_url}" defer></script>
+{ld}<script src="{c.header_js_url}" defer></script>
+<script src="{c.js_url}" defer></script>
 </head>
 <body>
 {cabecalho(c, atual)}
