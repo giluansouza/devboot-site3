@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Página não encontrada · Devboot</title>
+<meta name="description" content="A página que você procurou não foi encontrada.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#eeece4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#10110d" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/svg+xml" href="/img/favicon/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/img/favicon/favicon-32x32.png">
+<link rel="apple-touch-icon" href="/img/favicon/apple-touch-icon.png">
+<link rel="preload" as="font" type="font/woff2" href="/assets/home/fonts/big-shoulders-display-latin.woff2" crossorigin>
+<script>
+/* Before first paint: theme (site-wide key devboot-tema) and motion. Motion follows the system preference unless the visitor chose in the panel. */
+(function () {
+  var r = document.documentElement, calm = false, reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  try {
+    var t = localStorage.getItem('devboot-tema');
+    if (t === 'escuro') r.setAttribute('data-theme', 'dark');
+    else if (t === 'claro') r.setAttribute('data-theme', 'light');
+    var m = localStorage.getItem('devboot-movimento');
+    calm = m === 'menos' || (m !== 'normal' && reduce);
+  } catch (e) { calm = reduce; }
+  if (calm) r.setAttribute('data-motion', 'menos');
+  r.classList.add('js');
+})();
+</script>
+<!-- Served by nginx for any unknown address, at any depth (/a/b/c): every address below is absolute. Header, tokens and scripts are the home's. -->
+<link rel="stylesheet" href="/assets/home/home.css">
+<link rel="stylesheet" href="/assets/home/notfound.css">
+<script src="/assets/home/home.js" defer></script>
+</head>
+<body data-pagina="404">
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+<header class="bar">
+  <a class="brand" href="/" aria-label="Devboot, início">
+    <img class="wm wm--on-light" src="/img/devboot-wordmark-dark.svg" alt="" width="118" height="14">
+    <img class="wm wm--on-dark" src="/img/devboot-wordmark.svg" alt="" width="118" height="14">
+  </a>
+  <nav class="bar-links" aria-label="Atalhos">
+    <a class="ul" href="/#produtos">Produtos</a>
+    <a class="ul" href="/loja/">Segurança</a>
+    <a class="ul" href="/loja/">Loja</a>
+    <a class="ul" href="/blog/">Blog</a>
+    <a class="ul" href="/#contato">Contato</a>
+  </nav>
+  <div class="bar-end">
+    <div class="dial">
+      <button class="dial-btn" type="button" aria-expanded="false" aria-controls="dial-panel"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg><span class="sr">Ajustes</span></button>
+      <div class="dial-panel" id="dial-panel" role="group" aria-label="Ajustes" hidden>
+        <button class="dial-x" type="button" aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+        <p class="dial-t">Ajustes</p>
+        <p class="dial-h">Idioma</p>
+        <div class="seg" data-set="lingua">
+          <a href="/" hreflang="pt-BR" lang="pt-BR" aria-current="page"><b>Português</b></a>
+          <a href="/en/" hreflang="en" lang="en"><b>English</b></a>
+        </div>
+        <p class="dial-h">Tema</p>
+        <div class="seg seg--3" data-set="tema">
+          <button type="button" data-val="auto" aria-pressed="true">Auto</button>
+          <button type="button" data-val="claro" aria-pressed="false">Claro</button>
+          <button type="button" data-val="escuro" aria-pressed="false">Escuro</button>
+        </div>
+        <p class="dial-h">Movimento</p>
+        <div class="seg" data-set="mov">
+          <button type="button" data-val="normal" aria-pressed="true">Normal</button>
+          <button type="button" data-val="menos" aria-pressed="false">Menos</button>
+        </div>
+      </div>
+    </div>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" data-label-open="Menu" data-label-close="Fechar"><span class="menu-btn-t">Menu</span><span class="menu-btn-i" aria-hidden="true"></span></button>
+  </div>
+</header>
+
+<div class="menu" id="menu" hidden>
+  <nav class="menu-nav" aria-label="Principal">
+    <a href="/#produtos"><span class="mn">01</span><span class="ml">Produtos</span></a>
+    <a href="/loja/"><span class="mn">↗</span><span class="ml">Segurança</span></a>
+    <a href="/loja/"><span class="mn">↗</span><span class="ml">Loja</span></a>
+    <a href="/blog/"><span class="mn">↗</span><span class="ml">Blog</span></a>
+    <a href="/#contato"><span class="mn">02</span><span class="ml">Contato</span></a>
+  </nav>
+  <div class="menu-foot">
+    <a class="btn" href="https://wa.me/5587991402037?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20gostaria%20de%20falar%20com%20a%20Devboot." target="_blank" rel="noopener">Falar com a Devboot</a>
+  </div>
+</div>
+
+<main id="conteudo" class="nf">
+  <p class="kicker">Erro 404</p>
+  <h1 class="nf-t"><span class="nf-l">Página</span> <span class="nf-l"><span class="hl">não encontrada</span></span></h1>
+  <p class="lede lede--wide nf-line">O endereço pode ter mudado ou não existe mais.</p>
+  <nav class="nf-acts" aria-label="Para onde ir">
+    <a class="btn" href="/"><span>Voltar ao início</span> <span class="arw" aria-hidden="true">→</span></a>
+    <ul class="nf-more">
+      <li><a class="btn btn--line" href="/loja/">Loja</a></li>
+      <li><a class="btn btn--line" href="/blog/">Blog</a></li>
+      <li><a class="btn btn--line" href="/#contato">Contato</a></li>
+    </ul>
+  </nav>
+</main>
+
+<div class="peek" aria-hidden="true"></div>
+
+</body>
+</html>
