@@ -679,7 +679,7 @@ html[data-motion="menos"] .peek, html[data-motion="menos"] .peek img { transitio
 /* Devboot One card: a 16:10 device mockup, shown whole (the GreenVision photo beside it is cropped to fit) */
 .prod-img--one img { aspect-ratio: 16 / 10; object-fit: contain; object-position: center; background: #050607; }
 
-/* ---------- Settings panel ("Aa"): a button in the header, next to Menu, opening a small panel. ----------
+/* ---------- Settings panel (gear icon): a button in the header, next to Menu, opening a small panel. ----------
    Phone: the panel hangs from the header, against the right edge. 600px and up: anchored under the button. */
 .bar-end { display: flex; align-items: center; gap: 6px; }
 .dial { position: relative; }
@@ -687,9 +687,11 @@ body.menu-open .dial { display: none; }
 .dial-btn {
   display: inline-flex; align-items: center; justify-content: center; min-width: 44px; height: 44px; padding: 0 10px;
   border: 1.5px solid var(--ink); border-radius: 999px; background: transparent; color: var(--ink); cursor: pointer;
-  font: 700 1.05rem/1 var(--f-display); letter-spacing: 0.02em;
   transition: background-color 0.25s, color 0.25s;
 }
+.dial-btn svg { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+html:not([data-motion="menos"]) .dial-btn svg { transition: transform 0.3s var(--ease-out); }
+html:not([data-motion="menos"]) .dial-btn[aria-expanded="true"] svg { transform: rotate(60deg); }
 .dial-btn[aria-expanded="true"] { background: var(--ink); color: var(--bg); }
 @media (hover: hover) { .dial-btn:hover { background: var(--ink); color: var(--bg); } }
 .dial-panel {

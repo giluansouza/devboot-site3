@@ -248,6 +248,22 @@ async function uiChecks(browser) {
     await ctx.close();
   });
 
+  await check('settings button: an SVG gear (no "Aa" text), name from .sr, 44px tap target, PT and EN', async () => {
+    for (const [url, name] of [['/', 'Ajustes'], ['/en/', 'Settings']]) {
+      const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
+      const page = await ctx.newPage();
+      await page.goto(BASE + url);
+      const d = await page.evaluate(() => { const b = document.querySelector('.dial-btn'); const s = b.querySelector('svg'); const r = b.getBoundingClientRect();
+        return { svg: !!s, hidden: s && s.getAttribute('aria-hidden'), focusable: s && s.getAttribute('focusable'), text: b.textContent.trim(), sr: b.querySelector('.sr').textContent, w: Math.round(r.width), h: Math.round(r.height) }; });
+      assert.equal(d.svg, true, 'no <svg> in .dial-btn');
+      assert.equal(d.hidden, 'true'); assert.equal(d.focusable, 'false');
+      assert.equal(d.text, name, 'visible text must be only the sr label, got: ' + d.text);
+      assert.equal(d.sr, name);
+      assert.ok(d.w >= 44 && d.h >= 44, JSON.stringify(d));
+      await ctx.close();
+    }
+  });
+
   await check('panel: theme and motion work and persist only their own keys; language links go / <-> /en/', async () => {
     const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
     const page = await ctx.newPage();
@@ -326,7 +342,7 @@ async function uiChecks(browser) {
       if (d) seen.push(d);
     }
     const names = seen.map(x => x.t);
-    for (const must of ['Pular para o conteúdo', 'Produtos', 'Aa', 'Menu', 'Conhecer os produtos', 'Seu nome', 'Continuar', 'Devboot One']) assert.ok(names.some(n => n.includes(must)), 'Tab never reached: ' + must + ' in ' + names.join(' | '));
+    for (const must of ['Pular para o conteúdo', 'Produtos', 'Ajustes', 'Menu', 'Conhecer os produtos', 'Seu nome', 'Continuar', 'Devboot One']) assert.ok(names.some(n => n.includes(must)), 'Tab never reached: ' + must + ' in ' + names.join(' | '));
     const noRing = seen.filter(x => !x.ring).map(x => x.t);
     assert.deepEqual(noRing, [], 'no focus ring on: ' + noRing.join(', '));
     await ctx.close();
