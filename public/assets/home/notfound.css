@@ -1,0 +1,40 @@
+/* The 404 page (public/404.html, public/en/404.html). It reuses home.css: tokens, bar, menu, buttons.
+   Mobile first: the base rules are the phone. Colours come from the base tokens only.
+   Lime is the signature (the highlighted words, the primary button); red is only the small mark in the kicker. */
+
+.nf {
+  min-height: calc(100svh - 61px);
+  display: grid; align-content: center; justify-items: start; gap: 0;
+  padding: 7vh var(--gr) calc(8vh + var(--safe-b)) var(--g);
+}
+/* The heading fits the width like the home's hero: --k is the em-width of its longest line (measured in
+   Chrome with the display face: "NÃO ENCONTRADA", "NOT FOUND"). The lime band hugs the second line. */
+.nf-t {
+  --k: 6.3;
+  font-family: var(--f-display); font-weight: var(--d-weight); letter-spacing: var(--d-track);
+  text-transform: var(--d-case); line-height: var(--d-lh);
+  font-size: calc((100vw - var(--g) - var(--gr)) / var(--k));
+  margin-bottom: 30px;
+}
+html[lang="en"] .nf-t { --k: 4.7; }
+/* No draw-in on the lime band (the home animates it from scaleX(0)): the heading is ink on the band, so a band
+   that is late, or never drawn because a script failed, leaves dark ink on a dark page. A 404 is read at a glance. */
+html.js .nf-t .hl::before, html.js:not([data-motion="menos"]) .nf-t .hl::before, html.js.ready .nf-t .hl::before { transform: none; transition: none; }
+.nf-l { display: block; white-space: nowrap; padding-bottom: 0.1em; }
+/* Portuguese: the tilde of "NÃO" is ink, so on the dark page it vanishes unless the lime band reaches up to it */
+html[lang="pt-BR"] .nf-l + .nf-l { margin-top: 0.22em; }
+html[lang="pt-BR"] .nf-t .hl::before { top: -0.2em; }
+.nf-line { margin-bottom: 36px; }
+.nf-acts { display: grid; gap: 14px; justify-items: start; width: 100%; }
+.nf-acts > .btn { width: 100%; justify-content: space-between; }
+.nf-more { display: grid; grid-template-columns: repeat(3, auto); gap: 10px; justify-content: start; }
+.nf-more .btn { padding: 0 20px; }
+
+@media (min-width: 600px) {
+  .nf-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; }
+  .nf-acts > .btn { width: auto; }
+}
+@media (min-width: 900px) {
+  .nf { min-height: calc(100svh - 69px); }
+  .nf-t { font-size: min(calc((100vw - var(--g) - var(--gr)) / var(--k)), 24vh); }
+}
