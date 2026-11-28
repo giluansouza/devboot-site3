@@ -62,6 +62,7 @@ class SiteNotFound(NginxProbe, unittest.TestCase):
             with self.subTest(path=path):
                 self.assertPage(path, "pt-BR")
 
+    # @covers-existing: the shop's 404 existed before the site-wide one.
     def test_the_shop_keeps_its_own_404_page(self):
         status, body, _ = get(self.port, "/loja/nao-existe")
         self.assertEqual(status, 404)
@@ -75,6 +76,7 @@ class SiteNotFound(NginxProbe, unittest.TestCase):
                 self.assertEqual(status, 200)
                 self.assertNotIn(MARCA_404, body)
 
+    # @covers-existing: the blog's behaviour is not ours to change.
     def test_the_blog_is_untouched(self):
         status, _, headers = get(self.port, "/blog")
         self.assertEqual((status, headers["Location"]), (308, "/blog/"))
@@ -83,6 +85,7 @@ class SiteNotFound(NginxProbe, unittest.TestCase):
         self.assertIn("O blog está fora do ar", body)
         self.assertNotIn(MARCA_404, body)
 
+    # @covers-existing: /en keeps nginx's own relative directory redirect.
     def test_the_english_directory_redirect_stays_relative(self):
         status, _, headers = get(self.port, "/en")
         self.assertEqual((status, headers["Location"]), (301, "/en/"))

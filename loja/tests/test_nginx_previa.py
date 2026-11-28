@@ -22,7 +22,6 @@ GV = (302, GREENVISION)
 MARCA_404 = 'data-pagina="404"'
 
 
-# @covers-existing: the redirects shipped with /previa/ retiring; until now only a manual curl proved them.
 @unittest.skipUnless(DOCKER, "docker is required to probe nginx")
 class PreviaRedirects(NginxProbe, unittest.TestCase):
     def assertRedirects(self, rows):
@@ -31,15 +30,18 @@ class PreviaRedirects(NginxProbe, unittest.TestCase):
                 got, _, headers = get(self.port, path)
                 self.assertEqual((got, headers["Location"]), (status, location))
 
+    # @covers-existing: this redirect shipped with /previa/ retiring and must survive removing the catch-all.
     def test_previa_devboot_one_goes_to_its_new_address(self):
         self.assertRedirects({
             "/previa/devboot-one": ONE, "/previa/devboot-one/": ONE,
             "/previa/devboot-one/assets/one.css": ONE,
         })
 
+    # @covers-existing: this redirect shipped with /previa/ retiring and must survive removing the catch-all.
     def test_previa_greenvision_goes_to_its_own_site_temporarily(self):
         self.assertRedirects({"/previa/greenvision": GV, "/previa/greenvision/x.mp4": GV})
 
+    # @covers-existing: this redirect shipped with /previa/ retiring and must survive removing the catch-all.
     def test_devbootone_directory_redirect_is_relative_and_the_page_is_served(self):
         status, _, headers = get(self.port, "/devbootone")
         self.assertEqual((status, headers["Location"]), (301, "/devbootone/"))
