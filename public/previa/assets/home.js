@@ -168,32 +168,86 @@
   });
   paint();
 
-  /* ---------- Desktop delights: cursor preview on lists, magnetic buttons ---------- */
+  /* ---------- Row images ----------
+     Pointer with hover: one cursor follower (.peek) holds a stacked <img> per row; hovering or focusing a row
+     reveals its own. Images are fetched when the page is idle (or on the first pointer entry), so the first
+     hover is instant. The follower moves with transform only: pointermove stores two numbers, one rAF writes
+     one transform per frame, and nothing is measured in the loop (sizes are cached on resize).
+     Touch: no hover, so the rows carry their images and CSS reveals them on scroll (view timeline). Only where
+     that is unsupported do we flip .on with an IntersectionObserver. */
   var fine = window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches;
+  if (!fine && 'IntersectionObserver' in window && !(window.CSS && CSS.supports && CSS.supports('animation-timeline: view()'))) {
+    var band = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { e.target.classList.toggle('on', e.isIntersecting); });
+    }, { rootMargin: '-30% 0px -30% 0px', threshold: 0 });
+    $$('.ix').forEach(function (el) { band.observe(el); });
+  }
   if (fine) {
-    var peek = $('.peek'), pimg = $('img', peek), ptxt = $('span', peek);
+    var peek = $('.peek');
+    var imgs = {}, loaded = false, cur = null;
     var px = -999, py = -999, tx = -999, ty = -999, pRaf = 0, active = null;
-    function pLoop() {
+    var vw = 0, vh = 0, pw = 300;
+    var measure = function () { vw = window.innerWidth; vh = window.innerHeight; pw = peek.offsetWidth || pw; };
+    measure();
+    window.addEventListener('resize', measure);
+
+    var preload = function () {
+      if (loaded) return;
+      loaded = true;
+      $$('[data-peek]').forEach(function (el) {
+        var src = el.getAttribute('data-peek');
+        if (!src || imgs[src]) return;
+        var im = new Image();
+        im.alt = ''; im.decoding = 'async'; im.src = src;
+        if (im.decode) im.decode().catch(function () {});
+        peek.appendChild(im);
+        imgs[src] = im;
+      });
+    };
+    var idle = function () { if (window.requestIdleCallback) requestIdleCallback(preload, { timeout: 3000 }); else setTimeout(preload, 1500); };
+    if (document.readyState === 'complete') idle(); else window.addEventListener('load', idle);
+
+    var pLoop = function () {
       pRaf = 0;
       var k = calm() ? 1 : 0.16;
       px += (tx - px) * k; py += (ty - py) * k;
-      peek.style.transform = 'translate3d(' + (px + 24).toFixed(1) + 'px,' + (py - 90).toFixed(1) + 'px,0)';
+      var h = cur && cur.naturalWidth ? pw * cur.naturalHeight / cur.naturalWidth : pw * 0.625;
+      var x = px + 28;
+      if (x + pw > vw - 12) x = px - 28 - pw;   // flip to the cursor's left near the right edge
+      var y = Math.max(8, Math.min(py - h / 2, vh - h - 8));
+      peek.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0)';
       if (active && (Math.abs(tx - px) > 0.5 || Math.abs(ty - py) > 0.5)) pRaf = requestAnimationFrame(pLoop);
-    }
-    $$('[data-peek], [data-peek-text]').forEach(function (el) {
-      if (!el.closest('.fronts') && !el.classList.contains('work')) return;
-      el.addEventListener('mouseenter', function (e) {
-        active = el;
-        var src = el.getAttribute('data-peek');
-        if (src) { pimg.src = src; peek.classList.remove('text'); }
-        else { ptxt.textContent = el.getAttribute('data-peek-text'); peek.classList.add('text'); }
-        tx = e.clientX; ty = e.clientY;
-        if (px < -900) { px = tx; py = ty; }
-        peek.classList.add('on');
-        if (!pRaf) pRaf = requestAnimationFrame(pLoop);
+    };
+    var show = function (el, x, y, jump) {
+      preload();
+      var im = imgs[el.getAttribute('data-peek')];
+      if (!im) return;
+      active = el;
+      if (cur && cur !== im) cur.classList.remove('on');
+      cur = im; im.classList.add('on');
+      tx = x; ty = y;
+      if (px < -900 || jump) { px = tx; py = ty; }
+      peek.classList.add('on');
+      if (!pRaf) pRaf = requestAnimationFrame(pLoop);
+    };
+    var hide = function (el) {
+      if (active !== el) return;
+      active = null;
+      peek.classList.remove('on');
+      if (cur) cur.classList.remove('on');
+    };
+    $$('.ix, .work[data-peek]').forEach(function (el) {
+      el.addEventListener('pointerenter', function (e) { if (e.pointerType !== 'touch') show(el, e.clientX, e.clientY); });
+      el.addEventListener('pointermove', function (e) { if (active !== el) return; tx = e.clientX; ty = e.clientY; if (!pRaf) pRaf = requestAnimationFrame(pLoop); });
+      el.addEventListener('pointerleave', function () { hide(el); });
+      // keyboard: focusing the row shows its image, parked on the right of the row (one read per focus, never per frame)
+      el.addEventListener('focusin', function (e) {
+        if (!e.target.matches || !e.target.matches(':focus-visible')) return;
+        measure();
+        var r = el.getBoundingClientRect();
+        show(el, Math.max(24, r.right - pw - 80), r.top + r.height / 2, true);
       });
-      el.addEventListener('mousemove', function (e) { tx = e.clientX; ty = e.clientY; if (!pRaf) pRaf = requestAnimationFrame(pLoop); });
-      el.addEventListener('mouseleave', function () { active = null; peek.classList.remove('on'); });
+      el.addEventListener('focusout', function () { hide(el); });
     });
 
     $$('.magnet').forEach(function (b) {
