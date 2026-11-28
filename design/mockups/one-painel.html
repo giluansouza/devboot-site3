@@ -1,0 +1,126 @@
+<!-- Source of public/previa/assets/img/one-painel-{1440,800}.webp (Devboot One card on the home preview).
+     Re-render: serve public/ on localhost (python3 -m http.server -d public 8733), open /design/mockups/one-painel.html copied
+     under that root, in HEADLESS Chromium at 720x450, deviceScaleFactor 2, after document.fonts.ready (font URL below is
+     root-relative); save the PNG (1440x900), then cwebp -q 84 for 1440w and a 800x500 resize for 800w. Values mirror one.js (DAYS "Dia 5"). -->
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<style>
+@font-face { font-family: "Schibsted Grotesk"; src: url("/previa/devboot-one/assets/schibsted-grotesk-latin.woff2") format("woff2"); font-weight: 400 800; }
+:root { --bg:#050607; --s1:#121416; --s2:#1f2125; --line:rgba(255,255,255,.12); --t:#f5f5f7; --t2:#a1a1a6; --t3:#6e6e73; --acc:#8af7c8; --on:#050607; --warn:#ffb347; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 720px; height: 450px; overflow: hidden; }
+body { font-family: "Schibsted Grotesk", system-ui, sans-serif; color: var(--t); -webkit-font-smoothing: antialiased; position: relative;
+  background:
+    radial-gradient(52% 62% at 36% 44%, rgba(138,247,200,.20), transparent 72%),
+    radial-gradient(40% 50% at 92% 88%, rgba(138,247,200,.10), transparent 70%),
+    linear-gradient(180deg, #0b0e0f, #040506); }
+
+/* ---------- Laptop ---------- */
+.lap { position: absolute; left: 40px; top: 40px; width: 520px; }
+.lid { width: 520px; height: 325px; padding: 8px; border-radius: 15px 15px 5px 5px; background: linear-gradient(160deg, #3b3e43, #17181a 60%); box-shadow: 0 0 0 1px #4a4d53 inset, 0 30px 60px rgba(0,0,0,.55), 0 0 80px rgba(138,247,200,.10); position: relative; }
+.lid::before { content: ""; position: absolute; left: 50%; top: 3px; width: 3px; height: 3px; margin-left: -1.5px; border-radius: 50%; background: #2c2f33; }
+.scr { width: 504px; height: 309px; border-radius: 8px; overflow: hidden; background: var(--bg); position: relative; display: flex; flex-direction: column; }
+.base { position: absolute; left: -30px; top: 325px; width: 580px; height: 13px; border-radius: 0 0 16px 16px; background: linear-gradient(180deg, #d9dce0, #8c9096 70%, #6e7278); box-shadow: 0 18px 30px rgba(0,0,0,.6); }
+.base::before { content: ""; position: absolute; left: 50%; top: 0; width: 86px; height: 4px; margin-left: -43px; border-radius: 0 0 6px 6px; background: linear-gradient(180deg, #8a8e94, #b9bcc1); }
+
+/* ---------- Product UI (laptop) ---------- */
+.top { height: 30px; flex: none; display: flex; align-items: center; justify-content: space-between; padding: 0 14px; border-bottom: 1px solid var(--line); background: #0a0b0c; }
+.brand { display: flex; align-items: center; gap: 6px; font-size: 10px; font-weight: 700; letter-spacing: .01em; }
+.brand i { width: 8px; height: 8px; border-radius: 3px; background: var(--acc); box-shadow: 0 0 10px rgba(138,247,200,.6); }
+.brand span { color: var(--t2); font-weight: 600; }
+.tabs { display: flex; gap: 4px; }
+.tabs b { font-size: 8.5px; font-weight: 600; color: var(--t2); padding: 3px 8px; border-radius: 99px; border: 1px solid var(--line); }
+.tabs b.on { background: var(--acc); color: var(--on); border-color: var(--acc); font-weight: 700; }
+.body { flex: 1; padding: 12px 14px 12px; display: flex; flex-direction: column; gap: 9px; }
+h1 { font-size: 15px; font-weight: 700; letter-spacing: -.01em; line-height: 1.1; }
+.ins { margin-top: 3px; display: flex; align-items: center; gap: 5px; font-size: 8.5px; color: var(--t2); }
+.ins::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--acc); flex: none; }
+.mets { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.met { background: var(--s1); border: 1px solid var(--line); border-radius: 8px; padding: 7px 9px 8px; }
+.met small { display: block; font-size: 7.5px; color: var(--t2); margin-bottom: 3px; }
+.met b { font-size: 16px; font-weight: 700; letter-spacing: -.02em;  }
+.met.hi b { color: var(--acc); }
+.grid { flex: 1; display: grid; grid-template-columns: 1.3fr 1fr; gap: 8px; min-height: 0; }
+.card { background: var(--s1); border: 1px solid var(--line); border-radius: 8px; padding: 8px 9px; display: flex; flex-direction: column; min-height: 0; }
+.card h2 { font-size: 7.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--t2); margin-bottom: 4px; }
+.rw { display: grid; grid-template-columns: 1fr auto auto; gap: 8px; align-items: baseline; padding: 6px 0; border-bottom: 1px solid var(--line); font-size: 9px; }
+.rw:last-of-type { border-bottom: 0; }
+.rw .b { font-size: 8px; color: var(--t2); }
+.rw .b.now { color: var(--warn); font-weight: 600; }
+.rw .c { font-weight: 700;  min-width: 44px; text-align: right; }
+.pill { margin-top: auto; align-self: flex-start; font-size: 8px; font-weight: 700; color: var(--on); background: var(--acc); padding: 4px 9px; border-radius: 99px; }
+.chart { flex: 1; display: flex; align-items: flex-end; gap: 7px; padding-top: 4px; min-height: 0; }
+.chart > div { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 3px; height: 100%; }
+.chart i { display: block; width: 100%; border-radius: 4px 4px 2px 2px; background: linear-gradient(180deg, var(--acc), rgba(138,247,200,.28)); }
+.chart span { font-size: 7px; color: var(--t2); }
+.cn { display: flex; justify-content: space-between; align-items: baseline; font-size: 7.5px; color: var(--t2); margin-bottom: 2px; }
+.cn b { color: var(--t); font-size: 9px; }
+
+/* ---------- Phone ---------- */
+.ph { position: absolute; left: 546px; top: 132px; width: 142px; height: 290px; padding: 5px; border-radius: 26px; background: linear-gradient(160deg, #46494f, #17181a 55%); box-shadow: 0 0 0 1px #5a5d63 inset, 0 28px 50px rgba(0,0,0,.6), 0 0 60px rgba(138,247,200,.10); }
+.ps { width: 132px; height: 280px; border-radius: 21px; overflow: hidden; background: var(--bg); padding: 28px 11px 10px; position: relative; display: flex; flex-direction: column; gap: 7px; }
+.ps::before { content: ""; position: absolute; left: 50%; top: 7px; width: 42px; height: 12px; margin-left: -21px; border-radius: 99px; background: #000; }
+.ps .hd { display: flex; align-items: center; justify-content: space-between; }
+.ps .hd b { font-size: 8px; font-weight: 700; }
+.ps .hd span { font-size: 7px; font-weight: 700; color: var(--on); background: var(--acc); padding: 2px 6px; border-radius: 99px; }
+.ps .big { background: var(--s1); border: 1px solid var(--line); border-radius: 11px; padding: 8px 9px; }
+.ps .big small { font-size: 7px; color: var(--t2); display: block; }
+.ps .big b { white-space: nowrap; font-size: 20px; font-weight: 700; letter-spacing: -.03em; color: var(--acc);  }
+.ps .two { display: grid; grid-template-columns: minmax(0,1.35fr) minmax(0,1fr); gap: 6px; }
+.ps .two div { background: var(--s1); border: 1px solid var(--line); border-radius: 9px; padding: 6px 7px; }
+.ps .two small { display: block; font-size: 6.5px; color: var(--t2); }
+.ps .two b { white-space: nowrap; font-size: 10.5px; font-weight: 700; }
+.ps .li { display: flex; justify-content: space-between; font-size: 8px; padding: 5px 0; border-bottom: 1px solid var(--line); }
+.ps .li:last-of-type { border: 0; }
+.ps .li b { white-space: nowrap; }
+.ps .ok { margin-top: auto; text-align: center; font-size: 8px; font-weight: 700; color: var(--on); background: var(--acc); border-radius: 99px; padding: 6px 0; }
+</style></head>
+<body>
+<div class="lap">
+  <div class="lid"><div class="scr">
+    <div class="top">
+      <div class="brand"><i></i>Devboot <span>One</span></div>
+      <div class="tabs"><b class="on">Dia 5</b><b>Dia 15</b><b>Dia 30</b></div>
+    </div>
+    <div class="body">
+      <div><h1>Contas a pagar</h1><p class="ins">3 contas vencem nos próximos 5 dias. Seu saldo cobre todas.</p></div>
+      <div class="mets">
+        <div class="met hi"><small>Saldo disponível</small><b>R$ 12.480</b></div>
+        <div class="met"><small>Vence em 5 dias</small><b>R$ 4.830</b></div>
+        <div class="met"><small>Contas pendentes</small><b>3</b></div>
+      </div>
+      <div class="grid">
+        <div class="card">
+          <h2>Vencimentos</h2>
+          <div class="rw"><span>Aluguel</span><span class="b now">Hoje</span><span class="c">R$ 2.700</span></div>
+          <div class="rw"><span>Fornecedor</span><span class="b">Amanhã</span><span class="c">R$ 1.850</span></div>
+          <div class="rw"><span>Internet e serviços</span><span class="b">Dia 10</span><span class="c">R$ 280</span></div>
+          <span class="pill">Preparar pagamentos</span>
+        </div>
+        <div class="card">
+          <h2>Fluxo de caixa · 30 dias</h2>
+          <div class="chart">
+            <div><i style="height:92%"></i><span>Sem 1</span></div>
+            <div><i style="height:64%"></i><span>Sem 2</span></div>
+            <div><i style="height:32%"></i><span>Sem 3</span></div>
+            <div><i style="height:13%"></i><span>Sem 4</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div></div>
+  <div class="base"></div>
+</div>
+
+<div class="ph"><div class="ps">
+  <div class="hd"><b>Contas a pagar</b><span>Dia 5</span></div>
+  <div class="big"><small>Saldo disponível</small><b>R$ 12.480</b></div>
+  <div class="two"><div><small>Vence em 5d</small><b>R$ 4.830</b></div><div><small>Pendentes</small><b>3</b></div></div>
+  <div>
+    <div class="li"><span>Aluguel</span><b>R$ 2.700</b></div>
+    <div class="li"><span>Fornecedor</span><b>R$ 1.850</b></div>
+    <div class="li"><span>Internet</span><b>R$ 280</b></div>
+  </div>
+  <div class="ok">Preparar pagamentos</div>
+</div></div>
+<p style="position:absolute;left:26px;bottom:14px;font-size:8px;color:#8a8a90">Ilustração · valores de exemplo</p></body></html>
