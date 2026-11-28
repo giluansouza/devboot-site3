@@ -6,10 +6,14 @@
 <title>Devboot · Links</title>
 <meta name="description" content="Devboot, uma empresa de tecnologia. Devboot One, GreenVision, loja no Mercado Livre, ConferePlaca e FrotasPro.">
 <link rel="canonical" href="https://www.devboot.com.br/links/">
+<link rel="alternate" hreflang="pt-BR" href="https://www.devboot.com.br/links/">
+<link rel="alternate" hreflang="en" href="https://www.devboot.com.br/en/links/">
+<link rel="alternate" hreflang="x-default" href="https://www.devboot.com.br/links/">
 <meta name="theme-color" content="#eeece4" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#10110d" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
+<meta property="og:locale:alternate" content="en_US">
 <meta property="og:site_name" content="Devboot">
 <meta property="og:title" content="Devboot · Links">
 <meta property="og:description" content="Devboot, uma empresa de tecnologia. Devboot One, GreenVision, loja no Mercado Livre, ConferePlaca e FrotasPro.">
@@ -64,6 +68,14 @@ h1, p, ul { margin: 0; }
 ul { padding: 0; list-style: none; }
 img, svg { display: block; }
 :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 6px; }
+
+/* Language switch: two plain links, the current one lime. The URL is the language; no JS, no storage. */
+.lang { display: flex; width: max-content; margin: 0 auto 18px; padding: 3px; gap: 2px; background: var(--surface); border: 1.5px solid var(--line); border-radius: 999px; animation: rise .6s var(--ease-out) backwards; }
+.lang > * { display: grid; place-items: center; min-width: 52px; min-height: 44px; padding: 0 14px; border-radius: 999px; font-size: .875rem; font-weight: 700; letter-spacing: .06em; color: var(--ink-2); text-decoration: none; transition: transform .2s var(--ease-out), background-color .2s ease-out, color .2s ease-out; }
+.lang a:focus-visible { outline-offset: 2px; }
+.lang a:active { transform: scale(.94); }
+@media (hover: hover) { .lang a:hover { background: var(--line); color: var(--ink); } }
+.lang [aria-current] { background: var(--sig); color: var(--on-sig); }
 
 .top { text-align: center; padding: 8px 0 28px; }
 .top h1 { display: flex; justify-content: center; }
@@ -123,8 +135,9 @@ img, svg { display: block; }
 .links li { animation: rise .6s var(--ease-out) calc(.22s + var(--i, 0) * 55ms) backwards; }
 
 @media (prefers-reduced-motion: reduce) {
-  .top h1, .tag, .links li { animation: none; }
-  .row, .row::before, .what { transition: none; }
+  .lang, .top h1, .tag, .links li { animation: none; }
+  .lang > *, .row, .row::before, .what { transition: none; }
+  .lang a:active { transform: none; }
   .tile, .go { transform: none; transition: none; }
   .row:active { transform: none; }
 }
@@ -140,6 +153,10 @@ img, svg { display: block; }
 </svg>
 
 <main>
+  <nav class="lang" aria-label="Idioma">
+    <span aria-current="true" lang="pt-BR">PT</span>
+    <a href="/en/links/" hreflang="en" lang="en" aria-label="English">EN</a>
+  </nav>
   <header class="top">
     <h1>
       <img class="wm wm-l" src="/img/devboot-wordmark-dark.svg" alt="Devboot" width="176" height="20">

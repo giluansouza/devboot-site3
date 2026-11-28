@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Devboot · Links</title>
+<meta name="description" content="Devboot, a technology company. Devboot One, GreenVision, our Mercado Livre store, ConferePlaca and FrotasPro.">
+<link rel="canonical" href="https://www.devboot.com.br/en/links/">
+<link rel="alternate" hreflang="pt-BR" href="https://www.devboot.com.br/links/">
+<link rel="alternate" hreflang="en" href="https://www.devboot.com.br/en/links/">
+<link rel="alternate" hreflang="x-default" href="https://www.devboot.com.br/links/">
+<meta name="theme-color" content="#eeece4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#10110d" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:site_name" content="Devboot">
+<meta property="og:title" content="Devboot · Links">
+<meta property="og:description" content="Devboot, a technology company. Devboot One, GreenVision, our Mercado Livre store, ConferePlaca and FrotasPro.">
+<meta property="og:url" content="https://www.devboot.com.br/en/links/">
+<meta property="og:image" content="https://www.devboot.com.br/img/devboot-share-light-1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/img/favicon/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/img/favicon/favicon-32x32.png">
+<link rel="apple-touch-icon" href="/img/favicon/apple-touch-icon.png">
+<link rel="preload" as="font" type="font/woff2" href="/links/assets/hanken-grotesk-latin.woff2" crossorigin>
+<script>
+/* Before first paint: the site-wide theme key. Without it the page follows the system. */
+try {
+  var t = localStorage.getItem('devboot-tema');
+  if (t === 'escuro') document.documentElement.setAttribute('data-theme', 'dark');
+  else if (t === 'claro') document.documentElement.setAttribute('data-theme', 'light');
+} catch (e) {}
+</script>
+<style>
+/* Devboot preview language, variant A "Cartaz": warm paper, near-black ink, one lime signal. Mobile first. */
+@font-face { font-family: "Hanken Grotesk"; src: url("/links/assets/hanken-grotesk-latin.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+:root {
+  --bg: #eeece4; --surface: #e2dfd4; --ink: #14150f; --ink-2: #4c4e44; --line: #c9c6b9;
+  --sig: #cdeb3a; --on-sig: #14150f;
+  --ease: cubic-bezier(0.7, 0, 0.2, 1); --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --wm-light: block; --wm-dark: none;
+  --f: "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #10110d; --surface: #1a1b15; --ink: #eeece4; --ink-2: #a6a898; --line: #2e3027;
+    --wm-light: none; --wm-dark: block; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #10110d; --surface: #1a1b15; --ink: #eeece4; --ink-2: #a6a898; --line: #2e3027;
+  --wm-light: none; --wm-dark: block; color-scheme: dark;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font: 400 1rem/1.4 var(--f); -webkit-font-smoothing: antialiased;
+  padding: max(28px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(32px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  -webkit-tap-highlight-color: transparent;
+}
+main { max-width: 520px; margin: 0 auto; }
+h1, p, ul { margin: 0; }
+ul { padding: 0; list-style: none; }
+img, svg { display: block; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 6px; }
+
+/* Language switch: two plain links, the current one lime. The URL is the language; no JS, no storage. */
+.lang { display: flex; width: max-content; margin: 0 auto 18px; padding: 3px; gap: 2px; background: var(--surface); border: 1.5px solid var(--line); border-radius: 999px; animation: rise .6s var(--ease-out) backwards; }
+.lang > * { display: grid; place-items: center; min-width: 52px; min-height: 44px; padding: 0 14px; border-radius: 999px; font-size: .875rem; font-weight: 700; letter-spacing: .06em; color: var(--ink-2); text-decoration: none; transition: transform .2s var(--ease-out), background-color .2s ease-out, color .2s ease-out; }
+.lang a:focus-visible { outline-offset: 2px; }
+.lang a:active { transform: scale(.94); }
+@media (hover: hover) { .lang a:hover { background: var(--line); color: var(--ink); } }
+.lang [aria-current] { background: var(--sig); color: var(--on-sig); }
+
+.top { text-align: center; padding: 8px 0 28px; }
+.top h1 { display: flex; justify-content: center; }
+.wm { width: 176px; height: auto; }
+.wm-l { display: var(--wm-light); }
+.wm-d { display: var(--wm-dark); }
+.tag { margin-top: 14px; font-size: 1rem; font-weight: 600; color: var(--ink-2); }
+
+.links { display: grid; gap: 12px; }
+
+/* Button. The fill is a ::before that slides in on transform only; --p (0 or 1) is the state every part reads,
+   so hover, press and keyboard focus share one set of rules. The page paints from --p = 0 and never needs JS. */
+.row {
+  --p: 0; --fill: var(--sig); --fg: var(--ink); --fg-2: var(--ink-2);
+  position: relative; isolation: isolate; overflow: hidden;
+  display: grid; grid-template-columns: 56px 1fr 24px; align-items: center; gap: 14px;
+  min-height: 76px; padding: 10px 16px 10px 10px;
+  background: var(--surface); color: var(--fg);
+  border: 1.5px solid var(--line); border-radius: 8px;
+  text-decoration: none;
+  transition: transform .2s var(--ease-out), color .22s ease-out .08s;
+}
+.row::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: var(--fill); transform: scaleX(var(--p)); transform-origin: 0 50%;
+  transition: transform .45s var(--ease);
+}
+.row:is(:active, :focus-visible) { --p: 1; --fg: var(--on-fill, var(--on-sig)); --fg-2: var(--on-fill, var(--on-sig)); }
+@media (hover: hover) { .row:hover { --p: 1; --fg: var(--on-fill, var(--on-sig)); --fg-2: var(--on-fill, var(--on-sig)); } }
+.row:active { transform: scale(.98); }
+.row:active::before { transition-duration: .18s; }
+.tile {
+  width: 56px; height: 56px; border-radius: 12px; overflow: hidden;
+  display: grid; place-items: center;
+  background: #10110d; box-shadow: inset 0 0 0 1px #2e3027;
+  transform: translateX(calc(var(--p) * 3px)) scale(calc(1 + var(--p) * .07));
+  transition: transform .4s var(--ease-out);
+}
+.tile img { width: 40px; height: auto; }
+.tile .sq { width: 56px; height: 56px; }
+.tile .fp { width: 36px; }
+.tile svg { width: 36px; height: 36px; fill: none; stroke: #cdeb3a; stroke-width: 10; stroke-linecap: round; stroke-linejoin: round; }
+.name { display: block; font-size: 1.1875rem; font-weight: 700; line-height: 1.2; }
+.what { display: block; margin-top: 3px; font-size: .875rem; line-height: 1.35; color: var(--fg-2); transition: color .22s ease-out .08s; }
+.go { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round;
+  transform: translate(calc(var(--p) * 4px), calc(var(--p) * -4px)); transition: transform .4s var(--ease-out); }
+
+/* The one action: lime, last. On hover the fill inverts to ink. */
+.row--cta { --on-fill: var(--bg); --fill: var(--ink); --fg: var(--on-sig); --fg-2: var(--on-sig); background: var(--sig); border-color: var(--sig); }
+.row--cta .what { opacity: .8; }
+
+/* Arrival, once: logo and line rise, then the buttons one after another. Backwards fill only, so the
+   resting state is the plain one and :active can still move the button. */
+@keyframes rise { from { opacity: 0; transform: translateY(16px); } }
+.top h1 { animation: rise .6s var(--ease-out) backwards; }
+.tag { animation: rise .6s var(--ease-out) .08s backwards; }
+.links li { animation: rise .6s var(--ease-out) calc(.22s + var(--i, 0) * 55ms) backwards; }
+
+@media (prefers-reduced-motion: reduce) {
+  .lang, .top h1, .tag, .links li { animation: none; }
+  .lang > *, .row, .row::before, .what { transition: none; }
+  .lang a:active { transform: none; }
+  .tile, .go { transform: none; transition: none; }
+  .row:active { transform: none; }
+}
+</style>
+</head>
+<body ontouchstart="">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="p-one" viewBox="0 0 200 200"><rect x="26" y="34" width="148" height="132" rx="16"/><path d="M26 66h148M64 140v-26M100 140v-46M136 140v-34"/></symbol>
+  <symbol id="p-loja" viewBox="0 0 200 200"><path d="M44 68h112l-8 100H52z"/><path d="M76 80V58a24 24 0 0 1 48 0v22"/></symbol>
+  <symbol id="p-contato" viewBox="0 0 200 200"><path d="M34 50a14 14 0 0 1 14-14h104a14 14 0 0 1 14 14v70a14 14 0 0 1-14 14H92l-32 30v-30H48a14 14 0 0 1-14-14z"/><path d="M74 85h.01M100 85h.01M126 85h.01" stroke-width="16"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+</svg>
+
+<main>
+  <nav class="lang" aria-label="Language">
+    <a href="/links/" hreflang="pt-BR" lang="pt-BR" aria-label="Português">PT</a>
+    <span aria-current="true" lang="en">EN</span>
+  </nav>
+  <header class="top">
+    <h1>
+      <img class="wm wm-l" src="/img/devboot-wordmark-dark.svg" alt="Devboot" width="176" height="20">
+      <img class="wm wm-d" src="/img/devboot-wordmark.svg" alt="" width="176" height="20">
+    </h1>
+    <p class="tag">A technology company</p>
+  </header>
+
+  <ul class="links">
+    <li style="--i:0"><a class="row" href="https://www.devboot.com.br/" target="_blank" rel="noopener noreferrer">
+      <span class="tile"><img src="/img/devboot-icon.svg" alt="" width="40" height="27"></span>
+      <span><span class="name">Devboot</span><span class="what">Software, automation and electronic security</span></span>
+      <svg class="go" aria-hidden="true"><use href="#arrow"/></svg>
+    </a></li>
+    <li style="--i:1"><a class="row" href="https://www.devboot.com.br/previa/devboot-one/" target="_blank" rel="noopener noreferrer">
+      <span class="tile"><svg aria-hidden="true"><use href="#p-one"/></svg></span>
+      <span><span class="name">Devboot One</span><span class="what">The system that adapts to your business</span></span>
+      <svg class="go" aria-hidden="true"><use href="#arrow"/></svg>
+    </a></li>
+    <li style="--i:2"><a class="row" href="https://greenvision.agr.br/" target="_blank" rel="noopener noreferrer">
+      <span class="tile"><img src="/links/assets/greenvision.webp" alt="" width="40" height="22"></span>
+      <span><span class="name">GreenVision</span><span class="what">Everyday cameras to keep an eye on sheep and goats</span></span>
+      <svg class="go" aria-hidden="true"><use href="#arrow"/></svg>
+    </a></li>
+    <li style="--i:3"><a class="row" href="https://perfil.mercadolivre.com.br/DEVBOOT_TECNOLOGIA" target="_blank" rel="noopener noreferrer">
+      <span class="tile"><svg aria-hidden="true"><use href="#p-loja"/></svg></span>
+      <span><span class="name">Mercado Livre store</span><span class="what">Intelbras cameras, recorders and access control</span></span>
+      <svg class="go" aria-hidden="true"><use href="#arrow"/></svg>
+    </a></li>
+    <li style="--i:4"><a class="row" href="https://confereplaca.com.br/" target="_blank" rel="noopener noreferrer">
+      <span class="tile"><img class="sq" src="/links/assets/confereplaca.svg" alt="" width="56" height="56"></span>
+      <span><span class="name">ConferePlaca</span><span class="what">Debts, fines and auction records by license plate</span></span>
+      <svg class="go" aria-hidden="true"><use href="#arrow"/></svg>
+    </a></li>
+    <li style="--i:5"><a class="row" href="https://frotaspro.com.br/" target="_blank" rel="noopener noreferrer">
+      <span class="tile"><img class="fp" src="/links/assets/frotaspro.svg" alt="" width="36" height="36"></span>
+      <span><span class="name">FrotasPro</span><span class="what">Fleet management: live video, driver and cost per kilometer</span></span>
+      <svg class="go" aria-hidden="true"><use href="#arrow"/></svg>
+    </a></li>
+    <li style="--i:6"><a class="row row--cta" href="https://wa.me/5587991402037?text=Hi!%20I%20came%20from%20the%20website%20and%20would%20like%20to%20talk%20to%20Devboot." target="_blank" rel="noopener noreferrer">
+      <span class="tile"><svg aria-hidden="true"><use href="#p-contato"/></svg></span>
+      <span><span class="name">Talk to Devboot</span><span class="what">Chat on WhatsApp</span></span>
+      <svg class="go" aria-hidden="true"><use href="#arrow"/></svg>
+    </a></li>
+  </ul>
+</main>
+
+</body>
+</html>
