@@ -53,11 +53,12 @@
            data-src="assets/hero.mp4"></video>
   </div>
   <div class="hero-scrim" aria-hidden="true"></div>
+  <div class="hero-scan" aria-hidden="true"></div>
 
   <div class="hero-body">
-    <h1 id="h1">A inteligência que enxerga o seu rebanho.</h1>
-    <p class="lede">A GreenVision usa câmeras comuns para acompanhar a rotina de ovinos e caprinos. Já medimos a contagem de passagens em campo e estamos testando o acompanhamento do cocho.</p>
-    <div class="actions">
+    <h1 id="h1" data-split>A inteligência que enxerga o seu rebanho.</h1>
+    <p class="lede rise" style="--d:620">A GreenVision usa câmeras comuns para acompanhar a rotina de ovinos e caprinos. Já medimos a contagem de passagens em campo e estamos testando o acompanhamento do cocho.</p>
+    <div class="actions rise" style="--d:760">
       <a class="btn btn-main" href="#contagem">Ver a contagem em campo</a>
       <button class="btn btn-ghost" type="button" data-wa="gv">Conversar sobre um piloto</button>
     </div>
@@ -67,13 +68,20 @@
 </div>
 
 <main id="conteudo">
+  <div class="marq" aria-hidden="true">
+    <div class="marq-track">
+      <div class="marq-half"><span class="marq-g"><span class="marq-n">Contagem</span><span class="marq-s">medida em campo</span></span><span class="marq-g"><span class="marq-n">Cocho</span><span class="marq-s">em teste</span></span><span class="marq-g"><span class="marq-n">Alimentação automatizada</span><span class="marq-s">em avaliação</span></span><span class="marq-r"><span class="marq-g"><span class="marq-n">Contagem</span><span class="marq-s">medida em campo</span></span><span class="marq-g"><span class="marq-n">Cocho</span><span class="marq-s">em teste</span></span><span class="marq-g"><span class="marq-n">Alimentação automatizada</span><span class="marq-s">em avaliação</span></span></span></div>
+      <div class="marq-half marq-dup"><span class="marq-g"><span class="marq-n">Contagem</span><span class="marq-s">medida em campo</span></span><span class="marq-g"><span class="marq-n">Cocho</span><span class="marq-s">em teste</span></span><span class="marq-g"><span class="marq-n">Alimentação automatizada</span><span class="marq-s">em avaliação</span></span><span class="marq-r"><span class="marq-g"><span class="marq-n">Contagem</span><span class="marq-s">medida em campo</span></span><span class="marq-g"><span class="marq-n">Cocho</span><span class="marq-s">em teste</span></span><span class="marq-g"><span class="marq-n">Alimentação automatizada</span><span class="marq-s">em avaliação</span></span></span></div>
+    </div>
+  </div>
+
   <section class="sec" id="contagem" aria-labelledby="h-contagem">
     <div class="wrap">
-      <h2 id="h-contagem" class="rv">A contagem, medida em campo</h2>
+      <h2 id="h-contagem" data-split>A contagem, medida em campo</h2>
       <p class="sec-lede rv">Veja como a câmera registra a passagem dos animais e como a contagem é comparada com a revisão manual do vídeo.</p>
 
       <div class="proof">
-        <figure class="media rv" data-video>
+        <figure class="media" data-video>
           <img src="assets/contagem-800.webp" srcset="assets/contagem-800.webp 800w, assets/contagem-1280.webp 1280w" sizes="(min-width: 960px) 56vw, 100vw"
                width="1280" height="720" alt="Câmera sobre o corredor de passagem, com caixas de detecção marcando os animais e uma linha de contagem" loading="lazy" decoding="async">
           <video muted loop playsinline preload="none" tabindex="-1" data-src="assets/contagem.mp4" aria-label="Vídeo da detecção dos animais na passagem"></video>
@@ -83,14 +91,14 @@
 
         <div class="panel rv">
           <p class="panel-k">Teste de campo · 08 a 10/06/2026</p>
-          <p class="big"><span class="big-n">−2,6%</span><span class="big-l">da contagem ao vivo em relação à conferência manual</span></p>
+          <p class="big"><span class="big-n" data-count="2.6" data-dec="1" data-pre="−" data-suf="%">−2,6%</span><span class="big-l">da contagem ao vivo em relação à conferência manual</span></p>
           <div class="rows">
             <div class="row">
-              <p class="row-l"><span>Conferência manual</span><strong>617 passagens</strong></p>
+              <p class="row-l"><span>Conferência manual</span><strong><span data-count="617">617</span> passagens</strong></p>
               <div class="meter"><span class="meter-fill" style="width:100%"></span></div>
             </div>
             <div class="row">
-              <p class="row-l"><span>Contagem da câmera</span><strong>601 passagens</strong></p>
+              <p class="row-l"><span>Contagem da câmera</span><strong><span data-count="601">601</span> passagens</strong></p>
               <div class="meter"><span class="meter-fill" style="width:97.4%"></span></div>
             </div>
           </div>
@@ -119,7 +127,7 @@
         </li>
       </ol>
 
-      <figure class="media media-wide rv" data-video>
+      <figure class="media media-wide" data-video>
         <img src="assets/cocho-800.webp" srcset="assets/cocho-800.webp 800w, assets/cocho-1508.webp 1508w" sizes="(min-width: 1200px) 72rem, 100vw"
              width="1508" height="680" alt="Vista de cima do cocho, com máscaras de detecção sobre os animais se alimentando" loading="lazy" decoding="async">
         <video muted loop playsinline preload="none" tabindex="-1" data-src="assets/cocho.mp4" aria-label="Vídeo da detecção dos animais no cocho"></video>
@@ -136,7 +144,7 @@
     </div>
     <div class="contact-scrim" aria-hidden="true"></div>
     <div class="wrap contact-body">
-      <h2 id="h-contato" class="rv">Conte como você acompanha o rebanho hoje e o que gostaria de medir na sua propriedade.</h2>
+      <h2 id="h-contato" data-split>Conte como você acompanha o rebanho hoje e o que gostaria de medir na sua propriedade.</h2>
       <div class="actions rv">
         <button class="btn btn-main" type="button" data-wa="gv">Conversar sobre um piloto</button>
       </div>

@@ -49,19 +49,110 @@
   });
   label();
 
-  /* ---------- Reveal fallback (no CSS scroll timelines): one-shot class toggles ---------- */
-  if (!root.classList.contains('sd')) {
-    var targets = Array.prototype.slice.call(document.querySelectorAll('.rv, .stages'));
-    if (!('IntersectionObserver' in window)) {
-      targets.forEach(function (el) { el.classList.add('in'); });
-    } else {
+  /* ---------- Motion. Armed only when the visitor has not asked for less. No scroll listener, no layout reads. ---------- */
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var sd = root.classList.contains('sd');
+  var armed = !reduce.matches;
+  var hasIO = 'IntersectionObserver' in window;
+  if (armed) root.classList.add('mo');
+
+  // Headlines into word masks (same technique as /previa/: each word rises out of its own mask)
+  function split(el) {
+    var i = 0;
+    Array.prototype.slice.call(el.childNodes).forEach(function (k) {
+      if (k.nodeType !== 3) return;
+      var frag = document.createDocumentFragment();
+      k.textContent.split(/(\s+)/).forEach(function (p) {
+        if (!p) return;
+        if (/^\s+$/.test(p)) { frag.appendChild(document.createTextNode(' ')); return; }
+        var w = document.createElement('span'), inner = document.createElement('span');
+        w.className = 'w'; w.style.setProperty('--i', i++);
+        inner.textContent = p; w.appendChild(inner); frag.appendChild(w);
+      });
+      el.replaceChild(frag, k);
+    });
+  }
+
+  // The headline parts line by line as the page leaves the opening (neighbouring words moving opposite ways
+  // would collide). Line membership is one read at load and again when the width changes; never while scrolling.
+  var h1 = $('.hero h1');
+  function lines() {
+    var top = null, n = -1;
+    $$('.w', h1).forEach(function (w) {
+      var t = w.offsetTop;
+      if (top === null || Math.abs(t - top) > 4) { n++; top = t; }
+      w.style.setProperty('--dir', n % 2 ? 1 : -1);
+    });
+  }
+
+  // Count-up for the proof panel: one rAF loop of about 1.8 s that ends; the final values are already in the markup.
+  var counts = $$('[data-count]').map(function (el) {
+    var big = el.classList.contains('big-n');
+    return {
+      el: el, to: parseFloat(el.getAttribute('data-count')), dec: +(el.getAttribute('data-dec') || 0),
+      pre: el.getAttribute('data-pre') || '', suf: el.getAttribute('data-suf') || '',
+      from: big ? 1150 : (el.closest('.row:nth-child(2)') ? 300 : 150), dur: big ? 650 : 1200
+    };
+  });
+  function paint(c, v) { c.el.textContent = c.pre + v.toFixed(c.dec).replace('.', ',') + c.suf; }
+  function countUp() {
+    var t0 = 0;
+    function frame(t) {
+      if (!t0) t0 = t;
+      var open = false;
+      counts.forEach(function (c) {
+        var p = Math.min(1, Math.max(0, (t - t0 - c.from) / c.dur));
+        paint(c, c.to * (1 - Math.pow(1 - p, 4)));
+        if (p < 1) open = true;
+      });
+      if (open) requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
+  if (armed && hasIO) counts.forEach(function (c) { paint(c, 0); });
+
+  // One observer, one-shot class toggles. .rv / .media / .stages only need it where scroll timelines are missing.
+  var targets = $$('[data-split]').filter(function (el) { return !el.closest('.hero'); }).concat($$('.panel'));
+  if (!sd) targets = targets.concat($$('.rv, .media, .stages'));
+  function enter(el) {
+    el.classList.add('in');
+    if (el.classList.contains('panel') && armed) countUp();
+  }
+  if (armed) {
+    $$('[data-split]').forEach(split);
+    // the observer's first notification comes after layout, so no forced layout at load; it fires again on width changes
+    if ('ResizeObserver' in window) new ResizeObserver(lines).observe(h1);
+    if (hasIO) {
       var io = new IntersectionObserver(function (entries) {
         entries.forEach(function (en) {
-          if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+          if (en.isIntersecting) { enter(en.target); io.unobserve(en.target); }
         });
-      }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+      }, { rootMargin: '0px 0px -12% 0px', threshold: 0.12 });
       targets.forEach(function (el) { io.observe(el); });
+    } else {
+      targets.forEach(function (el) { el.classList.add('in'); });
     }
+    // the opening: after the first frames, never held up by a slow load
+    var started = false;
+    var start = function () {
+      if (started) return;
+      started = true;
+      root.classList.add('ready');
+      if (!('ResizeObserver' in window)) lines();
+      $$('.hero [data-split], .hero .rise').forEach(function (el) { el.classList.add('in'); });
+    };
+    requestAnimationFrame(function () { requestAnimationFrame(start); });
+    setTimeout(start, 700);
+  } else {
+    $$('.rise').forEach(function (el) { el.classList.add('in'); });
+  }
+
+  // Loops (marquee, counting line, CTA ring) run only while on screen
+  if (armed && hasIO) {
+    var loops = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { en.target.classList.toggle('off', !en.isIntersecting); });
+    }, { threshold: 0 });
+    $$('.hero, .marq, .sec-contact').forEach(function (el) { loops.observe(el); });
   }
 
   /* ---------- Click-to-play field videos (poster first; nothing downloads until the visitor asks) ---------- */
