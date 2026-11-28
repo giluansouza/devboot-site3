@@ -1,14 +1,14 @@
 /* Devboot home, prototype 3. Typography is the image; one signature colour; native scroll.
-   Two variants (A Cartaz, B Editorial) x light/dark. Mobile first: the base rules are the phone. */
+   Type is fixed (Cartaz). The "Aa" panel switches the signature colour, lime or Devboot red, x light/dark.
+   Mobile first: the base rules are the phone. */
 
-/* ---------- Fonts: self-hosted latin subsets, all SIL OFL. Only the active variant's files load. ---------- */
+/* ---------- Fonts: self-hosted latin subsets, all SIL OFL. ---------- */
 @font-face { font-family: "Big Shoulders Display"; src: url("fonts/big-shoulders-display-latin.woff2") format("woff2"); font-weight: 500 900; font-display: swap; }
 @font-face { font-family: "Hanken Grotesk"; src: url("fonts/hanken-grotesk-latin.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
-@font-face { font-family: "Instrument Serif"; src: url("fonts/instrument-serif-latin.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
-@font-face { font-family: "Instrument Serif"; src: url("fonts/instrument-serif-italic-latin.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
-@font-face { font-family: "Schibsted Grotesk"; src: url("fonts/schibsted-grotesk-latin.woff2") format("woff2"); font-weight: 400 800; font-display: swap; }
 
-/* ---------- Tokens. Variant A "Cartaz" light is the default. ---------- */
+/* ---------- Tokens. Cartaz type, lime signature, light theme is the default. ----------
+   --sig       the signature colour as a SURFACE (bands, buttons, hover fills); --on-sig is the text on it.
+   --sig-tx    the signature colour as TEXT or a ring on an --ink surface (dark card in light theme, light card in dark theme). */
 :root {
   --bg: #eeece4;
   --surface: #e2dfd4;
@@ -17,7 +17,7 @@
   --line: #c9c6b9;
   --sig: #cdeb3a;
   --on-sig: #14150f;
-  --sig-ink: #14150f;
+  --sig-tx: #cdeb3a;
   --pend: #6b4a00;
   --toast-bg: #14150f;
   --toast-ink: #eeece4;
@@ -47,61 +47,31 @@
   color-scheme: light;
 }
 
-:root[data-v="b"] {
-  --bg: #f6f1ea;
-  --surface: #ede6dc;
-  --ink: #1b1426;
-  --ink-2: #5a5066;
-  --line: #d9cfc4;
-  --sig: #5b2be0;
-  --on-sig: #ffffff;
-  --sig-ink: #5b2be0;
-  --pend: #7a4a06;
-  --toast-bg: #1b1426;
-  --toast-ink: #f6f1ea;
-}
-:root[data-v="b"] {
-  --f-display: "Instrument Serif", Georgia, "Times New Roman", serif;
-  --f-text: "Schibsted Grotesk", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --d-weight: 400;
-  --d-case: none;
-  --d-lh: 0.9;
-  --d-track: -0.02em;
-  --hl-style: italic;
-  --k-m: 3.85;
-  --k-d: 6.95;
-  --k-ch: 4.05;
-  --k-st: 5.95;
-}
+/* Devboot red (brand signal, design/tokens.json): white on #e10600 is 4.97:1 */
+:root[data-cor="vermelho"] { --sig: #e10600; --on-sig: #ffffff; --sig-tx: #ff5a4d; }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --bg: #10110d; --surface: #1a1b15; --ink: #eeece4; --ink-2: #a6a898; --line: #2e3027;
-    --sig: #cdeb3a; --on-sig: #14150f; --sig-ink: #cdeb3a; --pend: #e8c46a;
+    --sig-tx: #566a00; --pend: #e8c46a;
     --toast-bg: #eeece4; --toast-ink: #14150f;
     --wm-light: none; --wm-dark: block; color-scheme: dark;
   }
-  :root[data-v="b"]:not([data-theme="light"]) {
-    --bg: #140f1e; --surface: #1f1830; --ink: #f4eee6; --ink-2: #b4a9c2; --line: #332a45;
-    --sig: #5b2be0; --on-sig: #ffffff; --sig-ink: #b7a3ff; --pend: #f0c97a;
-    --toast-bg: #f4eee6; --toast-ink: #1b1426;
-  }
+  :root[data-cor="vermelho"]:not([data-theme="light"]) { --sig-tx: #c00500; }
 }
 :root[data-theme="dark"] {
   --bg: #10110d; --surface: #1a1b15; --ink: #eeece4; --ink-2: #a6a898; --line: #2e3027;
-  --sig: #cdeb3a; --on-sig: #14150f; --sig-ink: #cdeb3a; --pend: #e8c46a;
+  --sig-tx: #566a00; --pend: #e8c46a;
   --toast-bg: #eeece4; --toast-ink: #14150f;
   --wm-light: none; --wm-dark: block; color-scheme: dark;
 }
-:root[data-v="b"][data-theme="dark"] {
-  --bg: #140f1e; --surface: #1f1830; --ink: #f4eee6; --ink-2: #b4a9c2; --line: #332a45;
-  --sig: #5b2be0; --on-sig: #ffffff; --sig-ink: #b7a3ff; --pend: #f0c97a;
-  --toast-bg: #f4eee6; --toast-ink: #1b1426;
-}
+:root[data-cor="vermelho"][data-theme="dark"] { --sig-tx: #c00500; }
 
 /* ---------- Base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
+/* English visitors: nothing paints until home.js has swapped the text in (home.js clears the class; the head script also times it out) */
+html.i18n-wait body { visibility: hidden; }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; }
 body {
   margin: 0;
@@ -265,15 +235,13 @@ body.menu-open .brand { visibility: hidden; }
 .ln { display: block; overflow: hidden; padding-bottom: 0.14em; margin-bottom: -0.14em; }
 .li { display: inline-block; }
 .br-d { display: none; }
-.hl { position: relative; font-style: var(--hl-style); display: inline-block; z-index: 0; }
+.hl { position: relative; font-style: var(--hl-style); display: inline-block; z-index: 0; color: var(--on-sig); }
 .hl::before {
   content: ""; position: absolute; z-index: -1;
   left: -0.04em; right: -0.04em; top: 0.08em; bottom: 0.02em;
   background: var(--sig);
   transform-origin: 0 50%;
 }
-:root[data-v="b"] .hl { color: var(--sig-ink); }
-:root[data-v="b"] .hl::before { display: none; }
 
 .hero-foot { display: grid; gap: 22px; margin-top: 7vh; }
 .lede { font-size: 1.1875rem; line-height: 1.45; max-width: 34ch; }
@@ -291,7 +259,6 @@ body.menu-open .brand { visibility: hidden; }
 }
 .mq-track { display: inline-flex; align-items: center; gap: 0.3em; will-change: transform; }
 .mq-track i { font-style: normal; font-size: 0.5em; }
-:root[data-v="b"] .mq-track span:nth-of-type(even) { font-style: italic; }
 
 /* ---------- 2 · Method ---------- */
 .method { padding: 14vh var(--gr) 10vh var(--g); }
@@ -321,7 +288,6 @@ body.menu-open .brand { visibility: hidden; }
   line-height: 0.86; text-transform: var(--d-case);
   white-space: nowrap;
 }
-:root[data-v="b"] .ch-name { font-style: italic; }
 .ch-name > span { display: inline-block; transform-origin: 0 100%; will-change: transform; }
 .ch-sub { margin-top: 14px; font-size: 1rem; font-weight: 600; color: var(--ink-2); }
 
@@ -330,9 +296,8 @@ body.menu-open .brand { visibility: hidden; }
 .beat-copy > p { font-size: 1.0625rem; color: var(--ink-2); }
 .say-m {
   font-family: var(--f-display); font-weight: var(--d-weight); letter-spacing: var(--d-track);
-  font-size: clamp(2.6rem, 12.5vw, 5.75rem); line-height: 0.92;
+  font-size: clamp(2.6rem, 12.5vw, 5.75rem); line-height: 0.88;
 }
-:root:not([data-v="b"]) .say-m { line-height: 0.88; }
 .say-m--gap {
   color: var(--ink-2);
   -webkit-text-stroke: 0;
@@ -461,12 +426,18 @@ body.menu-open .brand { visibility: hidden; }
 .dial-h:first-child { margin-top: 0; }
 .seg { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
 .seg--3 { grid-template-columns: 1fr 1fr 1fr; }
+.seg--1 { grid-template-columns: 1fr; }
 .seg button {
   min-height: 44px; padding: 6px 8px; border-radius: 6px; cursor: pointer; text-align: left;
   border: 1.5px solid var(--line); background: transparent; font-weight: 600;
   display: grid; gap: 1px; align-content: center;
 }
 .seg--3 button { text-align: center; }
+.seg--1 button { grid-template-columns: auto 1fr; align-items: center; column-gap: 10px; padding: 6px 10px; }
+.seg .sw { width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid var(--ink); }
+.seg .sw--limao { background: #cdeb3a; }
+.seg .sw--vermelho { background: #e10600; }
+.seg button[aria-pressed="true"] .sw { border-color: var(--bg); }
 .seg small { font-size: 0.6875rem; font-weight: 500; color: var(--ink-2); }
 .seg button[aria-pressed="true"] { border-color: var(--ink); background: var(--ink); color: var(--bg); }
 .seg button[aria-pressed="true"] small { color: var(--bg); }
