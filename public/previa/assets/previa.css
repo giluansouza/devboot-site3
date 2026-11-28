@@ -218,3 +218,6 @@ html[data-motion="menos"] .peek, html[data-motion="menos"] .peek img { transitio
     html.js .ix.on .ix-fig img { clip-path: inset(0); transform: none; opacity: 1; }
   }
 }
+
+/* Marquee separator: an inline SVG asterisk, so no platform ever swaps in a colour emoji */
+.mq-track i svg { display: block; width: 1em; height: 1em; }
