@@ -38,15 +38,6 @@
 .gap--prod .gap-in p:not(.gap-t):not(.gap-l) { font-size: 0.875rem; line-height: 1.35; }
 .gap--prod .gap-l { margin-bottom: auto; }
 .gap--prod .gap-t { font-size: 1.7rem; line-height: 0.98; }
-.prod-fig figcaption { margin: 0; padding: 14px 20px 0; }
-.seals { display: flex; flex-wrap: wrap; gap: 8px; }
-.seal {
-  display: inline-flex; align-items: center; gap: 8px;
-  min-height: 32px; padding: 4px 12px; border-radius: 999px;
-  border: 1.5px solid var(--ink); background: var(--bg);
-  font-size: 0.8125rem; font-weight: 700; line-height: 1.2; color: var(--ink);
-}
-.seal::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--sig); box-shadow: 0 0 0 1.5px var(--ink); }
 .prod-body { display: flex; flex-direction: column; gap: 12px; padding: 18px 20px 24px; flex: 1; }
 .prod-name {
   font-family: var(--f-display); font-weight: var(--d-weight); letter-spacing: var(--d-track);
@@ -91,7 +82,6 @@
   .gap--prod .gap-in { padding: 24px; }
   .gap--prod .gap-t { font-size: 2.2rem; }
   .gap--prod .gap-in p:not(.gap-t):not(.gap-l) { font-size: 0.9375rem; }
-  .prod-fig figcaption { padding: 18px 28px 0; }
   .prod-body { padding: 18px 28px 28px; }
   .also { grid-template-columns: 1fr auto; align-items: center; }
   .say--m { max-width: 18ch; }
