@@ -119,44 +119,31 @@
 
 @media (min-width: 900px) { .gv-res { left: 18px; bottom: 18px; } }
 /* ======================================================================
-   Hero index: five rows, products first, taller than the screen on purpose.
+   Hero index: identical to index3 (.fronts). Phone: compact list. 900px and up: three columns side by side.
    Pointer with hover: the row's image follows the cursor (.peek, driven by home.js).
-   Touch: the same image sits in the row and appears as the row crosses the middle of the screen,
-   by a CSS scroll-driven animation (view timeline) - no scroll handler anywhere.
    ====================================================================== */
 .fronts { margin-top: 9vh; border-top: 1.5px solid var(--ink); }
-.ix { position: relative; border-bottom: 1px solid var(--line); }
-.ix > a {
-  display: grid; grid-template-columns: 2.2em 1fr auto; column-gap: 8px; align-items: baseline;
-  padding: 18px 0 20px; text-decoration: none;
+.fronts a {
+  display: grid; grid-template-columns: 2.2em 1fr; align-items: baseline; column-gap: 8px;
+  padding: 16px 0; text-decoration: none; border-bottom: 1px solid var(--line);
+  position: relative;
 }
 .fn { font-size: 0.8125rem; font-weight: 600; color: var(--ink-2); }
 .ft {
   font-family: var(--f-display); font-weight: var(--d-weight); text-transform: var(--d-case);
-  font-size: clamp(3rem, 15vw, 6rem); line-height: 0.92; letter-spacing: var(--d-track);
+  font-size: 2.6rem; line-height: 0.95; letter-spacing: var(--d-track);
   transition: transform 0.5s var(--ease-out);
 }
-.fd { grid-column: 2; font-size: 0.9375rem; color: var(--ink-2); margin-top: 6px; max-width: 34ch; }
-.ix .arw { grid-column: 3; grid-row: 1; font-size: 1.5rem; align-self: center; }
-@media (hover: hover) { .ix:hover .ft { transform: translateX(14px); } }
-
-/* Touch image slot */
-.ix-fig { aspect-ratio: 16 / 10; margin: 0 0 20px; overflow: clip; border-radius: var(--r); }
-.ix-fig img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
-
-@media (hover: hover) and (pointer: fine) { .ix-fig { display: none; } }
-
-@media (min-width: 900px) {
-  .fronts { margin-top: 10vh; }
-  .ix > a { grid-template-columns: 4rem minmax(0, 1fr) minmax(0, 22rem) 3rem; align-items: center; padding: 2.4vh 0 2.8vh; }
-  .ft { font-size: clamp(5rem, 11vw, 12rem); }
-  .fd { grid-column: 3; margin-top: 0; font-size: 1.0625rem; line-height: 1.35; }
-  .ix .arw { grid-column: 4; font-size: 2rem; text-align: right; }
-  /* touch tablets: the slot sits beside the row's text */
-  .ix { display: grid; grid-template-columns: 1fr min(26vw, 22rem); column-gap: 3vw; align-items: center; }
-  .ix-fig { margin: 0; }
+.fd { grid-column: 2; font-size: 0.9375rem; color: var(--ink-2); margin-top: 4px; }
+@media (hover: hover) {
+  .fronts a:hover .ft { transform: translateX(14px); }
 }
-@media (min-width: 900px) and (hover: hover) and (pointer: fine) { .ix { display: block; } }
+@media (min-width: 900px) {
+  .fronts { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 2vw; margin-top: 10vh; }
+  .fronts a { grid-template-columns: 1fr; padding: 18px 0 22px; border-bottom: 0; }
+  .fd { grid-column: 1; }
+  .ft { font-size: clamp(2.8rem, 4.6vw, 5rem); }
+}
 
 /* The marquee now follows the hero directly: the Produtos section continues from its edge */
 .marquee + .prods { margin-top: 0; border-top: 0; }
@@ -176,24 +163,6 @@
 .peek img.on { clip-path: inset(0); }
 @media (min-width: 900px) { .peek { width: 380px; } }
 html[data-motion="menos"] .peek, html[data-motion="menos"] .peek img { transition: none; }
-
-/* ---------- Touch: the image appears as its row crosses the middle, and leaves as the row goes up ---------- */
-@media not ((hover: hover) and (pointer: fine)) {
-  @supports (animation-timeline: view()) {
-    html.js:not([data-motion="menos"]) .ix-fig img { animation: ix-show linear both; animation-timeline: view(); }
-    @keyframes ix-show {
-      0%   { clip-path: inset(100% 0 0 0); transform: scale(1.18); opacity: 0; }
-      38%  { clip-path: inset(0); transform: scale(1); opacity: 1; }
-      60%  { clip-path: inset(0); transform: scale(1); opacity: 1; }
-      88%, 100% { clip-path: inset(0 0 100% 0); transform: scale(1.06); opacity: 0; }
-    }
-  }
-  /* No view timelines (older browsers): the script flips .on while the row is in the middle band */
-  @supports not (animation-timeline: view()) {
-    html.js:not([data-motion="menos"]) .ix-fig img { clip-path: inset(100% 0 0 0); transform: scale(1.18); opacity: 0; transition: clip-path 0.7s var(--ease), transform 0.9s var(--ease-out), opacity 0.4s; }
-    html.js .ix.on .ix-fig img { clip-path: inset(0); transform: none; opacity: 1; }
-  }
-}
 
 /* Marquee separator: an inline SVG asterisk, so no platform ever swaps in a colour emoji */
 .mq-track i svg { display: block; width: 1em; height: 1em; }

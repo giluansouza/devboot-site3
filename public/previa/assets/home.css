@@ -47,8 +47,9 @@
   color-scheme: light;
 }
 
-/* Devboot red (brand signal, design/tokens.json): white on #e10600 is 4.97:1 */
-:root[data-cor="vermelho"] { --sig: #e10600; --on-sig: #ffffff; --sig-tx: #ff5a4d; }
+/* Devboot red. Fill #c00500 (white on it 6.44:1). --sig-tx is red text on an --ink surface: on the dark card of the light theme it
+   is a pure bright red, #ff3b30 (5.18:1 on #14150f), never coral; on the light card of the dark theme it is #a30400 (6.90:1 on #eeece4). */
+:root[data-cor="vermelho"] { --sig: #c00500; --on-sig: #ffffff; --sig-tx: #ff3b30; }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
@@ -57,7 +58,7 @@
     --toast-bg: #eeece4; --toast-ink: #14150f;
     --wm-light: none; --wm-dark: block; color-scheme: dark;
   }
-  :root[data-cor="vermelho"]:not([data-theme="light"]) { --sig-tx: #c00500; }
+  :root[data-cor="vermelho"]:not([data-theme="light"]) { --sig-tx: #a30400; }
 }
 :root[data-theme="dark"] {
   --bg: #10110d; --surface: #1a1b15; --ink: #eeece4; --ink-2: #a6a898; --line: #2e3027;
@@ -65,7 +66,7 @@
   --toast-bg: #eeece4; --toast-ink: #14150f;
   --wm-light: none; --wm-dark: block; color-scheme: dark;
 }
-:root[data-cor="vermelho"][data-theme="dark"] { --sig-tx: #c00500; }
+:root[data-cor="vermelho"][data-theme="dark"] { --sig-tx: #a30400; }
 
 /* ---------- Base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
@@ -436,7 +437,7 @@ body.menu-open .brand { visibility: hidden; }
 .seg--1 button { grid-template-columns: auto 1fr; align-items: center; column-gap: 10px; padding: 6px 10px; }
 .seg .sw { width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid var(--ink); }
 .seg .sw--limao { background: #cdeb3a; }
-.seg .sw--vermelho { background: #e10600; }
+.seg .sw--vermelho { background: #c00500; }
 .seg button[aria-pressed="true"] .sw { border-color: var(--bg); }
 .seg small { font-size: 0.6875rem; font-weight: 500; color: var(--ink-2); }
 .seg button[aria-pressed="true"] { border-color: var(--ink); background: var(--ink); color: var(--bg); }

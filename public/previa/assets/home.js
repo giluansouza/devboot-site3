@@ -205,15 +205,8 @@
      reveals its own. Images are fetched when the page is idle (or on the first pointer entry), so the first
      hover is instant. The follower moves with transform only: pointermove stores two numbers, one rAF writes
      one transform per frame, and nothing is measured in the loop (sizes are cached on resize).
-     Touch: no hover, so the rows carry their images and CSS reveals them on scroll (view timeline). Only where
-     that is unsupported do we flip .on with an IntersectionObserver. */
+     Touch: no hover, so the index is index3's compact list, with no images. */
   var fine = window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches;
-  if (!fine && 'IntersectionObserver' in window && !(window.CSS && CSS.supports && CSS.supports('animation-timeline: view()'))) {
-    var band = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { e.target.classList.toggle('on', e.isIntersecting); });
-    }, { rootMargin: '-30% 0px -30% 0px', threshold: 0 });
-    $$('.ix').forEach(function (el) { band.observe(el); });
-  }
   if (fine) {
     var peek = $('.peek');
     var imgs = {}, loaded = false, cur = null;
@@ -268,7 +261,7 @@
       peek.classList.remove('on');
       if (cur) cur.classList.remove('on');
     };
-    $$('.ix, .work[data-peek]').forEach(function (el) {
+    $$('.fronts a[data-peek], .work[data-peek]').forEach(function (el) {
       el.addEventListener('pointerenter', function (e) { if (e.pointerType !== 'touch') show(el, e.clientX, e.clientY); });
       el.addEventListener('pointermove', function (e) { if (active !== el) return; tx = e.clientX; ty = e.clientY; if (!pRaf) pRaf = requestAnimationFrame(pLoop); });
       el.addEventListener('pointerleave', function () { hide(el); });
