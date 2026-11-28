@@ -1,0 +1,238 @@
+/* Devboot home. No library and no scroll listener: scroll-linked motion is CSS (animation-timeline, on the
+   compositor); this script only splits headings into words, toggles one-shot reveal classes through
+   IntersectionObserver, and runs the menu and the "Aa" settings panel. The contact chat is contato.js. */
+(function () {
+  'use strict';
+  var root = document.documentElement;
+  /* Language is the page, not a switch: / is Portuguese (lang pt-BR), /en/ is English. The few strings this script
+     writes at runtime (the menu label) sit on the markup as data-* attributes, so each page owns its language. */
+  function store(k, v) { try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} }
+  function calm() { return root.getAttribute('data-motion') === 'menos'; }
+  var $ = function (s, c) { return (c || document).querySelector(s); };
+  var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
+
+  /* ---------- Split headings into word masks (keeps inline children such as .q intact) ---------- */
+  function split(el) {
+    var i = 0;
+    function walk(node) {
+      var kids = Array.prototype.slice.call(node.childNodes);
+      kids.forEach(function (k) {
+        if (k.nodeType === 3) {
+          var parts = k.textContent.split(/(\s+)/);
+          var frag = document.createDocumentFragment();
+          parts.forEach(function (p) {
+            if (!p) return;
+            if (/^\s+$/.test(p)) { frag.appendChild(document.createTextNode(' ')); return; }
+            var w = document.createElement('span'); w.className = 'w';
+            var inner = document.createElement('span'); inner.textContent = p;
+            w.style.setProperty('--i', i++);
+            w.appendChild(inner); frag.appendChild(w);
+          });
+          node.replaceChild(frag, k);
+        } else if (k.nodeType === 1 && k.classList.contains('q')) {
+          var w = document.createElement('span'); w.className = 'w';
+          w.style.setProperty('--i', i++);
+          node.replaceChild(w, k);
+          var inner = document.createElement('span'); inner.appendChild(k); w.appendChild(inner);
+        } else if (k.nodeType === 1) {
+          walk(k);
+        }
+      });
+    }
+    walk(el);
+    el.style.setProperty('--n', i);
+  }
+  $$('[data-split]').forEach(split);
+
+  /* ---------- Reveal on enter ---------- */
+  var revealTargets = $$('.rise, .mask, [data-split], .ch-head, .foot-mark');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -12% 0px', threshold: 0.01 });
+    revealTargets.forEach(function (el) {
+      if (el.closest('.hero')) return; // the hero plays on load
+      io.observe(el);
+    });
+  } else {
+    revealTargets.forEach(function (el) { el.classList.add('in'); });
+  }
+
+  function start() {
+    root.classList.add('ready');
+    $$('.hero .rise').forEach(function (el) { el.classList.add('in'); });
+  }
+  if (document.fonts && document.fonts.ready) {
+    var started = false;
+    var go = function () { if (!started) { started = true; requestAnimationFrame(start); } };
+    document.fonts.ready.then(go);
+    setTimeout(go, 700); // never hold the opening hostage to a slow font
+  } else { start(); }
+
+  /* ---------- Menu ---------- */
+  var menu = $('#menu'), mbtn = $('.menu-btn'), mlabel = $('.menu-btn-t');
+  function openMenu() {
+    menu.hidden = false;
+    mbtn.setAttribute('aria-expanded', 'true'); mlabel.textContent = mbtn.getAttribute('data-label-close');
+    document.body.classList.add('menu-open');
+    requestAnimationFrame(function () { requestAnimationFrame(function () { menu.classList.add('open'); }); });
+    var first = $('a', menu); if (first) first.focus({ preventScroll: true });
+  }
+  function closeMenu(back) {
+    menu.classList.remove('open');
+    mbtn.setAttribute('aria-expanded', 'false'); mlabel.textContent = mbtn.getAttribute('data-label-open');
+    document.body.classList.remove('menu-open');
+    setTimeout(function () { if (!menu.classList.contains('open')) menu.hidden = true; }, calm() ? 0 : 700);
+    if (back) mbtn.focus();
+  }
+  mbtn.addEventListener('click', function () { if (mbtn.getAttribute('aria-expanded') === 'true') closeMenu(true); else openMenu(); });
+  menu.addEventListener('click', function (e) { if (e.target.closest('a')) closeMenu(false); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    if (mbtn.getAttribute('aria-expanded') === 'true') closeMenu(true);
+    if (dbtn.getAttribute('aria-expanded') === 'true') toggleDial(false, true);
+  });
+  // keep Tab inside the open menu: the close button sits before the menu in the DOM, so the cycle is explicit
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Tab' || mbtn.getAttribute('aria-expanded') !== 'true') return;
+    var f = [mbtn].concat($$('a, button', menu));
+    var i = f.indexOf(document.activeElement);
+    var n = e.shiftKey ? (i <= 0 ? f.length - 1 : i - 1) : (i === f.length - 1 ? 0 : i + 1);
+    e.preventDefault();
+    f[n].focus();
+  });
+
+  /* ---------- Settings panel ("Aa", in the header): theme, language, motion. No colour option: red is fixed. ---------- */
+  var dbtn = $('.dial-btn'), dpanel = $('#dial-panel'), dx = $('.dial-x');
+  function toggleDial(open, back) {
+    dpanel.hidden = !open;
+    dbtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (!open && back) dbtn.focus();
+  }
+  dbtn.addEventListener('click', function () { toggleDial(dpanel.hidden); });
+  dx.addEventListener('click', function () { toggleDial(false, true); });
+  document.addEventListener('click', function (e) {
+    if (!dpanel.hidden && !e.target.closest('.dial')) toggleDial(false);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !dpanel.hidden) toggleDial(false, true);
+  });
+
+  function current(set) {
+    if (set === 'tema') { var t = root.getAttribute('data-theme'); return t === 'dark' ? 'escuro' : t === 'light' ? 'claro' : 'auto'; }
+    return calm() ? 'menos' : 'normal';
+  }
+  function paint() {
+    $$('.seg[data-set]').forEach(function (g) {
+      var cur = current(g.getAttribute('data-set'));
+      $$('button', g).forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-val') === cur ? 'true' : 'false'); });
+    });
+  }
+  $$('.seg[data-set]').forEach(function (g) {
+    g.addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      var set = g.getAttribute('data-set'), val = b.getAttribute('data-val');
+      if (set === 'tema') {
+        if (val === 'auto') { root.removeAttribute('data-theme'); store('devboot-tema', null); }
+        else { root.setAttribute('data-theme', val === 'escuro' ? 'dark' : 'light'); store('devboot-tema', val); }
+      } else {
+        if (val === 'menos') root.setAttribute('data-motion', 'menos'); else root.removeAttribute('data-motion');
+        store('devboot-movimento', val);
+        if (val === 'normal') { $$('.rise, .mask, [data-split], .ch-head, .foot-mark').forEach(function (el) { el.classList.add('in'); }); }
+      }
+      paint();
+    });
+  });
+  paint();
+
+  /* The language links are plain navigation. The section you are on (#produtos...) travels with you: the ids are the same in both pages. */
+  $$('.seg[data-set="lingua"] a').forEach(function (a) {
+    a.addEventListener('click', function () { if (location.hash) a.href = a.getAttribute('href') + location.hash; });
+  });
+
+  /* ---------- Row images ----------
+     Pointer with hover: one cursor follower (.peek) holds a stacked <img> per row; hovering or focusing a row
+     reveals its own. Images are fetched when the page is idle (or on the first pointer entry), so the first
+     hover is instant. The follower moves with transform only: pointermove stores two numbers, one rAF writes
+     one transform per frame, and nothing is measured in the loop (sizes are cached on resize).
+     Touch: no hover, so the index is index3's compact list, with no images. */
+  var fine = window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches;
+  if (fine) {
+    var peek = $('.peek');
+    var imgs = {}, loaded = false, cur = null;
+    var px = -999, py = -999, tx = -999, ty = -999, pRaf = 0, active = null;
+    var vw = 0, vh = 0, pw = 300;
+    var measure = function () { vw = window.innerWidth; vh = window.innerHeight; pw = peek.offsetWidth || pw; };
+    measure();
+    window.addEventListener('resize', measure);
+
+    var preload = function () {
+      if (loaded) return;
+      loaded = true;
+      $$('[data-peek]').forEach(function (el) {
+        var src = el.getAttribute('data-peek');
+        if (!src || imgs[src]) return;
+        var im = new Image();
+        im.alt = ''; im.decoding = 'async'; im.src = src;
+        if (im.decode) im.decode().catch(function () {});
+        peek.appendChild(im);
+        imgs[src] = im;
+      });
+    };
+    var idle = function () { if (window.requestIdleCallback) requestIdleCallback(preload, { timeout: 3000 }); else setTimeout(preload, 1500); };
+    if (document.readyState === 'complete') idle(); else window.addEventListener('load', idle);
+
+    var pLoop = function () {
+      pRaf = 0;
+      var k = calm() ? 1 : 0.16;
+      px += (tx - px) * k; py += (ty - py) * k;
+      var h = cur && cur.naturalWidth ? pw * cur.naturalHeight / cur.naturalWidth : pw * 0.625;
+      var x = px + 28;
+      if (x + pw > vw - 12) x = px - 28 - pw;   // flip to the cursor's left near the right edge
+      var y = Math.max(8, Math.min(py - h / 2, vh - h - 8));
+      peek.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0)';
+      if (active && (Math.abs(tx - px) > 0.5 || Math.abs(ty - py) > 0.5)) pRaf = requestAnimationFrame(pLoop);
+    };
+    var show = function (el, x, y, jump) {
+      preload();
+      var im = imgs[el.getAttribute('data-peek')];
+      if (!im) return;
+      active = el;
+      if (cur && cur !== im) cur.classList.remove('on');
+      cur = im; im.classList.add('on');
+      tx = x; ty = y;
+      if (px < -900 || jump) { px = tx; py = ty; }
+      peek.classList.add('on');
+      if (!pRaf) pRaf = requestAnimationFrame(pLoop);
+    };
+    var hide = function (el) {
+      if (active !== el) return;
+      active = null;
+      peek.classList.remove('on');
+      if (cur) cur.classList.remove('on');
+    };
+    $$('.fronts a[data-peek], .work[data-peek]').forEach(function (el) {
+      el.addEventListener('pointerenter', function (e) { if (e.pointerType !== 'touch') show(el, e.clientX, e.clientY); });
+      el.addEventListener('pointermove', function (e) { if (active !== el) return; tx = e.clientX; ty = e.clientY; if (!pRaf) pRaf = requestAnimationFrame(pLoop); });
+      el.addEventListener('pointerleave', function () { hide(el); });
+      // keyboard: focusing the row shows its image, parked on the right of the row (one read per focus, never per frame)
+      el.addEventListener('focusin', function (e) {
+        if (!e.target.matches || !e.target.matches(':focus-visible')) return;
+        measure();
+        var r = el.getBoundingClientRect();
+        show(el, Math.max(24, r.right - pw - 80), r.top + r.height / 2, true);
+      });
+      el.addEventListener('focusout', function () { hide(el); });
+    });
+
+    $$('.magnet').forEach(function (b) {
+      b.addEventListener('mousemove', function (e) {
+        if (calm()) return;
+        var r = b.getBoundingClientRect();
+        var dx = (e.clientX - (r.left + r.width / 2)) * 0.18, dy = (e.clientY - (r.top + r.height / 2)) * 0.3;
+        b.style.transform = 'translate(' + dx.toFixed(1) + 'px,' + dy.toFixed(1) + 'px)';
+      });
+      b.addEventListener('mouseleave', function () { b.style.transform = ''; });
+    });
+  }
+})();
