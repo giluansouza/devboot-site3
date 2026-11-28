@@ -1,8 +1,11 @@
-/* Devboot One landing preview. No scroll handler: motion is CSS; this file only handles
-   the theme switch, the reveal fallback, the WhatsApp toast and a scripted chat demo that sends nothing. */
+/* Devboot One landing preview. No scroll handler: scroll-linked motion is CSS (animation-timeline, on the
+   compositor). This file marks the page ready, splits headings into word masks, toggles one-shot reveal
+   classes through IntersectionObserver, runs short time-based count-ups that end, and handles the theme
+   switch, the WhatsApp toast and a scripted chat demo that sends nothing. */
 (function () {
   'use strict';
   var root = document.documentElement;
+  var RM = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
   function $(s, c) { return (c || document).querySelector(s); }
   function $$(s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); }
   function store(k, v) { try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} }
@@ -41,6 +44,91 @@
     } else {
       reveal.forEach(function (el) { el.classList.add('in'); });
     }
+  }
+
+  /* ---------- Headings: split into word masks (the same technique as /previa/) ---------- */
+  function split(el) {
+    var i = 0;
+    (function walk(node) {
+      Array.prototype.slice.call(node.childNodes).forEach(function (k) {
+        if (k.nodeType === 3) {
+          var frag = document.createDocumentFragment();
+          k.textContent.split(/(\s+)/).forEach(function (part) {
+            if (!part) return;
+            if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(' ')); return; }
+            var w = document.createElement('span'); w.className = 'w';
+            var inner = document.createElement('span'); inner.textContent = part; inner.style.setProperty('--i', i++);
+            w.appendChild(inner); frag.appendChild(w);
+          });
+          node.replaceChild(frag, k);
+        } else if (k.nodeType === 1) { walk(k); }
+      });
+    })(el);
+  }
+  $$('[data-split]').forEach(split);
+
+  /* ---------- Count-up: one short rAF loop that ends; the figures also carry their final text for assistive tech ---------- */
+  /* pt-BR thousands separator without Intl: the first Intl call costs tens of ms on a slow phone, mid-scroll */
+  function dots(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
+  function countUp(panel) {
+    if (RM) return;
+    var items = [];
+    $$('.cu', panel).forEach(function (n) {
+      var m = /^(\D*?)(\d[\d.]*)(.*)$/.exec(n.getAttribute('data-v'));
+      if (!m) return;
+      items.push({ n: n, pre: m[1], suf: m[3], to: parseInt(m[2].replace(/\./g, ''), 10), delay: 160 + (parseInt(n.getAttribute('data-k'), 10) || 0) * 85 });
+      n.textContent = m[1] + '0' + m[3];
+    });
+    if (!items.length) return;
+    var t0 = performance.now(), DUR = 900;
+    (function frame(now) {
+      var live = false;
+      items.forEach(function (it) {
+        var t = Math.min(1, Math.max(0, (now - t0 - it.delay) / DUR));
+        if (t < 1) live = true;
+        it.n.textContent = it.pre + dots(Math.round(it.to * (1 - Math.pow(1 - t, 4)))) + it.suf;
+      });
+      if (live) requestAnimationFrame(frame);
+    })(t0);
+  }
+
+  /* ---------- One-shot reveals: IntersectionObserver adds .in once; the motion itself is CSS ---------- */
+  var revealTargets = $$('[data-split], .rise, .act, .agent, .phone, .panel');
+  function arrive(el) {
+    el.classList.add('in');
+    if (el.classList.contains('panel')) setTimeout(function () { countUp(el); }, 40); // after the style pass, before the first figure shows (delay >= 120 ms)
+    if (el.classList.contains('agent')) startAgent();
+  }
+  if ('IntersectionObserver' in window) {
+    var io2 = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { arrive(e.target); io2.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -12% 0px', threshold: 0.01 });
+    revealTargets.forEach(function (el) { io2.observe(el); });
+  } else {
+    revealTargets.forEach(arrive);
+  }
+
+  /* ---------- Hero opening: starts once the font has settled, never later than 700 ms ---------- */
+  (function () {
+    var started = false;
+    function go() { if (started) return; started = true; requestAnimationFrame(function () { root.classList.add('ready'); }); }
+    if (document.fonts && document.fonts.ready) { document.fonts.ready.then(go); setTimeout(go, 700); } else { go(); }
+  })();
+
+  /* ---------- Pinned stage: the third act only takes taps once the scroll has brought it up ---------- */
+  var track = $('#demo-track');
+  if (track && root.classList.contains('pin') && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        track.classList.toggle('t3', !e.isIntersecting && !!e.rootBounds && e.boundingClientRect.top < e.rootBounds.top);
+      });
+    }, { rootMargin: '-56px 0px 0px 0px' }).observe($('.sent', track));
+    // a keyboard user who tabs to Aprovar/Cancelar early is taken to where the third act is on screen
+    $('.act:nth-child(3)', track).addEventListener('focusin', function () {
+      if (track.classList.contains('t3')) return;
+      var stage = $('.stage', track), top = track.getBoundingClientRect().top + window.pageYOffset;
+      window.scrollTo(0, top - 56 + (track.offsetHeight - stage.offsetHeight) * 0.9);
+    });
   }
 
   /* ---------- WhatsApp: show the composed link, never open it ---------- */
@@ -176,17 +264,40 @@
 
   /* ---------- Illustrative sections (values from the design canvas; rendered as text, never as HTML) ---------- */
   function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
-  function swap(p) { p.classList.toggle('swap', false); void p.offsetWidth; p.classList.toggle('swap', true); }
+  function idx(e, i) { e.style.setProperty('--i', i); return e; }
+  /* a figure that counts up: the animated copy is hidden from assistive tech, the final text stays readable */
+  function fig(parent, text, k) {
+    var c = el('span', 'cu', text);
+    c.setAttribute('aria-hidden', 'true'); c.setAttribute('data-v', text); c.setAttribute('data-k', k || 0);
+    parent.appendChild(c); parent.appendChild(el('span', 'sr', text));
+    return parent;
+  }
   function segs(name, items, render) {
-    var bar = $('[data-segs="' + name + '"]'), panel = $('[data-panel="' + name + '"]');
+    var bar = $('[data-segs="' + name + '"]'), panel = $('[data-panel="' + name + '"]'), cur = 0;
     function pick(i, animate) {
+      var dir = i > cur ? 1 : -1;
+      cur = i;
       $$('button', bar).forEach(function (b, j) { b.setAttribute('aria-pressed', j === i ? 'true' : 'false'); });
-      panel.textContent = ''; render(panel, items[i]); if (animate) swap(panel);
+      $$('.ghost', panel).forEach(function (g) { g.parentNode.removeChild(g); });
+      var ghost = null;
+      if (animate && !RM && panel.firstChild) {
+        // the old content slides out over the new one, which slides in from the other side
+        ghost = el('div', 'ghost'); ghost.setAttribute('aria-hidden', 'true');
+        while (panel.firstChild) ghost.appendChild(panel.firstChild);
+      } else { panel.textContent = ''; }
+      panel.style.setProperty('--dir', dir);
+      render(panel, items[i]);
+      if (ghost) { panel.appendChild(ghost); setTimeout(function () { if (ghost.parentNode) ghost.parentNode.removeChild(ghost); }, 420); }
+      if (panel.classList.contains('in')) setTimeout(function () { countUp(panel); }, 30);
     }
     items.forEach(function (it, i) { var b = el('button', '', it.label); b.type = 'button'; b.addEventListener('click', function () { pick(i, true); }); bar.appendChild(b); });
     pick(0, false);
   }
-  function mets(p, list) { var w = el('div', 'mets'); list.forEach(function (m) { var d = el('div', 'met'); d.appendChild(el('small', '', m[0])); d.appendChild(el('b', '', m[1])); w.appendChild(d); }); p.appendChild(w); }
+  function mets(p, list) {
+    var w = el('div', 'mets');
+    list.forEach(function (m, i) { var d = idx(el('div', 'met'), i); d.appendChild(el('small', '', m[0])); d.appendChild(fig(el('b'), m[1], i)); w.appendChild(d); });
+    p.appendChild(w);
+  }
 
   var DAYS = [
     { label: 'Dia 5', title: 'Contas a pagar', insight: '3 contas vencem nos próximos 5 dias. Seu saldo cobre todas.', action: 'Preparar pagamentos',
@@ -203,10 +314,10 @@
     var top = el('div', 'p-top'); top.appendChild(el('h3', '', d.title)); top.appendChild(el('p', 'p-insight', d.insight)); p.appendChild(top);
     mets(p, d.metrics);
     var rows = el('div', 'rows');
-    d.rows.forEach(function (r) {
-      var w = el('div', 'rw'); w.appendChild(el('span', 'a', r[0])); if (r[1]) w.appendChild(el('span', 'b', r[1]));
-      if (r[3] != null) { var bar = el('span', 'meter'), i = el('i'); i.style.setProperty('--p', r[3] / 100); i.style.setProperty('--c', r[3] >= 90 ? 'var(--bad)' : r[3] >= 80 ? 'var(--warn)' : 'var(--acc)'); bar.appendChild(i); w.appendChild(bar); }
-      w.appendChild(el('span', 'c' + (r[3] != null ? ' pc' : ''), r[2])); rows.appendChild(w);
+    d.rows.forEach(function (r, n) {
+      var w = idx(el('div', 'rw'), n); w.appendChild(el('span', 'a', r[0])); if (r[1]) w.appendChild(el('span', 'b', r[1]));
+      if (r[3] != null) { var bar = el('span', 'meter'), i = idx(el('i'), n); i.style.setProperty('--p', r[3] / 100); i.style.setProperty('--c', r[3] >= 90 ? 'var(--bad)' : r[3] >= 80 ? 'var(--warn)' : 'var(--acc)'); bar.appendChild(i); w.appendChild(bar); }
+      w.appendChild(fig(el('span', 'c' + (r[3] != null ? ' pc' : '')), r[2], n + 3)); rows.appendChild(w);
     });
     p.appendChild(rows); p.appendChild(el('span', 'pill', d.action));
   });
@@ -225,12 +336,14 @@
   segs('gen', GEN, function (p, g) {
     var a = el('div', 'askline');
     a.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/></svg>';
-    a.appendChild(el('span', '', g.ask)); p.appendChild(a);
+    // the request is typed word by word; the screen assembles itself underneath
+    var q = el('span', 'ask-t'); g.ask.split(' ').forEach(function (w, n) { q.appendChild(idx(el('span', 'aw', w), n)); q.appendChild(document.createTextNode(' ')); });
+    a.appendChild(q); p.appendChild(a);
     var top = el('div', 'p-top'); top.style.marginTop = '18px'; top.appendChild(el('h3', '', g.title)); p.appendChild(top);
-    var t = el('div', 'tags'); g.filters.forEach(function (f) { t.appendChild(el('span', '', f)); }); p.appendChild(t);
+    var t = el('div', 'tags'); g.filters.forEach(function (f, n) { t.appendChild(idx(el('span', '', f), n)); }); p.appendChild(t);
     mets(p, g.metrics);
-    var ch = el('div', 'chart'); g.bars.forEach(function (b) { var c = el('div'), i = el('i'); i.style.height = b[1] + 'px'; c.appendChild(i); c.appendChild(el('span', '', b[0])); ch.appendChild(c); }); p.appendChild(ch);
-    var pl = el('div', 'pills'); pl.appendChild(el('span', 'pill', 'Salvar no painel')); pl.lastChild.style.marginTop = '0'; pl.appendChild(el('span', 'pill pill-o', 'Exportar PDF')); p.appendChild(pl);
+    var ch = el('div', 'chart'); g.bars.forEach(function (b, n) { var c = el('div'), i = idx(el('i'), n); i.style.height = b[1] + 'px'; c.appendChild(i); c.appendChild(idx(el('span', '', b[0]), n)); ch.appendChild(c); }); p.appendChild(ch);
+    var pl = el('div', 'pills'); pl.appendChild(idx(el('span', 'pill', 'Salvar no painel'), 0)); pl.lastChild.style.marginTop = '0'; pl.appendChild(idx(el('span', 'pill pill-o', 'Exportar PDF'), 1)); p.appendChild(pl);
   });
 
   var SEG = [
@@ -241,26 +354,49 @@
   segs('seg', SEG, function (p, g) {
     var k = el('p', 'p-kind', g.kind); k.style.cssText = 'font-size:.8125rem;color:var(--t2)'; p.appendChild(k);
     p.appendChild(el('p', 'askbub', g.ask)); mets(p, g.metrics);
-    var pl = el('div', 'pills'); g.actions.forEach(function (a) { pl.appendChild(el('span', 'pill pill-o', a)); }); p.appendChild(pl);
+    var pl = el('div', 'pills'); g.actions.forEach(function (a, n) { pl.appendChild(idx(el('span', 'pill pill-o', a), n)); }); p.appendChild(pl);
   });
 
-  /* Agent: confirm or restart; the five steps follow the state */
+  /* Agent: approve or restart; the five steps follow the state. Built once, then only their state changes,
+     so the circles fill and the checks pop (time-based, one shot) instead of being repainted from scratch. */
   var STEPS = ['Entende o pedido', 'Prepara a operação', 'Valida as regras', 'Você confirma', 'Executa e registra'];
-  var stepsEl = $('[data-steps]'), agentDone = false;
-  function paintSteps() {
-    stepsEl.textContent = '';
-    STEPS.forEach(function (n, i) {
-      var fin = agentDone || i < 3, cur = !agentDone && i === 3;
-      var li = el('li', fin ? 'ok' : cur ? 'cur' : ''); li.appendChild(el('span', 'd', String(i + 1))); li.appendChild(el('span', 'l', n));
-      li.appendChild(el('span', 's', fin ? 'Feito' : cur ? 'Aguardando você' : 'Depois')); stepsEl.appendChild(li);
-    });
-    $('[data-agent=ask]').hidden = agentDone; $('[data-agent=done]').hidden = !agentDone;
+  var CHECK = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+  var LABEL_S = { ok: 'Feito', cur: 'Aguardando você', wait: 'Depois' };
+  var stepsEl = $('[data-steps]'), agentDone = false, agentBox = $('.agent'), pending = [];
+  STEPS.forEach(function (n, i) {
+    var li = idx(el('li', ''), i), d = el('span', 'd');
+    d.appendChild(el('span', 'nn', String(i + 1))); d.insertAdjacentHTML('beforeend', CHECK);
+    li.appendChild(d); li.appendChild(el('span', 'l', n)); li.appendChild(el('span', 's', '')); stepsEl.appendChild(li);
+  });
+  function setStep(i, st) {
+    var li = stepsEl.children[i]; li.className = st === 'wait' ? '' : st;
+    li.lastChild.textContent = LABEL_S[st];
+  }
+  function later(fn, ms) { pending.push(setTimeout(fn, ms)); }
+  function cancelPending() { pending.forEach(function (t) { clearTimeout(t); }); pending = []; }
+  function showAgent() { $('[data-agent=ask]').hidden = agentDone; $('[data-agent=done]').hidden = !agentDone; }
+  /* final state, no motion */
+  function settle() { STEPS.forEach(function (n, i) { setStep(i, agentDone || i < 3 ? 'ok' : i === 3 ? 'cur' : 'wait'); }); showAgent(); }
+  /* the first three steps tick through one after another; the fourth waits for the person */
+  function tickIn(first, gap, then) {
+    STEPS.forEach(function (n, i) { setStep(i, 'wait'); });
+    [0, 1, 2].forEach(function (i) { later(function () { setStep(i, 'ok'); }, first + i * gap); });
+    later(function () { setStep(3, 'cur'); if (then) then(); }, first + 3 * gap - gap * 0.35);
+  }
+  function startAgent() {
+    if (RM) return;
+    agentDone = false; showAgent();
+    tickIn(800, 700, function () { agentBox.classList.add('settled'); });
   }
   $$('[data-agent-go]').forEach(function (b) {
     b.addEventListener('click', function () {
-      agentDone = b.getAttribute('data-agent-go') === 'ok'; paintSteps();
+      agentDone = b.getAttribute('data-agent-go') === 'ok';
+      cancelPending(); showAgent();
+      if (agentDone) { setStep(3, 'ok'); setStep(4, 'cur'); later(function () { setStep(4, 'ok'); }, RM ? 0 : 650); }
+      else if (RM) settle();
+      else tickIn(150, 380);
       var t = $(agentDone ? '[data-agent=done] .btn' : '[data-agent=ask] .btn'); if (t) t.focus();
     });
   });
-  paintSteps();
+  settle();
 })();
