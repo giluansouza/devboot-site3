@@ -27,9 +27,11 @@
   r.classList.add('js');
 })();
 </script>
-<!-- Served by nginx for any unknown address, at any depth (/a/b/c): every address below is absolute. Header, tokens and scripts are the home's. -->
+<!-- Served by nginx for any unknown address, at any depth (/a/b/c): every address below is absolute. The header is the shared /assets/header/; tokens and the rest are the home's. -->
+<link rel="stylesheet" href="/assets/header/header.css">
 <link rel="stylesheet" href="/assets/home/home.css">
 <link rel="stylesheet" href="/assets/home/notfound.css">
+<script src="/assets/header/header.js" defer></script>
 <script src="/assets/home/home.js" defer></script>
 </head>
 <body data-pagina="404">

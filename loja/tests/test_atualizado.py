@@ -100,27 +100,6 @@ class ArquivosEstranhos(unittest.TestCase):
         self.assertEqual(self.estranhos(), ["img/x.webp"])
 
 
-class MarcaIgualALanding(unittest.TestCase):
-    """The shop's brand fragment (`loja/static/marca.html`, inlined into every /loja/ page) is the
-    site's brand artwork. The home no longer inlines it: it loads `/img/devboot-wordmark*.svg`, so the
-    artwork is compared there, by path data (the fills differ per theme)."""
-
-    @staticmethod
-    def tracados(texto):
-        return re.findall(r'\sd="([^"]+)"', texto)
-
-    # @covers-existing: the fragment already carries this artwork; the old test compared it with a home header that is gone.
-    def test_brand_fragment_draws_the_wordmark_and_icon_the_home_loads(self):
-        marca = self.tracados((RAIZ / "loja" / "static" / "marca.html").read_text(encoding="utf-8"))
-        landing = (RAIZ / "public" / "index.html").read_text(encoding="utf-8")
-        self.assertIn("/img/devboot-wordmark.svg", landing)
-        for arq in ("devboot-wordmark.svg", "devboot-icon.svg"):
-            tracados = self.tracados((RAIZ / "public" / "img" / arq).read_text(encoding="utf-8"))
-            self.assertTrue(tracados, arq)
-            for d in tracados:
-                self.assertIn(d, marca, f"{arq}: a path of the site artwork is missing from marca.html")
-
-
 class RobotsListaOSitemapDaLoja(unittest.TestCase):
     def test_robots_txt_points_to_the_shop_sitemap(self):
         robots = (RAIZ / "public" / "robots.txt").read_text(encoding="utf-8")

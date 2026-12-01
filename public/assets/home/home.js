@@ -1,12 +1,11 @@
 /* Devboot home. No library and no scroll listener: scroll-linked motion is CSS (animation-timeline, on the
    compositor); this script only splits headings into words, toggles one-shot reveal classes through
-   IntersectionObserver, and runs the menu and the "Aa" settings panel. The contact chat is contato.js. */
+   IntersectionObserver. The menu and the settings panel are /assets/header/header.js; the contact chat is contato.js. */
 (function () {
   'use strict';
   var root = document.documentElement;
   /* Language is the page, not a switch: / is Portuguese (lang pt-BR), /en/ is English. The few strings this script
      writes at runtime (the menu label) sit on the markup as data-* attributes, so each page owns its language. */
-  function store(k, v) { try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} }
   function calm() { return root.getAttribute('data-motion') === 'menos'; }
   var $ = function (s, c) { return (c || document).querySelector(s); };
   var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
@@ -58,6 +57,11 @@
     revealTargets.forEach(function (el) { el.classList.add('in'); });
   }
 
+  // header.js announces a switch back to normal motion: show everything that was waiting to animate
+  document.addEventListener('devboot:movimento', function (e) {
+    if (e.detail === 'normal') revealTargets.forEach(function (el) { el.classList.add('in'); });
+  });
+
   function start() {
     root.classList.add('ready');
     $$('.hero .rise').forEach(function (el) { el.classList.add('in'); });
@@ -68,87 +72,6 @@
     document.fonts.ready.then(go);
     setTimeout(go, 700); // never hold the opening hostage to a slow font
   } else { start(); }
-
-  /* ---------- Menu ---------- */
-  var menu = $('#menu'), mbtn = $('.menu-btn'), mlabel = $('.menu-btn-t');
-  function openMenu() {
-    menu.hidden = false;
-    mbtn.setAttribute('aria-expanded', 'true'); mlabel.textContent = mbtn.getAttribute('data-label-close');
-    document.body.classList.add('menu-open');
-    requestAnimationFrame(function () { requestAnimationFrame(function () { menu.classList.add('open'); }); });
-    var first = $('a', menu); if (first) first.focus({ preventScroll: true });
-  }
-  function closeMenu(back) {
-    menu.classList.remove('open');
-    mbtn.setAttribute('aria-expanded', 'false'); mlabel.textContent = mbtn.getAttribute('data-label-open');
-    document.body.classList.remove('menu-open');
-    setTimeout(function () { if (!menu.classList.contains('open')) menu.hidden = true; }, calm() ? 0 : 700);
-    if (back) mbtn.focus();
-  }
-  mbtn.addEventListener('click', function () { if (mbtn.getAttribute('aria-expanded') === 'true') closeMenu(true); else openMenu(); });
-  menu.addEventListener('click', function (e) { if (e.target.closest('a')) closeMenu(false); });
-  document.addEventListener('keydown', function (e) {
-    if (e.key !== 'Escape') return;
-    if (mbtn.getAttribute('aria-expanded') === 'true') closeMenu(true);
-    if (dbtn.getAttribute('aria-expanded') === 'true') toggleDial(false, true);
-  });
-  // keep Tab inside the open menu: the close button sits before the menu in the DOM, so the cycle is explicit
-  document.addEventListener('keydown', function (e) {
-    if (e.key !== 'Tab' || mbtn.getAttribute('aria-expanded') !== 'true') return;
-    var f = [mbtn].concat($$('a, button', menu));
-    var i = f.indexOf(document.activeElement);
-    var n = e.shiftKey ? (i <= 0 ? f.length - 1 : i - 1) : (i === f.length - 1 ? 0 : i + 1);
-    e.preventDefault();
-    f[n].focus();
-  });
-
-  /* ---------- Settings panel ("Aa", in the header): theme, language, motion. No colour option: red is fixed. ---------- */
-  var dbtn = $('.dial-btn'), dpanel = $('#dial-panel'), dx = $('.dial-x');
-  function toggleDial(open, back) {
-    dpanel.hidden = !open;
-    dbtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    if (!open && back) dbtn.focus();
-  }
-  dbtn.addEventListener('click', function () { toggleDial(dpanel.hidden); });
-  dx.addEventListener('click', function () { toggleDial(false, true); });
-  document.addEventListener('click', function (e) {
-    if (!dpanel.hidden && !e.target.closest('.dial')) toggleDial(false);
-  });
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && !dpanel.hidden) toggleDial(false, true);
-  });
-
-  function current(set) {
-    if (set === 'tema') { var t = root.getAttribute('data-theme'); return t === 'dark' ? 'escuro' : t === 'light' ? 'claro' : 'auto'; }
-    return calm() ? 'menos' : 'normal';
-  }
-  function paint() {
-    $$('.seg[data-set]').forEach(function (g) {
-      var cur = current(g.getAttribute('data-set'));
-      $$('button', g).forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-val') === cur ? 'true' : 'false'); });
-    });
-  }
-  $$('.seg[data-set]').forEach(function (g) {
-    g.addEventListener('click', function (e) {
-      var b = e.target.closest('button'); if (!b) return;
-      var set = g.getAttribute('data-set'), val = b.getAttribute('data-val');
-      if (set === 'tema') {
-        if (val === 'auto') { root.removeAttribute('data-theme'); store('devboot-tema', null); }
-        else { root.setAttribute('data-theme', val === 'escuro' ? 'dark' : 'light'); store('devboot-tema', val); }
-      } else {
-        if (val === 'menos') root.setAttribute('data-motion', 'menos'); else root.removeAttribute('data-motion');
-        store('devboot-movimento', val);
-        if (val === 'normal') { $$('.rise, .mask, [data-split], .ch-head, .foot-mark').forEach(function (el) { el.classList.add('in'); }); }
-      }
-      paint();
-    });
-  });
-  paint();
-
-  /* The language links are plain navigation. The section you are on (#produtos...) travels with you: the ids are the same in both pages. */
-  $$('.seg[data-set="lingua"] a').forEach(function (a) {
-    a.addEventListener('click', function () { if (location.hash) a.href = a.getAttribute('href') + location.hash; });
-  });
 
   /* ---------- Row images ----------
      Pointer with hover: one cursor follower (.peek) holds a stacked <img> per row; hovering or focusing a row

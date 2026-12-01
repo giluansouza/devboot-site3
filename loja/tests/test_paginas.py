@@ -67,7 +67,10 @@ class TodasAsPaginas(unittest.TestCase):
                 self.assertTrue(p.meta["og:image"].startswith(SITE + "/"))
                 self.assertEqual(p.meta.get("twitter:card"), "summary_large_image")
                 self.assertEqual(p.meta.get("viewport"), "width=device-width, initial-scale=1, viewport-fit=cover")
-                self.assertEqual(p.meta.get("theme-color"), "#0a0d12")
+                # moved with the header: the browser bar matches the home's header, light and dark
+                html = self.f[k].decode()
+                self.assertIn('<meta name="theme-color" content="#eeece4" media="(prefers-color-scheme: light)">', html)
+                self.assertIn('<meta name="theme-color" content="#10110d" media="(prefers-color-scheme: dark)">', html)
 
     def test_indexable_pages_have_an_absolute_canonical_equal_to_og_url(self):
         for k in self.html:
@@ -107,19 +110,23 @@ class TodasAsPaginas(unittest.TestCase):
         self.assertEqual(noindex, {"404.html", "camera-tres/index.html"})
 
     def test_theme_script_runs_before_the_stylesheet_and_guards_storage(self):
+        # the script is now the home's own (test_header pins it word for word); here: order and guards
         for k in self.html:
             with self.subTest(page=k):
                 p = pg(self.f, k)
                 kinds = [o[0] for o in p.ordem]
                 self.assertLess(kinds.index("script"), kinds.index("stylesheet"))
                 js = [o[1] for o in p.ordem if o[0] == "script"][0]
-                for trecho in ("try", "catch", "devboot-tema", "escuro", "data-tema", "classList.add('js')"):
+                for trecho in ("try", "catch", "devboot-tema", "devboot-movimento", "data-theme", "data-motion",
+                               "classList.add('js')"):
                     self.assertIn(trecho, js)
-                self.assertNotIn("prefers-color-scheme", js)
                 self.assertNotIn("data-tema", p.html_attrs)
 
-    def test_the_stylesheet_never_follows_the_phone_colour_scheme(self):
-        self.assertNotIn("prefers-color-scheme", self.f["loja.css"].decode())
+    def test_the_stylesheet_follows_the_phone_colour_scheme_until_the_visitor_chooses(self):
+        # moved: the shop used to ignore the phone's scheme; the header's panel now offers "Auto" like the home
+        css = self.f["loja.css"].decode()
+        self.assertIn("prefers-color-scheme: dark", css)
+        self.assertIn(':root:not([data-theme="light"])', css)
 
     def test_no_page_shows_a_price(self):
         for k, v in self.f.items():
@@ -143,8 +150,10 @@ class TodasAsPaginas(unittest.TestCase):
                         alvo = ref[len("/loja/"):].split("#")[0].split("?")[0]
                         arq = alvo + "index.html" if alvo.endswith("/") or alvo == "" else alvo
                         self.assertIn(arq, self.f)
-                    elif ref.startswith("/img/"):
-                        self.assertTrue((RAIZ / "public" / ref.lstrip("/")).is_file())
+                    elif ref.startswith(("/img/", "/assets/")):
+                        self.assertTrue((RAIZ / "public" / ref.split("?")[0].lstrip("/")).is_file(), ref)
+                    elif ref == "/":
+                        pass
                     else:
                         self.assertTrue(ref.startswith(("/#", "/blog/")), ref)
 
@@ -160,23 +169,13 @@ class TodasAsPaginas(unittest.TestCase):
             cat("camera-tres", status="encerrado", tipo="kits"), acesso("controlador-um")))
         self.assertEqual(self.f, again)
 
-    def test_the_nav_has_loja_between_cameras_and_blog_and_marks_it_current(self):
+    def test_the_header_is_the_homes_and_marks_loja_current(self):
+        # moved: the old shop nav (with /#desenvolvimento and /#cftv) is gone; test_header pins the markup
         p = pg(self.f, "index.html")
         nav = [(a.get("href"), a.get("aria-current")) for t, a in p.links
-               if t == "a" and "nlink" in (a.get("class") or "").split()]
-        self.assertEqual([h for h, _ in nav], ["/#desenvolvimento", "/#produtos", "/#cftv", "/loja/", "/blog/", "/#contato"])
+               if t == "a" and "ul" in (a.get("class") or "").split()]
+        self.assertEqual([h for h, _ in nav], ["/#produtos", "/loja/", "/loja/", "/blog/", "/#contato"])
         self.assertEqual([h for h, c in nav if c == "page"], ["/loja/"])
-
-    def test_the_brand_is_the_landings_own_markup(self):
-        landing = (RAIZ / "public" / "index.html").read_text(encoding="utf-8")
-        import re
-        paths = re.findall(r'<path fill="#(?:d1d5db|e10600)" d="([^"]+)"', landing)[:4]
-        page = self.f["index.html"].decode()
-        for d in paths:
-            self.assertIn(d, page)
-        self.assertNotIn('<use href="#brand', page)
-        self.assertIn('viewBox="75 221 874 583"', page)
-        self.assertIn('viewBox="123 556 1007 115"', page)
 
 
 class Inicio(unittest.TestCase):
@@ -338,7 +337,7 @@ class Produto(unittest.TestCase):
         self.assertIn("Imagem ilustrativa", p.visivel)
         self.assertEqual(p.meta["og:image"], SITE + "/img/devboot-share-light-1200x630.png")
         self.assertNotIn("count", p.ids)
-        self.assertEqual([a for t, a in p.links if t == "img"], [])
+        self.assertEqual([a for t, a in p.links if t == "img" and not a["src"].startswith("/img/")], [])
 
     def test_one_photo_has_no_counter_and_is_the_og_image(self):
         fotos = pasta_de_fotos()
@@ -351,7 +350,7 @@ class Produto(unittest.TestCase):
         p = pg(f, "camera-um/index.html")
         self.assertNotIn("count", p.ids)
         self.assertNotIn("Imagem ilustrativa", p.visivel)
-        imgs = [a for t, a in p.links if t == "img"]
+        imgs = [a for t, a in p.links if t == "img" and not a["src"].startswith("/img/")]  # not the header's wordmark
         self.assertTrue(imgs)
         self.assertEqual(imgs[0]["src"], "/loja/img/camera-um/1.webp")
         self.assertTrue(imgs[0].get("alt"))

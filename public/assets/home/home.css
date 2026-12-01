@@ -1,9 +1,6 @@
 /* Devboot home. Typography is the image; lime is the signature colour; Devboot red is a punctual accent; native scroll.
    Type is fixed (Cartaz). Mobile first: the base rules are the phone. */
 
-/* ---------- Fonts: self-hosted latin subsets, all SIL OFL. ---------- */
-@font-face { font-family: "Big Shoulders Display"; src: url("fonts/big-shoulders-display-latin.woff2") format("woff2"); font-weight: 500 900; font-display: swap; }
-@font-face { font-family: "Hanken Grotesk"; src: url("fonts/hanken-grotesk-latin.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
 
 /* ---------- Tokens. Cartaz type, lime signature, red accent, light theme is the default. ----------
    --sig       lime, the signature colour as a SURFACE (bands, buttons, hover fills); --on-sig is the ink text on it.
@@ -88,11 +85,8 @@ a { color: inherit; }
 button { font: inherit; color: inherit; }
 :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 2px; }
 ::selection { background: var(--sig); color: var(--on-sig); }
-.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .skip { position: absolute; left: var(--g); top: -60px; z-index: 100; background: var(--ink); color: var(--bg); padding: 10px 14px; }
 .skip:focus { top: 8px; }
-.wm--on-light { display: var(--wm-light); }
-.wm--on-dark { display: var(--wm-dark); }
 
 /* Pending fact marker: never mistaken for copy */
 .q {
@@ -105,21 +99,6 @@ button { font: inherit; color: inherit; }
   white-space: normal;
 }
 
-/* Underline that draws itself on hover */
-.ul {
-  background: none; border: 0; padding: 0; cursor: pointer;
-  text-decoration: none; font-weight: 600;
-  background-image: linear-gradient(currentColor, currentColor);
-  background-size: 100% 1.5px; background-repeat: no-repeat; background-position: 0 100%;
-  transition: background-size 0.45s var(--ease);
-  padding-bottom: 2px;
-}
-@media (hover: hover) {
-  .ul:hover { background-image: linear-gradient(var(--red-t), var(--red-t)); }
-  .menu .ul:hover { background-image: linear-gradient(currentColor, currentColor); }
-  .ul:hover { background-size: 0 1.5px; background-position: 100% 100%; animation: ul-redraw 0.9s var(--ease) 0.35s forwards; }
-}
-@keyframes ul-redraw { from { background-size: 0 1.5px; background-position: 0 100%; } to { background-size: 100% 1.5px; background-position: 0 100%; } }
 
 .btn {
   display: inline-flex; align-items: center; gap: 0.6em;
@@ -135,74 +114,6 @@ button { font: inherit; color: inherit; }
 .btn:focus-visible { outline-color: var(--ink); }
 
 .arw { display: inline-block; font-family: var(--f-text); font-style: normal; }
-
-/* ---------- Bar ---------- */
-.bar {
-  position: sticky; top: 0; z-index: 30;
-  display: flex; align-items: center; justify-content: space-between; gap: 16px;
-  height: 60px; padding: 0 var(--gr) 0 var(--g);
-  background: var(--bg);
-  border-bottom: 1px solid color-mix(in srgb, var(--line) 60%, transparent);
-}
-.brand { display: flex; align-items: center; min-height: 44px; }
-.brand .wm { width: 112px; height: auto; }
-.bar-links { display: none; align-items: center; gap: 22px; margin-left: auto; font-size: 0.9375rem; }
-.pill {
-  min-height: 40px; padding: 0 16px; border-radius: 999px; cursor: pointer;
-  border: 1.5px solid var(--ink); background: transparent; font-weight: 700; font-size: 0.875rem;
-  transition: background-color 0.25s, color 0.25s;
-}
-@media (hover: hover) { .pill:hover { background: var(--ink); color: var(--bg); } }
-.menu-btn {
-  display: inline-flex; align-items: center; gap: 10px;
-  min-height: 44px; min-width: 44px; padding: 0 4px 0 10px;
-  border: 0; background: none; cursor: pointer; font-weight: 700; font-size: 0.9375rem;
-  position: relative; z-index: 45;
-}
-.menu-btn-i { position: relative; width: 22px; height: 10px; }
-.menu-btn-i::before, .menu-btn-i::after {
-  content: ""; position: absolute; left: 0; right: 0; height: 2px; background: currentColor;
-  transition: transform 0.4s var(--ease);
-}
-.menu-btn-i::before { top: 0; }
-.menu-btn-i::after { bottom: 0; }
-.menu-btn[aria-expanded="true"] .menu-btn-i::before { transform: translateY(4px) rotate(45deg); }
-.menu-btn[aria-expanded="true"] .menu-btn-i::after { transform: translateY(-4px) rotate(-45deg); }
-
-/* ---------- Full-screen menu: huge type, revealed by a circle from the button ---------- */
-.menu {
-  position: fixed; inset: 0; z-index: 40;
-  display: flex; flex-direction: column; justify-content: space-between;
-  padding: 84px var(--gr) calc(24px + var(--safe-b)) var(--g);
-  background: var(--sig); color: var(--on-sig);
-  clip-path: circle(0 at calc(100% - 40px) 30px);
-  transition: clip-path 0.7s var(--ease);
-  overflow-y: auto;
-}
-.menu.open { clip-path: circle(150% at calc(100% - 40px) 30px); }
-.menu-nav a {
-  display: flex; align-items: baseline; gap: 14px;
-  text-decoration: none; padding: 2px 0;
-  border-bottom: 1.5px solid color-mix(in srgb, var(--on-sig) 25%, transparent);
-  overflow: hidden;
-}
-.mn { font: 600 0.8125rem/1 var(--f-text); min-width: 1.8em; }
-.ml {
-  font-family: var(--f-display); font-weight: var(--d-weight); text-transform: var(--d-case);
-  font-size: clamp(3rem, 15vw, 7rem); line-height: 1; letter-spacing: var(--d-track);
-  transform: translateY(105%); transition: transform 0.7s var(--ease-out);
-}
-.menu.open .ml { transform: none; }
-.menu.open a:nth-child(2) .ml { transition-delay: 0.05s; }
-.menu.open a:nth-child(3) .ml { transition-delay: 0.1s; }
-.menu.open a:nth-child(4) .ml { transition-delay: 0.15s; }
-.menu.open a:nth-child(5) .ml { transition-delay: 0.2s; }
-.menu-foot { display: grid; gap: 14px; justify-items: start; margin-top: 28px; font-weight: 600; }
-.menu-foot .btn { background: var(--on-sig); color: var(--sig); }
-.menu .btn:focus-visible, .menu a:focus-visible { outline-color: var(--on-sig); }
-body.menu-open { overflow: hidden; }
-body.menu-open .bar { z-index: 50; background: transparent; border-color: transparent; color: var(--on-sig); }
-body.menu-open .brand { visibility: hidden; }
 
 /* ---------- Display type shared ---------- */
 .hero-t, .ch-name, .say, .st-l, .doors .dt, .marquee {
@@ -469,15 +380,11 @@ html:not([data-motion="menos"]) .mq-track { animation: mq 26s linear infinite; }
 }
 html[data-motion="menos"] { scroll-behavior: auto; }
 html[data-motion="menos"] *, html[data-motion="menos"] *::before, html[data-motion="menos"] *::after { animation: none !important; }
-html[data-motion="menos"] .menu, html[data-motion="menos"] .ml { transition: none; }
 
 /* ======================================================================
    Wider screens
    ====================================================================== */
 @media (min-width: 600px) {
-  .bar-links { display: flex; }
-  .menu-btn { margin-left: 0; }
-  .brand .wm { width: 124px; }
   .proofs { grid-template-columns: repeat(3, 1fr); }
   .pair { grid-template-columns: 1.6fr 1fr; align-items: end; }
   .pair .media--tall { width: auto; margin: 0; }
@@ -488,7 +395,6 @@ html[data-motion="menos"] .menu, html[data-motion="menos"] .ml { transition: non
 
 @media (min-width: 900px) {
   :root { --g: max(4vw, env(safe-area-inset-left, 0px)); --gr: max(4vw, env(safe-area-inset-right, 0px)); }
-  .bar { height: 68px; }
   .hero { padding-top: 32px; }
   .hero-t { font-size: min(calc(92vw / var(--k-d)), 30vh); margin-top: 5vh; }
   .ln { display: inline-block; vertical-align: top; }
@@ -524,8 +430,7 @@ html[data-motion="menos"] .menu, html[data-motion="menos"] .ml { transition: non
 .media.mask { overflow: clip; }
 
 /* Touch targets of 44px or more for every text link in the bar and the footer */
-.bar-links { gap: 4px 18px; }
-.bar-links .ul, .flinks .ul { display: inline-flex; align-items: center; min-height: 44px; padding: 0 8px; margin: 0 -8px; background-origin: content-box; background-clip: content-box; background-position: 0 calc(100% - 10px); }
+.flinks .ul { display: inline-flex; align-items: center; min-height: 44px; padding: 0 8px; margin: 0 -8px; background-origin: content-box; background-clip: content-box; background-position: 0 calc(100% - 10px); }
 .flinks { display: flex; flex-wrap: wrap; gap: 0 12px; }
 
 /* Wider reading measure for the plan's longer sentences */
@@ -679,52 +584,6 @@ html[data-motion="menos"] .peek, html[data-motion="menos"] .peek img { transitio
 /* Devboot One card: a 16:10 device mockup, shown whole (the GreenVision photo beside it is cropped to fit) */
 .prod-img--one img { aspect-ratio: 16 / 10; object-fit: contain; object-position: center; background: #050607; }
 
-/* ---------- Settings panel (gear icon): a button in the header, next to Menu, opening a small panel. ----------
-   Phone: the panel hangs from the header, against the right edge. 600px and up: anchored under the button. */
-.bar-end { display: flex; align-items: center; gap: 6px; }
-.dial { position: relative; }
-body.menu-open .dial { display: none; }
-.dial-btn {
-  display: inline-flex; align-items: center; justify-content: center; min-width: 44px; height: 44px; padding: 0 10px;
-  border: 1.5px solid var(--ink); border-radius: 999px; background: transparent; color: var(--ink); cursor: pointer;
-  transition: background-color 0.25s, color 0.25s;
-}
-.dial-btn svg { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-html:not([data-motion="menos"]) .dial-btn svg { transition: transform 0.3s var(--ease-out); }
-html:not([data-motion="menos"]) .dial-btn[aria-expanded="true"] svg { transform: rotate(60deg); }
-.dial-btn[aria-expanded="true"] { background: var(--ink); color: var(--bg); }
-@media (hover: hover) { .dial-btn:hover { background: var(--ink); color: var(--bg); } }
-.dial-panel {
-  position: fixed; top: 66px; right: var(--gr); z-index: 60;
-  width: min(300px, calc(100vw - 32px));
-  background: var(--bg); color: var(--ink);
-  border: 1.5px solid var(--ink); border-radius: 10px;
-  padding: 14px; box-shadow: 0 14px 40px rgba(0, 0, 0, 0.25);
-  font-size: 0.875rem;
-}
-.dial-t { margin: 0; padding-right: 44px; font-size: 1rem; font-weight: 700; line-height: 24px; }
-.dial-x {
-  position: absolute; top: 2px; right: 2px; width: 44px; height: 44px; padding: 0;
-  display: grid; place-items: center; border: 0; background: none; color: inherit; cursor: pointer; border-radius: 50%;
-}
-.dial-x svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
-@media (hover: hover) { .dial-x:hover { background: var(--surface); } }
-.dial-h { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-2); margin: 10px 0 6px; }
-.dial-t + .dial-h { margin-top: 14px; }
-.seg { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
-.seg--3 { grid-template-columns: 1fr 1fr 1fr; }
-.seg button, .seg a {
-  min-height: 44px; padding: 6px 8px; border-radius: 6px; cursor: pointer; text-align: left;
-  border: 1.5px solid var(--line); background: transparent; font-weight: 600;
-  display: grid; gap: 1px; align-content: center;
-}
-.seg a { color: inherit; text-decoration: none; }
-.seg--3 button { text-align: center; }
-.seg button[aria-pressed="true"], .seg a[aria-current="page"] { border-color: var(--ink); background: var(--ink); color: var(--bg); }
-@media (min-width: 600px) {
-  .dial-panel { position: absolute; top: calc(100% + 10px); right: 0; }
-}
-@media (min-width: 900px) { .bar-end { gap: 10px; } }
 
 /* ---------- Contact chat: one question at a time. State and rules live in contato-core.js; this is only the look. ---------- */
 .chat { display: none; margin-top: 36px; max-width: 640px; border: 1.5px solid var(--ink); border-radius: var(--r); background: var(--bg); }

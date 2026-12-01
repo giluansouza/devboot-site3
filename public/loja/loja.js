@@ -1,50 +1,7 @@
-/* Loja Devboot: enhancements only. Every page works without this file; it adds the theme
-   button, the phone menu, the photo counter, the sticky buy bar and the 404 WhatsApp text. */
+/* Loja Devboot: enhancements only. Every page works without this file; it adds the photo counter,
+   the sticky buy bar and the 404 WhatsApp text. The header (menu, settings, theme) is /assets/header/header.js. */
 (function () {
   'use strict';
-  var root = document.documentElement;
-  var KEY = 'devboot-tema';
-
-  /* ---- theme: the choice was applied before first paint by the inline script in <head> */
-  var themeBtn = document.getElementById('themeBtn');
-  function labelTheme() {
-    if (!themeBtn) return;
-    var dark = root.getAttribute('data-tema') === 'escuro';
-    var l = dark ? 'Mudar para o tema claro' : 'Mudar para o tema escuro';
-    themeBtn.setAttribute('aria-label', l);
-    themeBtn.setAttribute('title', l);
-  }
-  if (themeBtn) {
-    themeBtn.addEventListener('click', function () {
-      var dark = root.getAttribute('data-tema') !== 'escuro';
-      if (dark) root.setAttribute('data-tema', 'escuro'); else root.removeAttribute('data-tema');
-      try { localStorage.setItem(KEY, dark ? 'escuro' : 'claro'); } catch (e) {}
-      labelTheme();
-    });
-    labelTheme();
-  }
-
-  /* ---- phone menu */
-  var nav = document.getElementById('nav');
-  var burger = document.getElementById('burger');
-  function closeMenu() {
-    if (!nav || !burger) return;
-    nav.removeAttribute('data-menu');
-    burger.setAttribute('aria-expanded', 'false');
-    burger.textContent = 'Menu';
-  }
-  if (nav && burger) {
-    burger.addEventListener('click', function () {
-      if (nav.getAttribute('data-menu') === 'aberto') { closeMenu(); return; }
-      nav.setAttribute('data-menu', 'aberto');
-      burger.setAttribute('aria-expanded', 'true');
-      burger.textContent = 'Fechar';
-    });
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && nav.getAttribute('data-menu') === 'aberto') { closeMenu(); burger.focus(); }
-    });
-  }
-
   /* ---- photo counter and thumbnails */
   var gal = document.getElementById('gal');
   if (gal) {

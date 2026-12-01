@@ -1,4 +1,4 @@
-/* Layout: the Sinal Duplo frame (dark top bar and footer) around a paper storefront.
+/* Layout: the shared Devboot header (assets/header/header.css) over a paper storefront, with the dark footer.
    Tokens are the approved Vitrine set; the dark theme redefines only the screen tokens. */
 /*TOKENS*/
 :root {
@@ -11,8 +11,7 @@
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
-body { background: var(--bg); color: var(--fg); font-family: var(--f-body); font-size: 16px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
-body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 70; background: var(--chrome); }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--f-body); font-size: 16px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
 h1, h2, h3, h4 { margin: 0; font-family: var(--f-display); letter-spacing: -.02em; line-height: 1.05; text-wrap: balance; }
 p { margin: 0; }
 a { color: inherit; }
@@ -23,40 +22,12 @@ button { font: inherit; }
 .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .mono { font-family: var(--f-mono); font-size: .75rem; letter-spacing: .04em; }
 
-/* ------------------------------------------------------------------- nav */
-.nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 60; background: var(--chrome); color: var(--chrome-fg); border-bottom: 1px solid var(--chrome-line); }
-.nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: .55rem; position: relative; }
-.brand { display: flex; align-items: center; gap: .6rem; min-height: 44px; text-decoration: none; }
-.brand .brand-icon { height: 1.6rem; width: auto; display: block; } .brand .brand-word { height: .85rem; width: auto; display: block; }
-.navr { display: flex; align-items: center; gap: .5rem; }
-.nav .wrap { flex-wrap: wrap; }
-.links { display: flex; flex-direction: column; flex-basis: 100%; background: var(--chrome-surface); padding: .5rem; margin-bottom: .5rem; }
-.js .links { display: none; position: absolute; top: 100%; left: var(--gl); right: var(--gr); flex-basis: auto; margin: 0; border: 1px solid var(--chrome-line-strong); }
-.js .nav[data-menu="aberto"] .links { display: flex; }
-.burger { display: none; }
-.js .burger { display: inline-flex; }
-.nlink { font-family: var(--f-mono); font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; color: var(--chrome-fg2); text-decoration: none; min-height: 44px; display: flex; align-items: center; padding: 0 .75rem; border-bottom: 1px solid var(--chrome-line); }
-.nlink:hover { color: var(--chrome-fg); }
-.nlink[aria-current] { color: var(--chrome-fg); box-shadow: inset 2px 0 0 var(--signal); }
-.links .btn { margin-top: .5rem; }
-.iconbtn { display: inline-flex; align-items: center; justify-content: center; gap: .45rem; min-height: 44px; min-width: 44px; padding: 0 .75rem; background: none; border: 1px solid var(--chrome-line-strong); color: var(--chrome-fg); font-family: var(--f-mono); font-size: .6875rem; letter-spacing: .1em; text-transform: uppercase; cursor: pointer; }
-.iconbtn:hover { border-color: var(--chrome-fg2); }
-.iconbtn svg { width: 1.05rem; height: 1.05rem; flex: none; }
-.theme-btn { display: none; }
-.js .theme-btn { display: inline-flex; }
-.theme-btn .t-txt { display: none; }
-.theme-btn .to-light { display: none; }
-:root[data-tema="escuro"] .theme-btn .to-dark { display: none; }
-:root[data-tema="escuro"] .theme-btn .to-light { display: inline-flex; }
-.theme-btn > span { display: inline-flex; align-items: center; gap: .45rem; }
-
 /* --------------------------------------------------------------- buttons */
 .btn { display: flex; align-items: center; justify-content: center; gap: .55rem; min-height: 48px; padding: .7rem 1.1rem; font-family: var(--f-mono); font-size: .8125rem; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; text-decoration: none; text-align: center; border: 1px solid var(--signal); background: var(--signal); color: var(--on-signal); cursor: pointer; }
 .btn:hover { background: var(--signal-press); border-color: var(--signal-press); }
 .btn--ghost { background: transparent; color: var(--fg); border-color: var(--fg-muted); }
 .btn--ghost:hover { background: transparent; border-color: var(--fg); }
 .btn svg { width: 1rem; height: 1rem; flex: none; }
-.nav .btn { min-height: 44px; font-size: .75rem; }
 .cta { display: flex; flex-direction: column; gap: .6rem; }
 
 /* ------------------------------------------------------------------ type */
@@ -195,18 +166,15 @@ body.has-sticky { padding-bottom: 5rem; }
   .sticky { display: none; }
   body.has-sticky { padding-bottom: 0; }
 }
-@media (min-width: 900px) {
-  .burger, .js .burger { display: none; }
-  .links, .js .links { display: flex; position: static; flex-basis: auto; margin: 0; flex-direction: row; align-items: center; gap: 1.6rem; padding: 0; background: none; border: 0; }
-  .nlink { min-height: 44px; padding: 0; border-bottom: 0; }
-  .nlink[aria-current] { box-shadow: none; text-decoration: underline; text-decoration-color: var(--signal); text-decoration-thickness: 1px; text-underline-offset: 8px; }
-  .links .btn { margin-top: 0; }
-  .theme-btn .t-txt { display: inline; }
-}
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: .001ms !important; scroll-behavior: auto !important; }
   .gal { scroll-behavior: auto; }
 }
+/* The visitor's "Menos" choice in the header panel (data-motion, set by the shared header) quiets the shop the same way */
+html[data-motion="menos"], html[data-motion="menos"] .gal { scroll-behavior: auto; }
+html[data-motion="menos"] *, html[data-motion="menos"] *::before, html[data-motion="menos"] *::after { transition-duration: .001ms !important; animation: none !important; }
+/* The Menu overlay (z-index 40) covers the page; the buy bar (55) must not float above it */
+body.menu-open .sticky { display: none; }
 
 .skip { position: absolute; left: var(--gl); top: -4rem; z-index: 80; background: var(--signal); color: var(--on-signal); min-height: 44px; display: inline-flex; align-items: center; padding: 0 1rem; font-family: var(--f-mono); font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; text-decoration: none; }
 .skip:focus { top: .5rem; }
