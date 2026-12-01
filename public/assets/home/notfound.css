@@ -1,4 +1,4 @@
-/* The 404 page (public/404.html, public/en/404.html). It reuses home.css: tokens, bar, menu, buttons.
+/* The 404 page (public/404.html, public/en/404.html). It reuses home.css (tokens, buttons) and the shared header.css (bar, gear panel, menu).
    Mobile first: the base rules are the phone. Colours come from the base tokens only.
    Lime is the signature (the highlighted words, the primary button); red is only the small mark in the kicker. */
 
