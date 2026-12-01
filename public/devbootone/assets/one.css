@@ -67,15 +67,7 @@ a { color: inherit; }
 .skip { position: absolute; left: var(--g); top: -80px; z-index: 100; padding: 12px 16px; background: var(--acc); color: var(--on-acc); font-weight: 700; border-radius: 8px; }
 .skip:focus { top: 8px; }
 
-/* ---------- Preview banner and header ---------- */
-.proto {
-  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2px 16px;
-  padding: 8px var(--gr) 8px var(--g); background: var(--s1); border-bottom: 1px solid var(--line);
-  font-size: 0.8125rem; line-height: 1.35; color: var(--t2);
-}
-.proto b { color: var(--t); }
-.proto-a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; color: var(--acc-t); }
-
+/* ---------- Header ---------- */
 .bar {
   position: sticky; top: 0; z-index: 30; display: flex; align-items: center; gap: 16px;
   min-height: 56px; padding: 0 var(--gr) 0 var(--g); background: var(--bg); border-bottom: 1px solid var(--line);
@@ -247,7 +239,7 @@ a { color: inherit; }
 .toast :focus-visible { outline-color: var(--bg); }
 
 
-/* ---------- Banner is one discreet line; hero eyebrow ---------- */
+/* ---------- Hero eyebrow, mail, footer ---------- */
 .eyebrow { margin-bottom: 8px; font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--acc-t); }
 .mail { font-size: 0.9375rem; color: var(--t2); }
 .foot { display: flex; flex-wrap: wrap; align-items: center; gap: 0 24px; }
