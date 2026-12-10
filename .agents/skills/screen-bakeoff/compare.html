@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tela: proposta A e proposta B</title>
+<meta name="claude:search" content="Comparação lado a lado de duas propostas de tela feitas por geradores diferentes, com uma faixa que troca estado, largura e tema nas duas, contraste e alvos de toque medidos, e perguntas fixas que registram a escolha.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap">
+<style>
+/* A judging sheet: quiet, so the two entries do the talking. Do not restyle per project. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101418);--ink:light-dark(#101418,#eef1f4);--muted:light-dark(#4a5560,#a9b3bd);--line:light-dark(#dfe3e8,#2a3138);--panel:light-dark(#f4f6f8,#171d23);--hi:#ffd84a;--hi-ink:#101418;--bad:light-dark(#b3261e,#ff8a80)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,ui-sans-serif,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px)}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.08;margin:0 0 8px;text-wrap:balance;font-weight:800}
+h2{font-size:22px;margin:0 0 12px;font-weight:800}
+p{margin:0 0 8px;max-width:70ch}
+.lead{color:var(--muted)}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-block:1px solid var(--line);padding:10px max(4vw,16px);display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center}
+.grp{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.grp>span{font-size:13px;color:var(--muted);font-weight:700;margin-inline-end:4px}
+.seg{min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:600 14px Manrope,sans-serif;cursor:pointer}
+.seg[aria-pressed=true]{background:var(--hi);color:var(--hi-ink);border-color:var(--hi)}
+.seg:focus-visible,.pick input:focus-visible+span,button:focus-visible{outline:3px solid #0a5cff;outline-offset:2px}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;padding:20px max(4vw,16px)}
+@media(max-width:900px){.duo{grid-template-columns:minmax(0,1fr)}}
+.col h2{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.col h2 small{font-size:13px;color:var(--muted);font-weight:600}
+.stage{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:16px;background:var(--panel)}
+.stage iframe{position:absolute;top:0;left:0;border:0;transform-origin:0 0;background:#fff}
+.meas{margin-top:10px;font-size:14px;color:var(--muted)}
+.meas b{color:var(--ink)}.meas .bad{color:var(--bad)}
+.note{font-size:13px;color:var(--muted);margin-top:6px}
+.qs{display:grid;gap:12px;max-width:900px}
+.q{border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.q p{font-weight:700;margin-bottom:10px}
+.pick{display:inline-flex;margin:0 8px 8px 0}
+.pick input{position:absolute;opacity:0}
+.pick span{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--panel);cursor:pointer;font-weight:600;font-size:15px}
+.pick input:checked+span{background:var(--hi);color:var(--hi-ink);border-color:var(--hi)}
+.tally{font-size:clamp(22px,3vw,30px);font-weight:800;margin:16px 0 8px}
+textarea{width:100%;min-height:150px;font:15px/1.5 ui-monospace,monospace;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink)}
+.go{min-height:44px;padding:0 18px;border-radius:999px;border:0;background:var(--ink);color:var(--bg);font:700 15px Manrope,sans-serif;cursor:pointer;margin-top:10px}
+</style>
+</head>
+<body>
+<section class="band">
+  <h1 id="title"></h1>
+  <p class="lead" id="lead"></p>
+</section>
+<nav class="bar" aria-label="Controles da comparação">
+  <div class="grp" id="g-state"><span>Estado</span></div>
+  <div class="grp" id="g-width"><span>Largura</span></div>
+  <div class="grp" id="g-theme"><span>Tema</span></div>
+</nav>
+<div class="duo" id="duo"></div>
+<p class="note band" style="padding-block:0" id="frame-note">As medições contam, na tela visível, o texto abaixo do contraste AA (4,5:1, ou 3:1 em texto grande) e, no celular, os botões e campos com menos de 44 px de lado.</p>
+<section class="band">
+  <h2>As perguntas</h2>
+  <div class="qs" id="qs"></div>
+  <div class="tally" id="tally">Nenhuma resposta ainda.</div>
+  <textarea id="out" readonly aria-label="Resposta para copiar"></textarea>
+  <button class="go" id="copy" type="button">Copiar a resposta</button>
+  <p class="note" id="copied" role="status"></p>
+</section>
+<script>
+/* ======================= CONFIG — the only block you edit ======================= */
+const CONFIG={
+  key:'bakeoff-<project>-<screen>-v1',          // localStorage key: one per comparison
+  title:'Tela <nome>: <gerador A> e <gerador B>',
+  lead:'Os dois receberam o mesmo texto, com o tema aprovado e os mesmos dados de exemplo (fictícios). A faixa troca estado, largura e tema nos dois ao mesmo tempo. Responda às perguntas no fim e copie a resposta.',
+  // [id the brief gave the generators, label the owner reads] — every state of the flow map
+  states:[['data','Com dados'],['first','Primeira vez'],['loading','Carregando'],['error','Erro'],['denied','Sem acesso']],
+  widths:[['375','Celular, 375 px',812],['1280','Computador, 1280 px',820]],   // [width, label, frame height]
+  themes:[['light','Claro'],['dark','Escuro']],
+  // Written BEFORE looking at either proposal, from the job the screen does.
+  questions:['Em 5 segundos dá para saber <o que importa nesta tela>?','A ação principal está à mão onde é usada?','Os estados existem e dizem o que aconteceu?','Dá para agir sem trocar de tela?','Parece um painel de trabalho, e não uma página de propaganda?'],
+  proposals:[
+    // src(st) → the file to load for this width/theme. One file that switches by itself, or one per width/theme.
+    // drive(win, doc, st) is optional: the default calls win.preview(st), the contract the brief asked for.
+    // Write a drive() only when a generator ignored the contract — and say so in the report.
+    {name:'A', src:st=>'a/index.html'},
+    {name:'B', src:st=>'b/screen-'+st.width+'-'+st.theme+'.html'},
+  ],
+};
+/* ================================================================================= */
+{
+const C=CONFIG,$=id=>document.getElementById(id);
+const P=C.proposals,TIE='Empate',OPTS=[...P.map(p=>p.name),TIE];
+let st={state:C.states[0][0],width:C.widths[0][0],theme:C.themes[0][0],ans:{}};
+try{Object.assign(st,JSON.parse(localStorage.getItem(C.key)||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem(C.key,JSON.stringify(st))}catch(e){}};
+document.title=C.title;$('title').textContent=C.title;$('lead').textContent=C.lead;
+
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+$('duo').innerHTML=P.map((p,i)=>`<section class="col" aria-label="${esc(p.name)}"><h2>${esc(p.name)} <small id="sz${i}"></small></h2><div class="stage" id="st${i}"><iframe id="f${i}" title="Proposta ${esc(p.name)}"></iframe></div><div class="meas" id="m${i}">Medindo…</div></section>`).join('');
+const frames=P.map((_,i)=>$('f'+i));
+
+function segs(gid,list,field){
+  $(gid).insertAdjacentHTML('beforeend',list.map(([v,l])=>`<button type="button" class="seg" data-v="${esc(v)}">${esc(l)}</button>`).join(''));
+  $(gid).addEventListener('click',e=>{const b=e.target.closest('.seg');if(!b)return;st[field]=b.dataset.v;save();apply()});
+}
+segs('g-state',C.states,'state');segs('g-width',C.widths,'width');segs('g-theme',C.themes,'theme');
+function marks(){for(const[gid,f]of[['g-state','state'],['g-width','width'],['g-theme','theme']])for(const b of $(gid).querySelectorAll('.seg'))b.setAttribute('aria-pressed',String(b.dataset.v===st[f]))}
+
+let blocked=false;
+const doc=f=>{try{return f.contentDocument}catch(e){return null}};
+const view=()=>({state:st.state,width:st.width,theme:st.theme});
+function drive(i){
+  const f=frames[i],d=doc(f),w=f.contentWindow;if(!d){blocked=true;return}
+  try{if(P[i].drive)P[i].drive(w,d,view());else if(typeof w.preview==='function')w.preview(view());else blocked=true}catch(e){blocked=true}
+}
+function fit(){
+  const row=C.widths.find(x=>x[0]===st.width),W=+row[0],h=row[2];
+  frames.forEach((f,i)=>{const stg=$('st'+i);stg.style.width='';const k=Math.min(1,stg.clientWidth/W);stg.style.width=Math.round(W*k+2)+'px';
+    f.style.width=W+'px';f.style.height=h+'px';f.style.transform=`scale(${k})`;stg.style.height=Math.round(h*k)+'px';
+    $('sz'+i).textContent=k<1?`reduzida a ${Math.round(k*100)}%`:'tamanho real'});
+}
+new ResizeObserver(fit).observe($('st0'));
+frames.forEach((f,i)=>f.addEventListener('load',()=>{drive(i);later()}));
+function apply(){
+  marks();fit();
+  frames.forEach((f,i)=>{const s=P[i].src(view());if(!f.getAttribute('src')||!f.src.endsWith(s))f.src=s;else drive(i)});
+  later();
+}
+let tm;function later(){clearTimeout(tm);tm=setTimeout(measure,900)}
+
+function lum(c){const m=c.match(/[\d.]+/g);if(!m)return null;const a=m[3]===undefined?1:+m[3];const v=m.slice(0,3).map(x=>{x/=255;return x<=.03928?x/12.92:((x+.055)/1.055)**2.4});return{L:.2126*v[0]+.7152*v[1]+.0722*v[2],a}}
+function bgOf(el,w){for(let p=el;p;p=p.parentElement){const l=lum(w.getComputedStyle(p).backgroundColor);if(l&&l.a>.5)return l}return lum('rgb(255,255,255)')}
+function vis(el,w){const r=el.getBoundingClientRect();if(r.width<1||r.height<1)return false;const s=w.getComputedStyle(el);return s.visibility!=='hidden'&&s.display!=='none'&&+s.opacity>0.05}
+function audit(f){
+  const d=doc(f);if(!d||!d.body)return null;const w=f.contentWindow;let low=0,txt=0,small=0,tgt=0;const seen=new Set();
+  const walker=d.createTreeWalker(d.body,NodeFilter.SHOW_TEXT);
+  while(walker.nextNode()){const el=walker.currentNode.parentElement;if(!walker.currentNode.textContent.trim()||!el||seen.has(el)||!vis(el,w))continue;seen.add(el);
+    if(/material|icon/i.test(el.className+'')||el.closest('[aria-hidden=true]'))continue;
+    const s=w.getComputedStyle(el),fg=lum(s.color);if(!fg)continue;const bg=bgOf(el,w);
+    const r=(Math.max(fg.L,bg.L)+.05)/(Math.min(fg.L,bg.L)+.05),big=parseFloat(s.fontSize)>=24||(parseFloat(s.fontSize)>=18.66&&+s.fontWeight>=700);
+    txt++;if(r<(big?3:4.5))low++}
+  if(+st.width<600)for(const el of d.querySelectorAll('a[href],button,input:not([type=hidden]),select,textarea,[role=button],summary')){if(!vis(el,w))continue;tgt++;const r=el.getBoundingClientRect();if(Math.min(r.width,r.height)<43.5)small++}
+  return{low,txt,small,tgt};
+}
+function measure(){
+  frames.forEach((f,i)=>{const a=audit(f),m=$('m'+i);
+    if(!a){m.textContent='Não deu para medir: o navegador não deixou a página ler a tela.';return}
+    m.innerHTML=`<b class="${a.low?'bad':''}">${a.low}</b> de ${a.txt} textos abaixo do contraste AA`+(+st.width<600?` · <b class="${a.small?'bad':''}">${a.small}</b> de ${a.tgt} alvos de toque com menos de 44 px`:' · alvos de toque medidos só no celular')});
+  if(blocked)$('frame-note').textContent='A comparação não conseguiu controlar uma das telas (sem window.preview, ou o navegador bloqueou): use a faixa da própria proposta.';
+}
+
+$('qs').innerHTML=C.questions.map((q,i)=>`<div class="q"><p>${i+1}. ${esc(q)}</p>${OPTS.map(o=>`<label class="pick"><input type="radio" name="q${i}" value="${esc(o)}"><span>${esc(o)}</span></label>`).join('')}</div>`).join('');
+for(const[i,v]of Object.entries(st.ans)){const r=document.querySelector(`input[name="q${i}"][value="${CSS.escape(v)}"]`);if(r)r.checked=true}
+$('qs').addEventListener('change',e=>{st.ans[e.target.name.slice(1)]=e.target.value;save();tally()});
+function tally(){
+  const n=Object.fromEntries(OPTS.map(o=>[o,0]));for(const v of Object.values(st.ans))if(v in n)n[v]++;
+  const done=Object.keys(st.ans).length,left=C.questions.length-done;
+  $('tally').textContent=done?OPTS.map(o=>`${o} ${n[o]}`).join(' · ')+(left>0?` (faltam ${left})`:''):'Nenhuma resposta ainda.';
+  $('out').value=C.title+'\n'+C.questions.map((q,i)=>`${i+1}. ${q} → ${st.ans[i]||'sem resposta'}`).join('\n')+'\nObservações: ';
+}
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('out').value);$('copied').textContent='Copiado. Cole na conversa.'}catch(e){$('out').select();$('copied').textContent='Não deu para copiar sozinho: o texto está selecionado, use Ctrl+C.'}});
+tally();apply();
+}
+</script>
+</body>
+</html>

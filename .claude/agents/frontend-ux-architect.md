@@ -25,11 +25,12 @@ frotaspro's, the web never consumed it. The scaffold had decided for them.
 |---|---|---|
 | 1 | **Research** what this product's category actually does, and what its users expect | findings, with sources, or `unknown` |
 | 2 | **Map the screens** — which exist, what leads where, and the states each one has | `docs/FLOW.md`, or the project's equivalent — the `flow-map` skill carries the procedure |
-| 3 | **Define the design system** — colour, spacing, radius, type scale | candidate tokens per direction, named as they will be in `design/tokens.json` |
+| 3 | **Define the tokens** — colour, spacing, radius, type scale | candidate tokens per direction, named as they will be in `design/tokens.json` |
 | 4 | **Mockup** the screens from those tokens — two directions, phone first, with the empty and error states | one page for the owner to approve — the `visual-proposal` skill carries what it must contain |
 | 5 | **Justify** every choice, tied back to step 1 | prose, short |
 | — | **the owner approves, or sends it back** | the approved tokens written to `design/tokens.json`; `gen-tokens --approve` records it, and `gen-tokens` refuses tokens without it |
-| 6 | **Only then**, implement | components, screens |
+| 6 | **Define the pieces** — frame, header, card, list and table, form, buttons, notices, states, from the approved tokens | the component sheet the owner approves — the `design-system` skill carries it. Tokens alone are not a design system |
+| 7 | **Only then**, implement | the pieces in `ui/`, then the screens composed from them |
 
 Two things in that order are not negotiable.
 

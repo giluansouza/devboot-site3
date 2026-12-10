@@ -106,6 +106,8 @@ the next `push-standards` overwrites the change. Fix them in the factory and red
 | `branch-table` | before implementing anything a user can drive |
 | `flow-map` | the product is defined and no application exists yet — which screens, what leads where, and the states nobody draws |
 | `visual-proposal` | before the first screen is coded, or a redesign — one page the owner approves, phone first, before any interface work |
+| `design-system` | after the tokens, before the second screen — and on any "a screen like this": one screen or the pattern for all? The pieces (card, button, list, form, notices, states) on one sheet the owner approves, in `ui/`, every listed screen migrated |
+| `screen-bakeoff` | a screen with data and actions has to be drawn after the tokens are approved — Stitch and Codex from one brief, a side-by-side page, the owner picks. This session does not draw it |
 | `writing-plans` | more than one step, more than one file, or it outlives the session |
 | `parallel-work` | splitting across subagents or worktrees |
 | `test-driven-development` | **before any implementation.** Red-green is required here. It is *checked* only where `.githooks/config`, committed on the default branch, declares `TEST_CMD` — every push says which: `red-green ⏭️ no TEST_CMD` means this project is not one of them |

@@ -23,7 +23,8 @@ tool checks it.
 
 ```
 flow-map (which screens, which states)  →  visual-proposal (what they look like)  →  owner approves
-   →  design/tokens.json carries the approval  →  gen-tokens projects it  →  screens are built
+   →  design/tokens.json carries the approval  →  gen-tokens projects it
+   →  design-system (the pieces, approved)  →  screens are built from the pieces
 ```
 
 It needs the screen map. If `docs/FLOW.md` (or this project's equivalent) does not exist, `flow-map`
@@ -120,3 +121,6 @@ it. Commit `design/tokens.json` with the proposal's link in the message.
   44 px, inputs at 16 px or more (smaller makes iOS zoom in).
 - If what you build drifts from the page, the page or the build is wrong — bring it back to the owner,
   do not let it settle silently.
+- **Tokens are not the design system.** They fix the colours, not what a card, a button or a list is.
+  Before the second screen, `design-system` gets the pieces approved — measured on One on 09/12/2026:
+  every colour came from the tokens, and there were still 14 kinds of card and 40 hand-made buttons.
