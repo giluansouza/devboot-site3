@@ -220,6 +220,41 @@ rule and no question. What a reviewer or a subagent typed as an example is a hyp
 counted — never relay it as a finding. Unrecognised values share one row; fixtures are cut from real
 returns.
 
+### A change replaces the old — it never runs beside it
+
+When the owner asks to change, replace or remove something, the change reaches what already exists:
+existing rows are migrated, and the old screen, route, controller, view, tests and every link to
+them are deleted. **Never leave a second path for what was replaced** — a redirect, an alias, a
+flag, a copy, a fallback to the old code, or a rule that treats records or users differently by when
+they were created — unless the owner approved it in words quoted in the commit message or in the
+branch table's rulings.
+
+Agents reach for compatibility by reflex. Inside the code nobody depends on the old path, and each
+one left behind doubles what every later fix must handle: a category change applied to new users
+only meant that every correction afterwards had to know which half a user was in. Build the minimum
+the task needs — no abstraction for one use, no option nobody asked for. Validate at the boundaries,
+user input and what another system sends, where the branch table's rows live; inside, trust the
+code.
+
+Before deleting, find who **outside the code** still holds the old path, and bring each one to the
+owner — ask, never decide:
+
+- a public URL with search traffic or backlinks;
+- an endpoint a mobile build already on phones still calls;
+- a URL given to another system — a webhook registered with a provider, a callback still in flight,
+  a link in an email already sent (an unsubscribe link above all);
+- what a customer already paid for under the old terms — it keeps the terms it was sold with.
+
+Two holders inside have one answer, so decide them, never ask: the previous image while it is the
+rollback, and work already queued. Keep what they read, and name in the commit the release that
+removes it.
+
+What the owner approves survives as one path with a review date beside it (a public URL: not under
+a year), or the reason it has none. A migration the `design-system` skill orders screen by screen
+follows that skill: each step deletes what it replaced. A redirect or fallback that replaces nothing
+— a canonical host, the starter kit's `settings` redirect, a provider fallback for an upstream-down
+row — is not a second path.
+
 ### Red-green is required — and checked only where this project said how
 
 Write the test, **run it, watch it fail**, then write the least code that passes it. A test written
