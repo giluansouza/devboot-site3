@@ -79,7 +79,10 @@ not have a finding yet — say that instead of dressing up a hunch.
 **The case must be one the system can receive.** A structural case — empty, missing, repeated,
 dependency down — needs no proof. A value attributed to another system — a status, a code, a message
 — needs an occurrence: count it in the stored responses or cite the sender's documentation, and
-state the count. A value you made up to illustrate a worry is reported as *hypothesis — zero found*
+state the count. A state of the project's own records — a purchase on an invoice of another
+month — needs the path that writes it (the action a user, a job or an import takes to get there) or
+a row that holds it. A row you inserted by hand into a test database proves the code reads it, not
+that it can exist. A value you made up to illustrate a worry is reported as *hypothesis — zero found*
 or *hypothesis — not counted*, never as a finding and never inside a test string. The session reads
 your examples as facts and takes them to the owner as decisions; an invented status costs a rule
 for a case that does not exist.

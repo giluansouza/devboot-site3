@@ -220,6 +220,13 @@ rule and no question. What a reviewer or a subagent typed as an example is a hyp
 counted — never relay it as a finding. Unrecognised values share one row; fixtures are cut from real
 returns.
 
+The same holds for a defect. A bug exists when it was seen — a row in the data, a log line, or a
+reproduction through a path a user, a job or an import actually takes. A state written by hand into a
+test database shows what the code does with it, not that it can happen. Until one of the three is
+shown, it is a hypothesis: look for the row or the path yourself, read-only, and if neither turns
+up, say so in one line and ask the owner whether it happens in the business — no fix, no test, no
+rule before the answer. Never relay a reviewer's constructed case as "an old bug that just appeared".
+
 ### A change replaces the old — it never runs beside it
 
 When the owner asks to change, replace or remove something, the change reaches what already exists:
@@ -250,7 +257,11 @@ rollback, and work already queued. Keep what they read, and name in the commit t
 removes it.
 
 What the owner approves survives as one path with a review date beside it (a public URL: not under
-a year), or the reason it has none. A migration the `design-system` skill orders screen by screen
+a year), or the reason it has none. A new `Route::redirect` in `routes/` is refused at push unless a
+pushed commit carries `Redirect-Approved: "<the owner's words>" — review <date>` — a ruling in the
+branch table is copied there. Never write that trailer without the words, and never keep the old
+URL alive in a closure that returns `redirect()`: the gate does not count it, and it is the same
+second path. A migration the `design-system` skill orders screen by screen
 follows that skill: each step deletes what it replaced. A redirect or fallback that replaces nothing
 — a canonical host, the starter kit's `settings` redirect, a provider fallback for an upstream-down
 row — is not a second path.
