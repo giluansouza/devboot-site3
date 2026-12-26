@@ -464,9 +464,8 @@ html[data-motion="menos"] *, html[data-motion="menos"] *::before, html[data-moti
   text-transform: var(--d-case); font-size: clamp(2.6rem, 12vw, 4.5rem); line-height: 0.92;
 }
 .prod-tag { font-size: 1.1875rem; font-weight: 700; line-height: 1.3; }
-.prod-txt { color: var(--ink-2); font-size: 1.0625rem; }
+.prod-txt { margin-bottom: 8px; color: var(--ink-2); font-size: 1.0625rem; }
 .prod-link { margin-top: auto; align-self: flex-start; }
-.prod-txt + .prod-link { margin-top: 8px; }
 
 /* ---------- Method: service jump ---------- */
 .jump { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
@@ -489,12 +488,15 @@ html[data-motion="menos"] *, html[data-motion="menos"] *::before, html[data-moti
 /* ---------- Wider ---------- */
 @media (min-width: 700px) {
   .prods-grid { grid-template-columns: 1fr 1fr; gap: 24px; align-items: stretch; }
+  .prod:first-child { grid-column: 1 / -1; flex-direction: row; align-items: center; }
+  .prod:first-child .prod-fig { width: calc(50% - 12px); }
+  .prod-img img { aspect-ratio: 16 / 10; }
   .prod-name { font-size: clamp(2.4rem, 6.2vw, 4.5rem); }
 }
 @media (min-width: 900px) {
   .lede--wide { max-width: 52ch; }
   .prods-grid { gap: 32px; }
-  .prod-img img, .gap--prod .gap-in { aspect-ratio: 16 / 10; }
+  .gap--prod .gap-in { aspect-ratio: 16 / 10; }
   .gap--prod .gap-in { padding: 24px; }
   .gap--prod .gap-t { font-size: 2.2rem; }
   .gap--prod .gap-in p:not(.gap-t):not(.gap-l) { font-size: 0.9375rem; }
@@ -506,7 +508,7 @@ html[data-motion="menos"] *, html[data-motion="menos"] *::before, html[data-moti
 /* Word masks must leave room above the cap line, or accents (VOCÊ, AUTOMAÇÃO) are cut off */
 [data-split] .w { padding-top: 0.18em; margin-top: -0.18em; }
 
-/* ---------- Illustrative screens (Devboot One, automation) ---------- */
+/* ---------- Automation ---------- */
 .demo { background: var(--ink); color: var(--bg); border-radius: var(--r); font-size: 0.8125rem; line-height: 1.3; }
 
 .auto-demo { padding: 18px; display: grid; gap: 14px; }
@@ -581,8 +583,8 @@ html[data-motion="menos"] .peek, html[data-motion="menos"] .peek img { transitio
 /* Marquee separator: an inline SVG asterisk, so no platform ever swaps in a colour emoji */
 .mq-track i svg { display: block; width: 1em; height: 1em; }
 
-/* Devboot One card: a 16:10 device mockup, shown whole (the GreenVision photo beside it is cropped to fit) */
-.prod-img--one img { aspect-ratio: 16 / 10; object-fit: contain; object-position: center; background: #050607; }
+/* Keep the complete illustration and dashboard visible at every width. */
+.prod-img--one img, .prod-img--caixa img { aspect-ratio: 16 / 10; object-fit: contain; object-position: center; background: #050607; }
 
 
 /* ---------- Contact chat: one question at a time. State and rules live in contato-core.js; this is only the look. ---------- */

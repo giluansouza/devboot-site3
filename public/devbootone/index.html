@@ -2,282 +2,288 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="robots" content="noindex, nofollow">
-<title>Devboot One · Devboot</title>
-<meta name="description" content="Devboot One: um sistema de gestão em que você pede o que precisa em linguagem natural, vê a resposta com os dados da operação e confirma ações antes da execução.">
-<meta name="color-scheme" content="dark light">
-<link rel="icon" type="image/svg+xml" href="/img/favicon/favicon.svg">
-<link rel="icon" type="image/png" sizes="32x32" href="/img/favicon/favicon-32x32.png">
-<link rel="apple-touch-icon" href="/img/favicon/apple-touch-icon.png">
-<script>
-/* Before first paint: site-wide theme key (devboot-tema: claro | escuro; absent = follow the system). */
-(function () {
-  var r = document.documentElement;
-  try {
-    var t = localStorage.getItem('devboot-tema');
-    if (t === 'escuro') r.setAttribute('data-theme', 'dark');
-    else if (t === 'claro') r.setAttribute('data-theme', 'light');
-  } catch (e) {}
-  r.classList.add('js');
-  try {
-    if (window.CSS && CSS.supports && CSS.supports('animation-timeline: view()') &&
-        !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) r.classList.add('pin');
-  } catch (e) {}
-})();
-</script>
-<link rel="preload" href="assets/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/one.css">
-<script src="assets/one.js" defer></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Conheça a proposta do Devboot One para empresas e prefeituras. Software, consultoria e segurança eletrônica em um projeto integrado ou em soluções avulsas.">
+<link rel="canonical" href="https://www.devboot.com.br/devbootone/">
+<title>Devboot One — Gestão, tecnologia e segurança</title>
+<link rel="icon" href="assets/favicon.svg">
+<link rel="stylesheet" href="/assets/footer/wordmark.css">
+<style>
+@font-face{font-family:Schibsted;src:url(assets/schibsted-grotesk-latin.woff2) format('woff2');font-weight:400 800;font-display:swap}
+:root{--black:#050607;--ink:#f5f5f7;--green:#8af7c8;--muted:#b0b6b7;--line:#262a2b;--width:min(87%,1340px)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{background:var(--black);color:var(--ink);font:16px/1.55 Schibsted,Arial,sans-serif;margin:0;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ol,ul,figure{margin:0;padding:0}
+svg{width:1.3em;height:1.3em;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+a{color:inherit;text-decoration:none;transition:color .2s,background .2s,border-color .2s}
+a:focus-visible,summary:focus-visible,input:focus-visible+label{outline:3px solid var(--green);outline-offset:5px}
+.wrap{width:var(--width);margin:auto}
+header{border-bottom:1px solid #ffffff18}
+header .wrap,footer .wrap,nav,.cta,.btn,.tag,.tabs,.top,.back{display:flex;align-items:center}
+header .wrap,footer .wrap,.top{justify-content:space-between;gap:24px}
+header .wrap{height:clamp(76px,6.6vw,98px)}
+.logo img{display:block;width:clamp(172px,14.4vw,215px)}
+nav{gap:clamp(26px,3.2vw,54px);font-size:15px;color:#c6cacc;font-weight:500}
+nav a:hover,.back:hover,.textlink:hover{color:var(--green)}
+.btn{font:600 15px Schibsted,Arial,sans-serif;letter-spacing:-.02em;gap:20px;justify-content:center;padding:17px 24px;border-radius:50px;background:var(--green);color:#061b13;width:fit-content}
+.btn:hover{background:#b6ffdc}
+.btn svg,.textlink svg{width:19px;height:19px;stroke-width:1.9;transition:transform .2s}
+.btn:hover svg{transform:translate(2px,-2px)}
+.btn.down:hover svg{transform:translateY(3px)}
+.btn.line{border:1px solid #58655f;background:none;color:#fff;padding:12px 20px;font-size:14px;gap:15px}
+.btn.line svg,.textlink svg{color:var(--green)}
+.btn.line:hover{border-color:var(--green);background:#8af7c80c}
+.hero{overflow:hidden;position:relative;isolation:isolate;background:var(--black)}
+.hero:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 44% 68% at 76% 48%,#12413160,transparent 85%);z-index:-2}
+.hero:after{content:"";position:absolute;inset:0;background-image:linear-gradient(#93ffca0e 1px,transparent 1px),linear-gradient(90deg,#93ffca0e 1px,transparent 1px);background-position:center;background-size:60px 60px;mask-image:radial-gradient(ellipse 40% 72% at 77% 45%,black 8%,transparent 94%);z-index:-1}
+.hero .wrap{position:relative;display:flex;align-items:center;min-height:min(49vw,760px);padding-block:clamp(62px,5.2vw,92px)}
+.lead{position:relative;z-index:2;width:54%;pointer-events:none}
+.lead a{pointer-events:auto}
+.tag{gap:12px;font-weight:650;font-size:12px;letter-spacing:.145em;text-transform:uppercase;color:var(--green)}
+.tag:before{content:"";width:28px;height:2px;background:currentColor}
+h1,h2,h3{line-height:1.06;text-wrap:balance}
+h1{font-size:clamp(46px,5.05vw,78px);font-weight:600;letter-spacing:-.061em;margin:26px 0 24px;line-height:1.045;text-wrap:initial}
+h1 span{display:block;white-space:nowrap}
+em{font-style:normal;color:var(--green)}
+.lead p{font-size:clamp(17px,1.32vw,20px);line-height:1.6;color:var(--muted);max-width:25em;letter-spacing:-.01em;width:89%}
+.cta{gap:30px;margin-top:36px}
+.textlink,.back{display:inline-flex;align-items:center;gap:9px;font-size:15px;font-weight:550}
+.art{position:absolute;width:58.4%;right:-5%;top:50%;transform:translateY(-50%);mix-blend-mode:screen}
+.art img{display:block;width:100%;height:auto}
+.index{background:#0b0e0f;border-block:1px solid var(--line)}
+.index .wrap{display:grid;grid-template-columns:repeat(6,1fr);padding:29px 0}
+.index a{display:flex;gap:13px;align-items:center;justify-content:center;font-weight:550;letter-spacing:-.025em;font-size:clamp(14px,1.16vw,18px);line-height:1.23;padding:6px 0}
+.index a+a{border-left:1px solid #303536}
+.index a:hover{color:var(--green)}
+.index svg,.steps svg{color:var(--green);width:31px;height:31px;stroke-width:1.45;transition:transform .25s}
+.index a:hover svg{transform:translateY(-3px)}
+.section{padding-block:clamp(72px,7.7vw,128px)}
+h2{font-size:clamp(38px,3.9vw,62px);letter-spacing:-.058em;font-weight:580;margin-top:20px}
+h3{font-size:clamp(22px,1.8vw,30px);font-weight:580;letter-spacing:-.04em;line-height:1.15}
+p{color:var(--muted);text-wrap:pretty}
+.top{align-items:flex-end;margin-bottom:54px}
+.top p{width:39%;max-width:470px;font-size:17px;line-height:1.6}
+.split{display:grid;grid-template-columns: .9fr 1.3fr;gap:8%;align-items:start}
+.intro{position:sticky;top:40px}
+.intro p{margin:24px 0;font-size:18px;max-width:24em}
+details{border-top:1px solid var(--line);scroll-margin-top:24px}
+details:last-child{border-bottom:1px solid var(--line)}
+details:target summary,details[open] summary{color:var(--green)}
+summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:19px;padding:25px 2px;font-weight:540;font-size:clamp(19px,1.65vw,26px);letter-spacing:-.035em;line-height:1.22;transition:color .2s}
+summary::-webkit-details-marker{display:none}
+summary:hover{color:var(--green)}
+summary svg{width:26px;height:26px;color:var(--green)}
+summary:after{content:"+";font-size:26px;margin-left:auto;font-weight:400;color:var(--muted)}
+details[open] summary:after{content:"−";color:var(--green)}
+.copy{padding:0 24px 26px 47px}
+.copy p+p{margin-top:14px}
+strong{font-weight:600;color:var(--ink)}
+.method{background:#0c1110;border-block:1px solid var(--line)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:36px;list-style:none;counter-reset:stage}
+.steps li{counter-increment:stage;border-top:1px solid #37413e;padding-top:24px}
+.steps li:before{content:"0" counter(stage);float:right;color:#9ba5a2;font:500 14px Schibsted}
+.steps h3{margin:24px 0 12px}
+.example{background:#101515;border-radius:25px;overflow:hidden;display:grid;grid-template-columns:1fr 1fr}
+.example article{padding:clamp(30px,4vw,64px);background:radial-gradient(ellipse at 0 100%,#184e3a,transparent 78%),#10251e;display:flex;flex-direction:column;justify-content:center}
+.example article svg{width:42px;height:42px;color:var(--green);stroke-width:1.3;margin-bottom:36px}
+.example h3{font-size:clamp(29px,2.75vw,44px);margin-bottom:18px}
+.example article p{color:#c9d7d2;font-size:17px}
+.example dl{padding:clamp(30px,4vw,62px);margin:0;align-self:center}
+.example dt{font-size:14px;color:var(--green);font-weight:600;margin-bottom:6px}
+.example dd{color:#d1d5d4;margin:0;line-height:1.5}
+.example dd+dt{border-top:1px solid #ffffff1c;margin-top:20px;padding-top:20px}
+.tabs{gap:4px;border:1px solid #39413e;border-radius:32px;padding:4px}
+.tabs label{padding:10px 21px;cursor:pointer;border-radius:23px;line-height:1.35;font-weight:550;font-size:15px;color:#c4ceca}
+.tabs input{position:absolute;opacity:0;width:1px;height:1px}
+.tabs input:checked+label{background:var(--green);color:#091c16}
+.tabs label:hover{color:white}
+#exemplos:has(#priv:checked) .pub,#exemplos:has(#pub:checked) .priv{display:none}
+.end{background:linear-gradient(112deg,#adf8d7,#79e6b7);color:#062117;padding-block:60px}
+.end h2{margin:0;font-size:clamp(33px,3.2vw,56px)}
+.end .top{margin:0 auto;align-items:center}
+.end p{margin-top:12px;width:auto;max-width:46em;color:#234738}
+.end .btn{color:white;background:#07130f;flex-shrink:0}
+.end .btn:hover{background:#173e2e}
+footer .wrap{padding-top:36px}
+footer small a,.copy a{text-decoration:underline;text-underline-offset:4px;color:var(--green)}
+footer small,.back{font-size:14px;color:#a1aba8}
+@media(max-width:1060px){
+:root{--width:90%}nav{gap:22px;font-size:14px}.btn.line{padding:11px 16px}.cta{gap:22px}.lead p{max-width:24em}.steps{grid-template-columns:repeat(2,1fr)}.index a{flex-direction:column;text-align:center}.index br{display:block}.index svg{width:28px;height:28px}.split{gap:5%}
+}
+@media(max-width:850px){
+nav{display:none}.art{width:56%;right:-4%}.lead{width:58%}h1{font-size:5.5vw}.lead p{font-size:16px;width:85%}.hero .wrap{padding-block:55px}.cta{gap:18px}.cta a{font-size:14px}.btn{padding:15px 19px;gap:12px}.tag{font-size:11px}.index a{font-size:13px}.split{grid-template-columns:1fr;gap:18px}.intro{position:static}.intro p{max-width:38em}.top p{font-size:16px}.example{grid-template-columns:1fr}.example article svg{margin-bottom:22px}.end .top{align-items:flex-start;flex-direction:column}
+}
+@media(max-width:710px){
+:root{--width:88%}header .wrap{height:72px;gap:8px}.logo img{width:142px}.btn.line{font-size:12px;padding:10px 13px;gap:7px}.btn.line svg{width:15px;height:15px}.hero .wrap{padding:49px 0 18px;display:block}.lead{width:100%}.lead p{width:auto;max-width:31em;font-size:16px;line-height:1.56}.tag{font-size:10px;letter-spacing:.12em;gap:10px}.tag:before{width:22px}h1{font-size:clamp(32px,9.65vw,62px);margin:21px 0 20px}.art{position:relative;transform:none;right:auto;top:auto;margin:22px -4% 0;width:108%}.hero:before{background:radial-gradient(ellipse 72% 35% at 50% 74%,#14362977,transparent)}.hero:after{mask-image:radial-gradient(ellipse 75% 36% at 50% 75%,black,transparent)}.cta{margin-top:26px;gap:20px}.cta a{font-size:14px}.cta .btn{padding:15px 18px}.index .wrap{grid-template-columns:repeat(3,1fr);row-gap:24px}.index a:nth-child(4){border-left:0}.index a{gap:10px;font-size:13px}.index br{display:block}.top{align-items:start;flex-direction:column;margin-bottom:30px;gap:20px}.top p{width:100%}.intro p{font-size:16px;margin:18px 0}.section{padding:64px 0}.steps{grid-template-columns:1fr;gap:26px}.steps li{padding-top:18px}.steps h3{margin:12px 0 8px}.steps svg{width:25px;height:25px}.copy{padding:0 4px 22px}summary{gap:13px;font-size:18px;padding:20px 0}summary svg{width:22px;height:22px}.example article,.example dl{padding:28px 23px}.example article p{font-size:16px}.tabs label{padding:10px 18px}.end{padding-block:42px}.end .top{gap:24px}footer .wrap{flex-wrap:wrap;gap:18px}footer small{width:100%;font-size:12px}.back{font-size:13px}
+}
+@media(max-width:385px){.logo img{width:117px}.btn.line{font-size:11px;gap:6px;padding:10px}.cta{gap:14px}.cta a{font-size:12px}.cta .btn{padding:14px}.cta svg{width:15px;height:15px}.lead p{font-size:15px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media print{
+@page{size:A4;margin:14mm}
+:root{--black:white;--ink:#111815;--muted:#384541;--green:#076346;--line:#b3beb8;--width:100%}
+body{font-size:10pt}nav,.cta,.btn,.tabs,.back,.index,summary:after,.hero:after,.hero:before{display:none!important}
+header .wrap{height:16mm}header{border-color:var(--line)}.logo img{filter:brightness(0)}
+.hero .wrap{min-height:0;padding-block:12mm}.hero .lead{width:100%}h1{font-size:33pt;margin:6mm 0}h1 span{display:inline;white-space:normal}h1 span:after{content:" "}.lead p,.intro p,.top p,.example article p{font-size:11pt;width:auto;max-width:none;margin:3mm 0 0}
+.art{position:relative;transform:none;width:100%;margin:8mm 0 0;right:auto;top:auto;mix-blend-mode:normal}.hero .wrap{display:block}.tag{font-size:9pt}.section{padding:0}.split,#exemplos{break-before:page}.intro{position:static}.split{display:block}.intro br{display:block}.example article svg{display:none}.intro br:after{content:" "}.intro{margin-bottom:4mm}h2{font-size:23pt;margin:3mm 0}h3{font-size:14pt}
+details::details-content{content-visibility:visible!important;display:block!important}details{break-inside:avoid}summary{font-size:13pt;padding:3mm 0 1mm;gap:8px}summary svg{width:17px;height:17px}.copy{padding:0 0 3mm 25px;font-size:9.5pt;line-height:1.4}.copy p+p{margin-top:1mm}
+.method,.end,.example,.example article{background:white}.method{break-before:page;padding:0 0 5mm}.steps{grid-template-columns:1fr 1fr;gap:3mm;font-size:9.5pt;line-height:1.34}.steps li{padding-top:3mm}.steps h3{margin:1mm 0}.steps svg{width:20px;height:20px}.steps li:before{color:var(--muted)}.top{display:block;margin-bottom:5mm}
+#exemplos{break-before:auto;padding-top:3mm}.example{display:grid!important;grid-template-columns:40% 1fr;gap:7mm;border-top:1px solid var(--line);border-radius:0;break-inside:avoid}.example article,.example dl{padding:3mm 0;justify-content:start}.example h3{font-size:15pt;margin:0}.example article p,.example dd,.example dt{font-size:9pt;line-height:1.4;color:var(--muted)}.example dt{margin:0;color:var(--green)}.example dd+dt{margin-top:2mm;padding:0}.end{padding:4mm 0;border-block:1px solid var(--line)}.end h2{display:none}.end p{margin:0;font-size:10pt}.end{break-inside:avoid}.end p:after{content:"  devboot.com.br";font-weight:bold}footer{display:none}
+}
+</style>
+<!-- Copyright 2023 The Schibsted-Grotesk Project Authors (https://github.com/schibsted/schibsted-grotesk)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+
+==========================================================-
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+==========================================================-
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting == in part or in whole == any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION AND CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+ -->
 </head>
-<body>
-<a class="skip" href="#conteudo">Pular para o conteúdo</a>
-
-<header class="bar">
-  <a class="brand" href="#topo" aria-label="Devboot One, início">
-    <img class="wm wm--on-light" src="/img/devboot-wordmark-dark.svg" alt="" width="118" height="14">
-    <img class="wm wm--on-dark" src="/img/devboot-wordmark.svg" alt="" width="118" height="14">
-    <span class="brand-one" aria-hidden="true">One</span>
-  </a>
-  <nav class="bar-nav" aria-label="Atalhos">
-    <a href="#demonstracao">Demonstração</a>
-    <a href="#confianca">Confiança</a>
-    <a href="#piloto">Piloto</a>
-  </nav>
-  <button class="theme" type="button" aria-label="Tema: automático. Alternar tema.">
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17" /><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor" stroke="none"/></svg>
-    <span class="theme-t">Auto</span>
-  </button>
-</header>
-
-<main id="conteudo">
-
-  <section class="hero" id="topo">
-    <p class="eyebrow"><span class="sr">AI-Native Business OS</span><span class="ty" aria-hidden="true"><span class="tw"><span style="--i:0">A</span><span style="--i:1">I</span><span style="--i:2">-</span><span style="--i:3">N</span><span style="--i:4">a</span><span style="--i:5">t</span><span style="--i:6">i</span><span style="--i:7">v</span><span style="--i:8">e</span></span> <span class="tw"><span style="--i:9">B</span><span style="--i:10">u</span><span style="--i:11">s</span><span style="--i:12">i</span><span style="--i:13">n</span><span style="--i:14">e</span><span style="--i:15">s</span><span style="--i:16">s</span></span> <span class="tw"><span style="--i:17">O</span><span style="--i:18">S</span></span></span></p>
-    <p class="lockup" aria-label="Devboot One"><span class="lk-a" aria-hidden="true"><span class="lk-m"><span class="lk-i">Devboot</span></span></span><span class="lk-b" aria-hidden="true"><span class="lk-m"><span class="ch" style="--i:0">O</span><span class="ch" style="--i:1">n</span><span class="ch" style="--i:2">e</span><span class="ch" style="--i:3">.</span></span></span></p>
-    <h1><span class="w"><span style="--i:0">O</span></span> <span class="w"><span style="--i:1">sistema</span></span> <span class="w"><span style="--i:2">que</span></span> <em><span class="w"><span style="--i:3">se</span></span> <span class="w"><span style="--i:4">adapta</span></span></em> <span class="w"><span style="--i:5">à</span></span> <span class="w"><span style="--i:6">sua</span></span> <span class="w"><span style="--i:7">empresa.</span></span></h1>
-    <p class="lead">Estamos criando um sistema de gestão em que você pode pedir o que precisa em linguagem natural, ver a resposta com os dados da operação e confirmar ações antes da execução.</p>
-    <div class="cta">
-      <button class="btn btn-p" type="button" data-chat="piloto">Quero participar como piloto</button>
-      <a class="btn btn-s" href="#demonstracao">Ver demonstração</a>
-    </div>
-    <p class="inv"><button class="ul" type="button" data-chat="investidor">Sou investidor</button></p>
-  </section>
-
-  <section class="winwrap" aria-label="Exemplo de painel do Devboot One">
-    <div class="win" role="group" aria-label="Painel de exemplo: fechamento de novembro. Dados ilustrativos.">
-      <div class="win-h">
-        <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
-        <span class="win-cap">devboot one · fechamento de novembro · dados ilustrativos</span>
-      </div>
-      <div class="win-t">
-        <div class="tile"><small>Receitas</small><b>R$ 18.500</b></div>
-        <div class="tile"><small>Despesas</small><b>R$ 14.230</b></div>
-        <div class="tile tile-g"><small>Resultado</small><b>+R$ 4.270</b></div>
-      </div>
-      <div class="win-b">
-        <div class="win-c">
-          <p class="cap">Resultado dos últimos 6 meses</p>
-          <div class="bars" role="img" aria-label="Resultado dos últimos 6 meses, em alta: o último mês é o maior."><i style="--h:38%"></i><i style="--h:52%"></i><i style="--h:47%"></i><i style="--h:66%"></i><i style="--h:74%"></i><i class="hi" style="--h:92%"></i></div>
-        </div>
-        <div class="win-a">
-          <p class="who"><span class="spark" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/></svg></span>Devboot One</p>
-          <p class="say">Resultado melhor que outubro. Há 3 lançamentos para conferir antes de fechar o mês.</p>
-          <span class="pill pill-w">Revisar pendências</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <div class="faixa" aria-hidden="true">
-    <div class="mq"><span>Interfaces generativas</span><i>●</i><span>Painéis adaptativos</span><i>●</i><span>Agentes com confirmação</span><i>●</i><span>WhatsApp</span><i>●</i><span>Auditoria de cada ação</span><i>●</i><span>Feito em português</span><i>●</i><span>Interfaces generativas</span><i>●</i><span>Painéis adaptativos</span><i>●</i><span>Agentes com confirmação</span><i>●</i><span>WhatsApp</span><i>●</i><span>Auditoria de cada ação</span><i>●</i><span>Feito em português</span><i>●</i></div>
-  </div>
-
-  <section class="manifesto" aria-label="Em uma frase">
-    <p class="lit" data-lit>Por décadas, a empresa teve que aprender o software. <em>O Devboot One aprende a empresa.</em></p>
-  </section>
-
-  <section class="demo" id="demonstracao" aria-labelledby="demo-h">
-    <h2 id="demo-h" data-split>Da pergunta à decisão</h2>
-
-    <div class="track" id="demo-track">
-    <div class="stage">
-    <ol class="acts">
-      <li class="act">
-        <div class="act-t">
-          <p class="n" aria-hidden="true">01</p>
-          <h3><span>Entende.</span></h3>
-          <p>“Quais contas vencem esta semana?” é um exemplo do que você pode perguntar.</p>
-        </div>
-        <div class="scene" role="group" aria-label="Demonstração, passo 1">
-          <p class="bub bub-u">Quais contas vencem esta semana?</p>
-          <p class="dots" aria-hidden="true"><i></i><i></i><i></i></p>
-        </div>
-      </li>
-
-      <li class="act">
-        <div class="act-t">
-          <p class="n" aria-hidden="true">02</p>
-          <h3><span>Adapta.</span></h3>
-          <p>A demonstração organiza a resposta por vencimento e valor em uma visão que você pode conferir.</p>
-        </div>
-        <div class="scene" role="group" aria-label="Demonstração, passo 2">
-          <p class="bub bub-u">Quais contas vencem esta semana?</p>
-          <table class="tbl">
-            <caption class="sr">Contas da semana, por vencimento e valor. Valores ilustrativos, sem dados reais.</caption>
-            <thead><tr><th scope="col">Vencimento</th><th scope="col">Conta</th><th scope="col" class="r">Valor</th></tr></thead>
-            <tbody>
-              <tr><td>30/11</td><td>Aluguel</td><td class="r">R$ 2.700,00</td></tr>
-              <tr><td>01/12</td><td>Fornecedor</td><td class="r">R$ 1.850,00</td></tr>
-              <tr><td>03/12</td><td>Internet e serviços</td><td class="r">R$ 280,00</td></tr>
-            </tbody>
-            <tfoot><tr><th scope="row" colspan="2">Total</th><td class="r">R$ 4.830,00</td></tr></tfoot>
-          </table>
-          <p class="bub bub-b">3 contas vencem nos próximos 5 dias. Seu saldo cobre todas.</p>
-        </div>
-      </li>
-
-      <li class="act">
-        <div class="act-t">
-          <p class="n" aria-hidden="true">03</p>
-          <h3><span>Executa.</span></h3>
-          <p>Quando uma ação exigir confirmação, o sistema mostra o que será feito e pede a sua aprovação.</p>
-        </div>
-        <div class="scene" role="group" aria-label="Demonstração, passo 3">
-          <p class="bub bub-u bub-keep" aria-hidden="true">Quais contas vencem esta semana?</p>
-          <div class="confirm">
-            <p class="k">O que será feito</p>
-            <p class="act-do">Dar baixa no aluguel de novembro</p>
-            <dl class="kv"><dt>Valor</dt><dd>R$ 2.700,00</dd><dt>Vencimento</dt><dd>30/11</dd><dt>Conta</dt><dd>Inter</dd></dl>
-            <div class="row">
-              <button class="btn btn-p btn-sm" type="button" data-demo="fim">Aprovar</button>
-              <button class="btn btn-s btn-sm" type="button" data-demo="fim">Cancelar</button>
-            </div>
-            <p class="done" role="status" hidden>Fim da demonstração. Nenhum dado foi enviado.</p>
-          </div>
-        </div>
-      </li>
-    </ol>
-    </div>
-    <span class="sent" aria-hidden="true"></span>
-    </div>
-  </section>
-
-  <section class="sec band" id="adaptativo" aria-labelledby="ad-h">
-    <div class="wrap">
-      <header class="sec-h"><p class="eyebrow-s rise">Painel adaptativo</p><h2 id="ad-h" data-split>O painel muda<br>com o mês.</h2><p class="rise" style="--d:2">No início, as contas. No meio, o orçamento. No fim, o fechamento. Escolha um dia e veja a tela se reorganizar.</p></header>
-      <div class="segs rv" data-segs="days" role="group" aria-label="Dia do mês"></div>
-      <div class="panel rv" data-panel="days" aria-live="polite"></div>
-    </div>
-  </section>
-
-  <section class="sec" id="generativo" aria-labelledby="ge-h">
-    <div class="wrap">
-      <header class="sec-h"><p class="eyebrow-s rise">Interface generativa</p><h2 id="ge-h" data-split>Peça a tela.<br>Ela aparece.</h2><p class="rise" style="--d:2">Ninguém programou essas telas. A IA escolhe componentes testados, o sistema valida as permissões e você salva o que quiser no painel.</p></header>
-      <div class="segs rv" data-segs="gen" role="group" aria-label="Pedido de exemplo"></div>
-      <div class="panel panel-dark rv" data-panel="gen" aria-live="polite"></div>
-    </div>
-  </section>
-
-  <section class="sec band" id="agente" aria-labelledby="ag-h">
-    <div class="wrap">
-      <header class="sec-h"><p class="eyebrow-s rise">Agente operacional</p><h2 id="ag-h" data-split>A IA pede.<br>O sistema executa.</h2><p class="rise" style="--d:2">Nada sensível acontece sem a sua confirmação. Experimente.</p></header>
-      <div class="agent rv">
-        <div class="agent-chat">
-          <p class="bub bub-u">Dá baixa no aluguel de novembro.</p>
-          <div class="slot"><p class="dots" aria-hidden="true"><i></i><i></i><i></i></p><p class="bub bub-b">Encontrei: <b>Aluguel · R$ 2.700,00</b>, vence hoje, conta Inter. Confirma a baixa?</p></div>
-          <div class="agent-act" data-agent="ask"><button class="btn btn-p btn-sm" type="button" data-agent-go="ok">Confirmar</button></div>
-          <div class="agent-act" data-agent="done" hidden>
-            <p class="bub bub-ok">Baixa registrada. Saldo atualizado e ação gravada no log de auditoria.</p>
-            <button class="btn btn-s btn-sm" type="button" data-agent-go="reset">Recomeçar</button>
-          </div>
-        </div>
-        <ol class="steps" data-steps></ol>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec" id="setores" aria-labelledby="se-h">
-    <div class="wrap">
-      <header class="sec-h"><p class="eyebrow-s rise">Um motor. Vários negócios.</p><h2 id="se-h" data-split>Fala a língua<br>de cada operação.</h2><p class="rise" style="--d:2">Serviços, produção, comércio. Cada novo negócio deixa o motor mais capaz.</p></header>
-      <div class="segs rv" data-segs="seg" role="group" aria-label="Tipo de negócio"></div>
-      <div class="panel rv" data-panel="seg" aria-live="polite"></div>
-    </div>
-  </section>
-
-  <section class="sec band" id="confianca" aria-labelledby="co-h">
-    <div class="wrap">
-      <h2 id="co-h" data-split>Feito para confiar.</h2>
-      <div class="trust">
-        <article class="rv"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><h3>Permissões no sistema</h3><p>Quem pode o quê é decidido pelas regras do sistema, nunca pelo modelo de IA. Os dados de cada empresa ficam isolados.</p></article>
-        <article class="rv"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg><h3>Confirmação e auditoria</h3><p>Ações sensíveis pedem o seu sim. Cada operação fica registrada com quem pediu, o que mudou e quando.</p></article>
-        <article class="rv"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.3 11l7.4-3.8M8.3 13l7.4 3.8"/></svg><h3>Livre de fornecedor</h3><p>O One troca de modelo de IA conforme custo e qualidade, medidos num benchmark próprio. Sua operação não fica presa a ninguém.</p></article>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec" id="whatsapp" aria-labelledby="wa-h">
-    <div class="wrap wa">
-      <header class="sec-h"><p class="eyebrow-s rise">Onde você já está</p><h2 id="wa-h" data-split>No navegador.<br>E no WhatsApp.</h2><p class="rise" style="--d:2">Mande um áudio com a despesa, peça o resumo do caixa ou receba um alerta quando algo sair do previsto. Sem instalar nada.</p></header>
-      <div class="phone rv">
-        <p class="wb wb-u">Gastei 280 no supermercado, no cartão Inter.</p>
-        <div class="slot"><p class="dots" aria-hidden="true"><i></i><i></i><i></i></p><p class="wb">Registrado: R$ 280,00 · Supermercado · Cartão Inter. Você já usou 74% do orçamento dessa categoria.</p></div>
-        <div class="slot"><p class="dots" aria-hidden="true"><i></i><i></i><i></i></p><p class="wb">Aviso: a fatura do cartão fecha em 3 dias.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="pilot" id="piloto" aria-labelledby="pilot-h">
-    <h2 id="pilot-h" data-split>Quer testar o Devboot One na sua empresa?</h2>
-    <p class="rise" style="--d:2">Conte qual rotina você quer melhorar. A Devboot avalia com você se ela faz sentido para o piloto.</p>
-    <div class="cta rise" style="--d:3">
-      <button class="btn btn-p" type="button" data-chat="piloto">Quero participar como piloto</button>
-      <button class="btn btn-s" type="button" data-wa="one">Falar com a Devboot</button>
-    </div>
-    <p class="alt rise" style="--d:4">
-      <a class="ul" href="mailto:contato@devboot.com.br">Falar por e-mail</a>
-      <span class="mail">contato@devboot.com.br</span>
-      <button class="ul" type="button" data-chat="investidor">Sou investidor</button>
-    </p>
-  </section>
-
+<body id="inicio">
+<header><div class="wrap"><a class="logo" href="#inicio"><img width="296" style="height:auto" src="assets/one.svg" alt="Devboot One"></a>
+<nav aria-label="Navegação principal"><a href="#solucoes">Soluções</a><a href="#metodo">Como funciona</a><a href="#exemplos">Na prática</a></nav>
+<a class="btn line" href="https://wa.me/5587991402037?text=Ol%C3%A1%21%20Gostaria%20de%20saber%20mais%20sobre%20o%20Devboot%20One." target="_blank" rel="noopener noreferrer" aria-label="Falar com a Devboot pelo WhatsApp em uma nova aba">Falar com a Devboot <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div></header>
+<main>
+<section class="hero"><div class="wrap">
+<div class="lead"><div class="tag">Para empresas e prefeituras</div>
+<h1><span>Gestão, tecnologia</span><span>e segurança</span><em>em um só lugar.</em></h1>
+<p>O Devboot One reúne consultoria, software e infraestrutura. Do Plano de Segurança Orgânica ao rastreamento veicular, escolha uma solução ou combine várias em um projeto.</p>
+<div class="cta"><a class="btn down" href="#solucoes">Explorar soluções <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a><a class="textlink" href="#exemplos">Ver exemplos <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></div>
+<figure class="art"><img alt="Ilustração de um escritório e seu centro de distribuição com frota, câmeras e portaria conectados." width="1402" height="1122" src="assets/operacao.webp"></figure>
+</div></section>
+<div class="index"><div class="wrap" role="navigation" aria-label="Ir direto a uma solução">
+<a href="#risk" aria-label="Consultoria em segurança orgânica"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22C7 20 4 17 4 11V5L12 2l8 3v6c0 6-3 9-8 11ZM8.5 12l2.5 2.5 4.8-5"/></svg><span>Consultoria<br> em PSO</span></a>
+<a href="#people" aria-label="Consultoria de pessoal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 21v-2a5 5 0 0 0-5-5H7a5 5 0 0 0-5 5v2M12.5 7.3a4 4 0 1 1-8 0 4 4 0 1 1 8 0Zm4-3.7a4 4 0 0 1 0 7.4M17.5 14a5.5 5.5 0 0 1 4.5 5.4V21"/></svg><span>Consultoria<br> de pessoal</span></a>
+<a href="#tech" aria-label="Infraestrutura digital"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h20M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM12 2c6 5 6 15 0 20-6-5-6-15 0-20Z"/></svg><span>Infraestrutura<br> digital</span></a>
+<a href="#video" aria-label="Segurança eletrônica"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 8 3.3-6L22 9l-4.8 6.2ZM16 15l2 3 3-4-1.3-2M10 12l-3 6H2m0-3v6"/></svg><span>Segurança<br> eletrônica</span></a>
+<a href="#fleet" aria-label="Gestão de frotas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1.5 17V6a1 1 0 0 1 1-1H14v12H8M4 17H1.5M14 9h5.5l3 4v4H21m-4.5 0H14M8 17.5a2.2 2.2 0 1 1-4.4 0 2.2 2.2 0 1 1 4.4 0Zm13 0a2.2 2.2 0 1 1-4.4 0 2.2 2.2 0 1 1 4.4 0Z"/></svg><span>Gestão<br> de frotas</span></a>
+<a href="#soft" aria-label="Sistemas de gestão"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg><span>Sistemas<br> de gestão</span></a></div></div>
+<section class="wrap section split" id="solucoes">
+<div class="intro"><div class="tag">Soluções</div><h2>O que sua equipe<br>precisa resolver?</h2>
+<p>Comece por uma necessidade concreta. A Devboot coordena as frentes escolhidas e apresenta separadamente o escopo e o custo de cada uma.</p></div>
+<div><details open><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22C7 20 4 17 4 11V5L12 2l8 3v6c0 6-3 9-8 11ZM8.5 12l2.5 2.5 4.8-5"/></svg>Consultoria em segurança orgânica</summary><div class="copy" id="risk" style="scroll-margin-top:100px"><p>O <strong>Plano de Segurança Orgânica (PSO)</strong> define como proteger pessoas, instalações, documentos, equipamentos e sistemas. A consultoria proposta pelo One começa com uma análise dos riscos e das medidas que a organização já adota.</p><p><strong>O que o gestor recebe</strong> — um mapa de prioridades e um plano com responsáveis, procedimentos de acesso, ações de contingência e orientações para treinar a equipe.</p><p><strong>Na prática</strong> — quando um prestador encerra o contrato, quem recolhe o crachá, cancela os acessos digitais e confere se ficou alguma pendência? O plano define essa sequência e como testá-la.</p><p>O escopo depende da avaliação das atividades e das habilitações exigidas para cada serviço.</p></div></details>
+<details><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 21v-2a5 5 0 0 0-5-5H7a5 5 0 0 0-5 5v2M12.5 7.3a4 4 0 1 1-8 0 4 4 0 1 1 8 0Zm4-3.7a4 4 0 0 1 0 7.4M17.5 14a5.5 5.5 0 0 1 4.5 5.4V21"/></svg>Consultoria de pessoal</summary><div class="copy" id="people" style="scroll-margin-top:100px"><p>Na contratação, a Devboot pesquisa e organiza informações pertinentes à função em fontes oficiais e plataformas especializadas. O acompanhamento de funcionários é feito sob demanda, com finalidade e escopo definidos para cada solicitação.</p><p><strong>A decisão é exclusiva da contratante.</strong> A Devboot entrega informações, sem recomendar a contratação, a permanência ou o desligamento de uma pessoa.</p></div></details>
+<details><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h20M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM12 2c6 5 6 15 0 20-6-5-6-15 0-20Z"/></svg>Infraestrutura digital</summary><div class="copy" id="tech" style="scroll-margin-top:100px"><p>Domínio em nome do cliente, e-mails corporativos e permissões de acesso por função. A equipe pode revisar o que já existe e organizar a entrada, a troca de função e a saída de funcionários.</p><p>A empresa mantém o controle administrativo das contas e recebe um registro dos acessos e das renovações.</p></div></details>
+<details><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 8 3.3-6L22 9l-4.8 6.2ZM16 15l2 3 3-4-1.3-2M10 12l-3 6H2m0-3v6"/></svg>Segurança eletrônica</summary><div class="copy" id="video" style="scroll-margin-top:100px"><p>Câmeras, gravação de vídeo e controle de acesso para escritórios, pátios e outras instalações. A escolha dos equipamentos considera a estrutura existente e a rotina do local.</p><p>O aplicativo de videomonitoramento Devboot Seg está em estudo. Serviços regulados de segurança privada dependem de habilitação e autorização específicas.</p></div></details>
+<details><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1.5 17V6a1 1 0 0 1 1-1H14v12H8M4 17H1.5M14 9h5.5l3 4v4H21m-4.5 0H14M8 17.5a2.2 2.2 0 1 1-4.4 0 2.2 2.2 0 1 1 4.4 0Zm13 0a2.2 2.2 0 1 1-4.4 0 2.2 2.2 0 1 1 4.4 0Z"/></svg>Gestão de frotas</summary><div class="copy" id="fleet" style="scroll-margin-top:100px"><p>O <strong>FrotasPro</strong> oferece rastreamento veicular, gestão de abastecimentos e controle de manutenção. O projeto pode incluir a organização das autorizações e o treinamento de quem solicita, aprova e confere despesas.</p><p>A partir de uma ordem de serviço, o gestor deve conseguir identificar o veículo, a autorização e o trabalho realizado.</p></div></details>
+<details><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Sistemas de gestão</summary><div class="copy" id="soft" style="scroll-margin-top:100px"><p>Organização de tarefas, aprovações e controles financeiros com os sistemas que o cliente já utiliza. A necessidade de um novo software ou de integração é avaliada durante o diagnóstico.</p><p><a href="/caixaclaro/"><strong>Caixa Claro</strong></a> é uma proposta em estudo para o controle financeiro de pequenas empresas. Sua implantação não faz parte da oferta atual.</p></div></details></div>
+</section>
+<section class="method" id="metodo"><div class="wrap section">
+<div class="top"><div><div class="tag">Como funciona</div><h2>Do diagnóstico à rotina.</h2></div>
+<p>Você pode contratar apenas o diagnóstico, usar um plano que já tem ou contar com a Devboot em todas as etapas.</p></div>
+<ol class="steps">
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 10a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0ZM15.5 15.5l6 6"/></svg><h3>Diagnóstico</h3><p>Mapeamos a rotina com a equipe e identificamos falhas, riscos e recursos que podem ser reaproveitados.</p></li>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 5h11M10 12h11M10 19h11M2 5l2 2 3-4M2 12l2 2 3-4M2 19l2 2 3-4"/></svg><h3>Plano de ação</h3><p>Você recebe as prioridades, os responsáveis, os prazos e os custos para decidir o que executar.</p></li>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 2.5 7.25v10L12 22l9.5-4.75v-10L12 2Zm0 20V12L2.5 7.25M12 12l9.5-4.75M7 5l9.5 4.75v4"/></svg><h3>Implantação</h3><p>Configuramos os recursos contratados, orientamos a equipe e testamos a rotina em conjunto.</p></li>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4v6h-6M3 20v-6h6M4 9A9 9 0 0 1 21 10M3 14a9 9 0 0 0 17 1"/></svg><h3>Revisão</h3><p>Se você optar pelo acompanhamento, revemos as pendências e testamos o que mudou na operação.</p></li>
+</ol></div></section>
+<section class="wrap section" id="exemplos">
+<div class="top"><div><div class="tag">Na prática</div><h2>Como as soluções se conectam.</h2></div>
+<div class="tabs" role="group" aria-label="Escolha o exemplo"><input checked type="radio" id="priv" name="publico"><label for="priv">Empresa</label><input type="radio" id="pub" name="publico"><label for="pub">Prefeitura</label></div></div>
+<div class="example priv"><article><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 21h20M4 21V4l10-2v19m0-14 6 2v12M8 7h2m-2 4h2m-2 4h2"/></svg><h3>O encarregado saiu de férias. Quem libera o veículo?</h3><p>Em uma distribuidora, a autorização de manutenção ficou no e-mail de uma única pessoa. A equipe precisa encaminhar o veículo à oficina.</p></article>
+<dl><dt>Organização da equipe</dt><dd>O gestor define quem pode aprovar a manutenção durante a ausência e por quanto tempo.</dd>
+<dt>E-mail e acessos</dt><dd>O substituto usa sua própria conta para consultar os pedidos da expedição na caixa do setor.</dd>
+<dt>Gestão de frota</dt><dd>A equipe registra o serviço, e o gerente confere a autorização e a devolução do veículo.</dd></dl></div>
+<div class="example pub"><article><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 8 10-6 10 6H2ZM5 11v7m5-7v7m4-7v7m5-7v7M2 21h20"/></svg><h3>Como conferir o abastecimento de cada secretaria?</h3><p>Uma prefeitura precisa reunir os registros de autorização, consumo e prestação de contas da frota municipal.</p></article>
+<dl><dt>Organização do processo</dt><dd>A secretaria identifica quem solicita, quem autoriza e quem confere cada abastecimento.</dd>
+<dt>FrotasPro e treinamento</dt><dd>Os servidores aprendem a registrar as operações por veículo e a conferir divergências no relatório.</dd>
+<dt>Contratação pública</dt><dd>Implantação, treinamento, licenças e suporte são descritos separadamente para avaliação do órgão.</dd></dl></div>
+</section>
+<section class="end"><div class="wrap top"><div><h2>Por onde começamos?</h2><p>Conte qual rotina precisa melhorar na sua empresa ou prefeitura.</p></div><a class="btn" href="https://wa.me/5587991402037?text=Ol%C3%A1%21%20Gostaria%20de%20saber%20mais%20sobre%20o%20Devboot%20One." target="_blank" rel="noopener noreferrer" aria-label="Falar com a Devboot pelo WhatsApp em uma nova aba">Conversar pelo WhatsApp <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div></section>
 </main>
-
-<footer class="foot">
-  <a class="ul" href="/">← Página inicial da Devboot</a>
-  <p>Devboot One · um produto da Devboot</p>
+<footer>
+  <div class="wrap">
+    <small>Apresentação do projeto Devboot One · <a href="/">Página inicial da Devboot</a></small>
+    <a class="back" href="#inicio">Voltar ao topo <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+  </div>
+  <div class="foot-mark">
+    <img class="wm wm--on-light" src="/img/devboot-wordmark-dark.svg" alt="Devboot" width="1007" height="115" loading="lazy">
+    <img class="wm wm--on-dark" src="/img/devboot-wordmark.svg" alt="Devboot" width="1007" height="115" loading="lazy">
+  </div>
 </footer>
-
-<div class="dock">
-  <section class="chat" id="chat" aria-label="Devboot AI, demonstração de conversa" hidden>
-    <header class="chat-h">
-      <div><b>Devboot AI</b><span>Demonstração de conversa</span></div>
-      <button class="chat-min" type="button" aria-label="Minimizar conversa">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
-      </button>
-    </header>
-    <div class="log" role="log" aria-live="polite" tabindex="0" aria-label="Mensagens"></div>
-    <div class="chips">
-      <button type="button" data-chip="como">Como funciona?</button>
-      <button type="button" data-chip="piloto">Quero ser piloto</button>
-      <button type="button" data-chip="investidor">Sou investidor</button>
-    </div>
-  </section>
-  <form class="ask" autocomplete="off">
-    <label class="sr" for="ask">Pergunte sobre o Devboot One ou conte o que sua empresa precisa resolver.</label>
-    <input id="ask" type="text" placeholder="Pergunte sobre o Devboot One ou conte o que sua empresa precisa resolver." enterkeyhint="send" maxlength="500">
-    <button class="send" type="submit" aria-label="Enviar mensagem">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
-    </button>
-  </form>
-</div>
-
-<div class="toast" role="status" aria-live="polite" hidden>
-  <p class="toast-h">No site real, isto abre o WhatsApp com:</p>
-  <code class="toast-link"></code>
-  <p class="toast-n">Número provisório (W1).</p>
-  <button class="toast-x" type="button">Fechar</button>
-</div>
-
-</body>
-</html>
+</body></html>

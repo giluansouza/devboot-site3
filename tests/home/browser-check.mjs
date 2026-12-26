@@ -347,6 +347,51 @@ async function uiChecks(browser) {
     assert.deepEqual(noRing, [], 'no focus ring on: ' + noRing.join(', '));
     await ctx.close();
   });
+
+  for (const width of [320, 390, 768, 1440]) {
+    await check(`products at ${width}: solutions and cases without JS, cash flow and footer fit`, async () => {
+      const ctx = await browser.newContext({
+        viewport: { width, height: 880 }, javaScriptEnabled: false, reducedMotion: 'reduce',
+        colorScheme: width === 320 || width === 1440 ? 'light' : 'dark'
+      });
+      try {
+        const page = await ctx.newPage();
+        await page.goto(BASE + '/devbootone/');
+        for (const link of await page.locator('.index a').all()) {
+          const target = await link.getAttribute('href');
+          await link.click();
+          await page.locator(target).waitFor({ state: 'visible', timeout: 2000 });
+        }
+        for (const option of ['pub', 'priv']) {
+          await page.locator(`label[for="${option}"]`).click();
+          assert.equal(await page.locator('.example:visible').count(), 1);
+          assert.ok(await page.locator('.example.' + option).isVisible());
+        }
+        await page.locator('a[href="/caixaclaro/"]').click();
+        await page.locator('#exemplo').waitFor();
+        await page.evaluate(() => document.fonts.ready);
+        const overflow = await page.locator('.win, .win-b, .tile, .tbl').evaluateAll(els =>
+          els.filter(el => el.scrollWidth > el.clientWidth + 1).map(el => el.className));
+        assert.deepEqual(overflow, [], 'Cash flow content overflows ' + overflow.join(', '));
+        for (const product of ['devbootone', 'caixaclaro']) {
+          await page.goto(BASE + '/' + product + '/');
+          const mark = page.getByRole('contentinfo').getByRole('img', { name: 'Devboot', exact: true });
+          assert.equal(await mark.count(), 1, 'One Devboot wordmark is visible in the footer');
+          await mark.scrollIntoViewIfNeeded();
+          const image = await mark.evaluate(async el => {
+            await el.decode();
+            return { path: new URL(el.src).pathname, width: el.getBoundingClientRect().width };
+          });
+          const light = product === 'caixaclaro' && (width === 320 || width === 1440);
+          assert.equal(image.path, light ? '/img/devboot-wordmark-dark.svg' : '/img/devboot-wordmark.svg');
+          assert.ok(image.width >= width - Math.max(32, width * .08) - 1 && image.width <= width,
+            'The footer wordmark spans the same width as on the home page');
+        }
+      } finally {
+        await ctx.close();
+      }
+    });
+  }
 }
 
 // ---------------------------------------------------------------------------------------------------- main

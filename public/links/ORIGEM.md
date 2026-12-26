@@ -1,36 +1,29 @@
-# Origem dos arquivos desta pasta
+# Link directory sources
 
-Nada aqui é carregado de outro site em tempo de execução: cada marca foi baixada ou copiada do repositório.
-Baixadas/copiadas em 2026-11-28.
+The Portuguese and English pages share local files. The original images and font were collected on 2026-11-28.
 
-| Arquivo | Origem | Tratamento |
+| File | Source | Treatment |
 |---|---|---|
-| `assets/hanken-grotesk-latin.woff2` | `public/assets/home/fonts/hanken-grotesk-latin.woff2` (Hanken Grotesk, variável 400-700, SIL OFL 1.1, ver `public/assets/home/fonts/LICENSES.txt`) | cópia sem alteração; única fonte da página |
-| `assets/greenvision.webp` | marca da GreenVision: a cópia da prévia da GreenVision (removida em 28/11/2026), que veio de https://greenvision.agr.br/greenvision/logo-mark.png | redimensionada de 192 para 144 px de largura, WebP |
-| `assets/confereplaca.svg` | https://confereplaca.com.br/favicon.svg (ícone do próprio site, 64×64) | cópia sem alteração |
-| `assets/frotaspro.svg` | https://frotaspro.com.br/images/logofrotaspro.svg, idêntico byte a byte a `public/propostas/logofrotaspro.svg` | cópia sem alteração |
-| `/img/devboot-icon.svg`, `/img/devboot-wordmark.svg`, `/img/devboot-wordmark-dark.svg` | kit de marca da Devboot, já em `public/img/` | referenciados no lugar; nenhuma cópia |
-| `/img/devboot-share-light-1200x630.png` | `public/img/` | imagem Open Graph |
+| `assets/hanken-grotesk-latin.woff2` | `public/assets/home/fonts/hanken-grotesk-latin.woff2` | Unchanged, variable 400–700, SIL OFL 1.1. See the home font license. |
+| `assets/greenvision.webp` | GreenVision preview, originally https://greenvision.agr.br/greenvision/logo-mark.png | Resized from 192 to 144 pixels wide, WebP |
+| `assets/confereplaca.svg` | https://confereplaca.com.br/favicon.svg | Unchanged |
+| `assets/frotaspro.svg` | https://frotaspro.com.br/images/logofrotaspro.svg | Identical to `public/propostas/logofrotaspro.svg` |
+| Devboot icon, wordmarks and Open Graph image | `public/img/` | Referenced directly |
 
-Sem marca própria no repositório nem no site do produto, a página usa pictogramas de linha (a mesma família das capas do Instagram, em `design/instagram/`):
-Devboot One, Loja no Mercado Livre e Falar com a Devboot. A loja cita só o nome "Mercado Livre", em texto; não usa o logotipo deles.
+The One, Caixa Claro, Mercado Livre and contact rows use inline line icons in the style of
+`design/instagram/`. The store uses the Mercado Livre name in plain text.
 
-## Textos
+## Copy
 
-| Texto | Onde já existia |
+| Row | Source |
 |---|---|
-| "Uma empresa de tecnologia" | `public/index.html`, abertura: "Devboot — uma empresa de tecnologia" (sem o "Devboot —", que o logotipo acima já diz) |
-| "Software, automação e segurança eletrônica" | mesma abertura: "Software · Automação · Segurança eletrônica" |
-| "O sistema que se adapta à sua empresa" | prévia da home, cartão do Devboot One (sem o ponto final) |
-| "Câmeras comuns para acompanhar ovinos e caprinos" | prévia da home, cartão da GreenVision |
-| "Câmeras, gravadores e controle de acesso Intelbras" | `public/loja/index.html`, description |
-| "Débitos, multas e leilão pela placa" | prévia da home, lista de produtos (ConferePlaca) |
-| "Gestão de frota: imagem ao vivo, motorista e custo por quilômetro" | prévia da home, lista de produtos (FrotasPro) |
-| "Falar com a Devboot" | rótulo do botão de contato da prévia da home |
-| mensagem do WhatsApp | `public/assets/home/home.js`, mensagem geral `devboot` |
-| "Conversa pelo WhatsApp" | não existia; rótulo do canal, escrito aqui |
+| Devboot | Home introduction and service list |
+| Devboot One | Software, consulting and security in the One presentation |
+| Caixa Claro | Small business financial proposal under study in the One management systems section |
+| GreenVision | Home product card |
+| Mercado Livre | Store description in `public/loja/index.html` |
+| ConferePlaca and FrotasPro | Home product list |
+| Contact | Home contact button and general WhatsApp message, with a channel label written for this directory |
 
-## Versão em inglês
-
-`public/en/links/index.html` (URL `/en/links/`) é a mesma página com o texto em inglês; não tem cópia de arquivo: fontes e marcas vêm de `/links/assets/` e `/img/`.
-Os destinos dos botões não mudam (os sites de destino estão em português); só a mensagem pré-preenchida do WhatsApp foi traduzida.
+Both languages link to the Portuguese product pages on the current host.
+The English version translates the descriptions and the prefilled WhatsApp message.
