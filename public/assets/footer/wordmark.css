@@ -1,0 +1,21 @@
+.foot-mark {
+  margin-top: 10vh;
+  padding: 0 max(16px, env(safe-area-inset-right, 0px))
+    calc(28px + env(safe-area-inset-bottom, 0px))
+    max(16px, env(safe-area-inset-left, 0px));
+}
+
+.foot-mark .wm {
+  width: 100%;
+  height: auto;
+}
+
+.foot-mark .wm--on-light { display: var(--wm-light, none); }
+.foot-mark .wm--on-dark { display: var(--wm-dark, block); }
+
+@media (min-width: 900px) {
+  .foot-mark {
+    padding-inline: max(4vw, env(safe-area-inset-left, 0px))
+      max(4vw, env(safe-area-inset-right, 0px));
+  }
+}

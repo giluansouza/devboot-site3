@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="canonical" href="https://www.devboot.com.br/caixaclaro/">
+<title>Caixa Claro · Controle financeiro para pequenas empresas</title>
+<meta name="description" content="Caixa Claro é uma proposta em estudo para pequenas empresas acompanharem o fluxo de caixa, as contas a pagar e os valores a receber.">
+<meta name="color-scheme" content="dark light">
+<link rel="icon" type="image/svg+xml" href="/img/favicon/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/img/favicon/favicon-32x32.png">
+<link rel="apple-touch-icon" href="/img/favicon/apple-touch-icon.png">
+<script>
+/* Before first paint: site-wide theme key (devboot-tema: claro | escuro; absent = follow the system). */
+(function () {
+  var r = document.documentElement;
+  try {
+    var t = localStorage.getItem('devboot-tema');
+    if (t === 'escuro') r.setAttribute('data-theme', 'dark');
+    else if (t === 'claro') r.setAttribute('data-theme', 'light');
+  } catch (e) {}
+})();
+</script>
+<link rel="preload" href="/devbootone/assets/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/caixa.css">
+<link rel="stylesheet" href="/assets/footer/wordmark.css">
+<script src="assets/tema.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+<header class="bar">
+  <a class="brand" href="/" aria-label="Página inicial da Devboot">
+    <img class="wm wm--on-light" src="/img/devboot-wordmark-dark.svg" alt="" width="118" height="14">
+    <img class="wm wm--on-dark" src="/img/devboot-wordmark.svg" alt="" width="118" height="14">
+  </a>
+  <nav class="bar-nav" aria-label="Atalhos">
+    <a href="#exemplo">Exemplo</a>
+    <a href="#rotina">Rotina financeira</a>
+    <a href="#contato">Contato</a>
+  </nav>
+  <button class="theme" hidden type="button" aria-label="Tema: automático. Alternar tema.">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17" /><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor" stroke="none"/></svg>
+    <span class="theme-t">Auto</span>
+  </button>
+</header>
+
+<main id="conteudo">
+
+  <section class="hero">
+    <p class="eyebrow">Proposta em estudo</p>
+    <h1>Caixa <em>Claro</em></h1>
+    <h2>O saldo de hoje cobre as contas da semana?</h2>
+    <p class="lead">O Caixa Claro é uma proposta para pequenas empresas planejarem seus pagamentos com base no saldo disponível, nas entradas previstas e nas contas da semana.</p>
+    <div class="cta">
+      <a class="btn btn-p" href="#exemplo">Ver um exemplo ↓</a>
+      <a class="btn btn-s" href="#contato">Falar com a Devboot</a>
+    </div>
+  </section>
+
+  <section class="winwrap" id="exemplo" aria-labelledby="exemplo-titulo">
+    <div class="win">
+      <div class="win-h">
+        <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
+        <h2 class="win-cap" id="exemplo-titulo">Contas da semana · Valores ilustrativos</h2>
+      </div>
+      <div class="win-t">
+        <div class="tile"><small>Saldo atual</small><b>R$ 12.480</b></div>
+        <div class="tile"><small>A pagar</small><b>R$ 4.830</b></div>
+        <div class="tile tile-g"><small>Após pagar</small><b>R$ 7.650</b></div>
+      </div>
+      <div class="win-b">
+        <table class="tbl">
+          <caption class="sr">Contas da semana, por vencimento e valor. Valores ilustrativos, sem dados reais.</caption>
+          <thead><tr><th scope="col">Vence em</th><th scope="col">Conta</th><th scope="col" class="r">Valor</th></tr></thead>
+          <tbody>
+            <tr><td>30/11</td><td>Aluguel</td><td class="r">R$ 2.700,00</td></tr>
+            <tr><td>01/12</td><td>Fornecedor</td><td class="r">R$ 1.850,00</td></tr>
+            <tr><td>03/12</td><td>Internet e serviços</td><td class="r">R$ 280,00</td></tr>
+          </tbody>
+          <tfoot><tr><th scope="row" colspan="2">Total</th><td class="r">R$ 4.830,00</td></tr></tfoot>
+        </table>
+        <div class="win-a">
+          <h3>O saldo cobre as três contas.</h3>
+          <p>Mesmo sem novos recebimentos, sobrariam R$ 7.650 depois de pagar o aluguel, o fornecedor e os serviços.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="rotina">
+    <p class="eyebrow">Rotina financeira</p>
+    <h2>O que muda no caixa até o fim do mês?</h2>
+    <div class="topics">
+      <article>
+        <h3>Contas a pagar</h3>
+        <p>Quais despesas vencem antes do próximo recebimento? Colocar os compromissos em ordem de vencimento ajuda a decidir o que precisa de atenção hoje.</p>
+      </article>
+      <article>
+        <h3>Contas a receber</h3>
+        <p>Quanto das vendas já caiu na conta? Separar o que foi recebido do que ainda está em aberto evita contar com dinheiro que pode atrasar.</p>
+      </article>
+      <article>
+        <h3>Fluxo de caixa</h3>
+        <p>Se um cliente pagar depois do combinado, em que dia pode faltar dinheiro? Comparar as datas de entrada e saída ajuda a identificar esse intervalo.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="contato">
+    <p class="eyebrow">Caixa Claro</p>
+    <h2>Como você acompanha o caixa hoje?</h2>
+    <p class="lead">O Caixa Claro está em estudo e ainda não está disponível para contratação. Conte à Devboot qual parte da sua rotina financeira dá mais trabalho.</p>
+    <div class="cta">
+      <a class="btn btn-p" href="https://wa.me/5587991402037?text=Ol%C3%A1%21%20Gostaria%20de%20conversar%20sobre%20o%20Caixa%20Claro." target="_blank" rel="noopener noreferrer">Conversar pelo WhatsApp</a>
+      <a class="btn btn-s" href="mailto:contato@devboot.com.br?subject=Caixa%20Claro">Falar por e-mail</a>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="foot">
+    <a class="ul" href="/">← Página inicial da Devboot</a>
+    <a class="ul" href="/devbootone/">Conhecer o Devboot One →</a>
+  </div>
+  <div class="foot-mark">
+    <img class="wm wm--on-light" src="/img/devboot-wordmark-dark.svg" alt="Devboot" width="1007" height="115" loading="lazy">
+    <img class="wm wm--on-dark" src="/img/devboot-wordmark.svg" alt="Devboot" width="1007" height="115" loading="lazy">
+  </div>
+</footer>
+</body>
+</html>
